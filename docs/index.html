@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSE Bank Ranking | Three-month forecast</title>
 <link rel="stylesheet" href="./static/app.css?v=d88377a83a">
-<link rel="stylesheet" href="./static/ensemble.css?v=c273809d35">
-<script type="module" src="./static/ensemble_ui.mjs?v=93ca4808ba"></script>
+<link rel="stylesheet" href="./static/ensemble.css?v=3a17e65a6c">
+<script type="module" src="./static/ensemble_ui.mjs?v=54302819bd"></script>
 </head>
 <body class="ensemble-page">
 <a class="skip-link" href="#predict">Skip to prediction</a>
@@ -91,36 +91,48 @@
   <section class="panel replay-panel" id="historical-replay" aria-labelledby="replay-title"
            data-source="./static/ensemble_replay.json?v=779be9a1ad">
     <h2 id="replay-title">Historical replay</h2>
-    <p class="panel-note">Compare the ensemble’s backtested pick with the 60-session laggard on the same date.</p>
-    <form class="replay-controls">
-      <div class="bank-choice">
-        <label for="replay-date">Forecast date</label>
-        <input id="replay-date" name="date" type="date" required disabled>
-      </div>
-      <div class="form-actions">
-        <button type="submit" disabled>Replay date</button>
-        <button type="button" class="replay-example" data-example="hit" disabled>Show a hit</button>
-        <button type="button" class="replay-example" data-example="miss" disabled>Show a miss</button>
-      </div>
-    </form>
-    <p class="replay-status small-note" role="status">Loading historical forecasts…</p>
+    <p class="panel-note">See which bank the model picked in a past backtest and what happened three months later.</p>
+    <div class="replay-controls">
+      <fieldset class="form-actions replay-examples">
+        <legend>Model examples</legend>
+        <button type="button" data-example="hit" aria-pressed="false" disabled>Show a hit</button>
+        <button type="button" data-example="miss" aria-pressed="false" disabled>Show a miss</button>
+      </fieldset>
+      <form class="form-actions replay-form">
+        <div class="bank-choice">
+          <label for="replay-date">Forecast date</label>
+          <input id="replay-date" name="date" type="date" required disabled>
+        </div>
+        <button type="submit" disabled>View date</button>
+      </form>
+    </div>
+    <p class="replay-status small-note" id="replay-status" role="status">Loading historical forecasts…</p>
     <noscript><p class="small-note">Enable JavaScript to explore the saved backtest.</p></noscript>
     <div class="replay-result" hidden>
-      <div class="picks-grid">
-        <div class="pick" data-method="model">
-          <h3>CatBoost–PLS pick</h3>
-          <p class="pick-name"></p>
-          <p class="replay-score"></p>
-          <p class="replay-outcome"></p>
-        </div>
-        <div class="pick" data-method="rule">
-          <h3>Weakest recent performer</h3>
-          <p class="pick-name"></p>
-          <p class="replay-score">Rule based on the previous 60 sessions</p>
-          <p class="replay-outcome"></p>
-        </div>
+      <div class="replay-timeline">
+        <div><p>Forecast made</p><time class="replay-origin"></time></div>
+        <div class="timeline-line" aria-hidden="true"></div>
+        <div><p>Outcome measured</p><time class="replay-end"></time></div>
       </div>
-      <p class="small-note">Actual return gaps are shown in the published bands. Hit or miss uses the original return direction.</p>
+      <div class="replay-results">
+        <article class="replay-card" data-method="model">
+          <header><h3>CatBoost–PLS pick</h3><span class="outcome"></span></header>
+          <p class="pick-name"></p>
+          <dl class="replay-gaps">
+            <div><dt>Predicted gap</dt><dd class="replay-score"></dd></div>
+            <div><dt>Observed gap</dt><dd class="replay-actual"></dd></div>
+          </dl>
+        </article>
+        <article class="replay-card" data-method="rule">
+          <header><h3>Baseline pick</h3><span class="outcome"></span></header>
+          <p class="pick-name"></p>
+          <dl class="replay-gaps">
+            <div><dt>Selection rule</dt><dd class="replay-rule">Weakest return over 60 trading days</dd></div>
+            <div><dt>Observed gap</dt><dd class="replay-actual"></dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="small-note">Gaps compare each bank with its peers, starting at Rs. 100 each. Observed gaps are rounded.</p>
     </div>
   </section>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">

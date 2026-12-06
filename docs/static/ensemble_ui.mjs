@@ -120,6 +120,12 @@ async function setupReplay() {
   const status = panel.querySelector(".replay-status");
   const result = panel.querySelector(".replay-result");
   const dateFormat = new Intl.DateTimeFormat("en-GB", {dateStyle: "medium", timeZone: "UTC"});
+  const describeGap = (value, observed = false) => {
+    const direction = value < 0 ? " behind" : " ahead";
+    if (Number(magnitude(value)) === 0) return observed ? "Within Rs. 1.25 of peers" : "About even";
+    if (observed && Math.abs(value) === .4) return "At least Rs. 38.75" + direction;
+    return (observed ? "About Rs. " : "Rs. ") + magnitude(value) + direction;
+  };
   try {
     const response = await fetch(panel.dataset.source);
     if (!response.ok) throw new Error("Replay data unavailable");
@@ -129,35 +135,51 @@ async function setupReplay() {
     dateField.max = rows.at(-1).date;
     const hit = rows.findLast((row) => row.model.hit);
     const miss = rows.findLast((row) => !row.model.hit);
+    const examples = [...panel.querySelectorAll("[data-example]")];
 
     function show(day) {
       dateField.value = day;
       const row = byDate.get(day);
+      for (const button of examples) {
+        button.setAttribute("aria-pressed", String(button.value === day));
+      }
       result.hidden = !row;
+      status.classList.toggle("is-summary", Boolean(row));
       if (!row) {
+        dateField.setAttribute("aria-invalid", "true");
+        dateField.setAttribute("aria-describedby", status.id);
         status.textContent = "No scored forecast on this date. Try another date or one of the examples.";
         return;
       }
-      status.textContent = dateFormat.format(new Date(day)) + " forecast · Outcome measured " +
-        dateFormat.format(new Date(row.end));
+      dateField.removeAttribute("aria-invalid");
+      dateField.removeAttribute("aria-describedby");
+      for (const [selector, date] of [[".replay-origin", row.date], [".replay-end", row.end]]) {
+        const time = result.querySelector(selector);
+        time.dateTime = date;
+        time.textContent = dateFormat.format(new Date(date));
+      }
       for (const method of ["model", "rule"]) {
         const card = result.querySelector('[data-method="' + method + '"]');
         const pick = row[method];
         card.querySelector(".pick-name").textContent = model.banks[pick.bank] + " (" + pick.bank + ")";
-        card.querySelector(".replay-outcome").textContent = (pick.hit ? "Hit · Beat peers" : "Miss · Did not beat peers") +
-          " · Actual gap ≈ " + formatScore(pick.gap);
+        const outcome = card.querySelector(".outcome");
+        outcome.textContent = pick.hit ? "Beat peers" : "Did not beat peers";
+        outcome.dataset.hit = String(pick.hit);
+        card.querySelector(".replay-actual").textContent = describeGap(pick.gap, true);
       }
-      result.querySelector('[data-method="model"] .replay-score').textContent =
-        "Predicted gap " + formatScore(row.model.score);
+      result.querySelector(".replay-score").textContent = describeGap(row.model.score);
+      status.textContent = dateFormat.format(new Date(day)) + ". The model picked " +
+        model.banks[row.model.bank] + (row.model.hit ? ", which beat its peers." : ", which did not beat its peers.");
     }
 
     controls.addEventListener("submit", (event) => {
       event.preventDefault();
       show(dateField.value);
     });
-    for (const [name, sample] of [["hit", hit], ["miss", miss]]) {
-      const button = controls.querySelector('[data-example="' + name + '"]');
+    for (const button of examples) {
+      const sample = button.dataset.example === "hit" ? hit : miss;
       if (sample) {
+        button.value = sample.date;
         button.addEventListener("click", () => show(sample.date));
         button.disabled = false;
       }
