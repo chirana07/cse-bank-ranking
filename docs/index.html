@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSE Bank Ranking | Three-month forecast</title>
 <link rel="stylesheet" href="./static/app.css?v=d88377a83a">
-<link rel="stylesheet" href="./static/ensemble.css?v=e0598eb6e6">
-<script type="module" src="./static/ensemble_ui.mjs?v=19106601f2"></script>
+<link rel="stylesheet" href="./static/ensemble.css?v=a877417124">
+<script type="module" src="./static/ensemble_ui.mjs?v=cae81a9a2c"></script>
 </head>
 <body class="ensemble-page">
 <a class="skip-link" href="#predict">Skip to prediction</a>
@@ -14,7 +14,7 @@
   <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>CSE Bank Ranking</a>
 </div></header>
 <div class="nav-shell"><nav class="nav" aria-label="Dashboard">
-  <a href="#predict" aria-current="page">Predict</a><a href="#evidence">Evaluation</a><a href="./earlier-pls.html">PLS study</a>
+  <a href="#predict" aria-current="page">Predict</a><a href="#evidence">Evaluation</a>
 </nav></div>
 <main id="predict">
   <header class="predict-intro">
@@ -26,7 +26,7 @@
   <div class="ensemble-grid">
     <section class="panel predict-form" aria-labelledby="scenario-title">
       <h2 id="scenario-title">Choose a bank</h2>
-      <p class="panel-note">The app automatically uses the selected bank’s market data from <time datetime="2026-11-19">19 November 2026</time>.</p>
+      <p class="panel-note">The app fills in the selected bank’s market data automatically.</p>
       <form id="scenario">
         <div class="bank-choice">
           <label for="scenario-bank">Bank</label>
@@ -43,9 +43,9 @@
       <div class="score-status" role="status" aria-atomic="true">
         <p class="pending">Loading saved inputs…</p>
         <div class="score-content" hidden>
-          <p class="score-context"></p>
-          <p class="score-amount"><span class="score"></span> <span class="score-unit">of starting value</span></p>
           <p class="score-meaning"></p>
+          <p class="score-amount"><span class="score"></span> <span class="score-unit">of starting value</span></p>
+          <p class="score-context">Market snapshot from <time datetime="2026-11-19">19 November 2026</time></p>
         </div>
       </div>
       <details class="score-details" hidden>
@@ -64,12 +64,12 @@
     <p class="panel-note">Both picks use the saved market inputs from <time datetime="2026-11-19">19 November 2026</time>.</p>
     <div class="picks-grid">
       <div class="pick">
-        <h3>Model pick</h3>
+        <h3>Model</h3>
         <p class="pick-name">Nations Trust Bank</p>
         <p class="small-note">Highest three-month prediction among the five banks.</p>
       </div>
       <div class="pick">
-        <h3>Simple rule pick</h3>
+        <h3>Weakest recent performer</h3>
         <p class="pick-name">Seylan Bank</p>
         <p class="small-note">Weakest price return over the previous 60 trading sessions.</p>
       </div>
@@ -87,18 +87,9 @@
     </details>
   </section>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">
-    <h2 id="evidence-title">How often did the prediction work?</h2>
-    <p class="panel-note">How often each pick beat the average return of its four peers on the same dates in 2023–2026.</p>
-    <dl class="picks-grid hit-summary">
-      <div class="pick">
-        <dt>Model pick</dt>
-        <dd><span class="hit-rate"><strong>61.4%</strong> <small class="hit-count">534/870</small></span></dd>
-      </div>
-      <div class="pick">
-        <dt>Simple rule pick</dt>
-        <dd><span class="hit-rate"><strong>63.9%</strong> <small class="hit-count">556/870</small></span></dd>
-      </div>
-    </dl>
+    <h2 id="evidence-title">How often did each pick beat its peers?</h2>
+    <p class="hit-summary">In 2023–2026, the model’s pick beat its four peers’ average return on <span class="hit-rate"><strong>61.4%</strong> <small class="hit-count">534/870</small></span> of forecast dates.
+      The weakest recent performer did so on <span class="hit-rate"><strong>63.9%</strong> <small class="hit-count">556/870</small></span> of the same dates.</p>
     <details class="evidence-details">
       <summary>See the full model comparison</summary>
       <p class="small-note">A peer hit means the selected bank beat the average return of the other four. MAE is the average size of the return forecast error. F1 balances how often predicted outperformance was correct with how many outperformers the model caught.</p>
@@ -114,7 +105,7 @@
         </tr><tr><th scope="row">PLS</th>
 <td><span class="hit-rate"><strong>47.5%</strong> <small class="hit-count">543/1144</small></span></td><td><span class="hit-rate"><strong>50.9%</strong> <small class="hit-count">188/369</small></span></td><td><span class="hit-rate"><strong>61.4%</strong> <small class="hit-count">534/870</small></span></td>          <td>6.50</td>
           <td>0.535</td>
-        </tr><tr><th scope="row">60-session laggard</th>
+        </tr><tr><th scope="row">Weakest recent performer</th>
 <td><span class="hit-rate"><strong>52.1%</strong> <small class="hit-count">596/1144</small></span></td><td><span class="hit-rate"><strong>44.4%</strong> <small class="hit-count">164/369</small></span></td><td><span class="hit-rate"><strong>63.9%</strong> <small class="hit-count">556/870</small></span></td>          <td>—</td>
           <td>—</td>
         </tr></tbody>
@@ -122,13 +113,14 @@
       <p class="small-note">Daily forecasts overlap. Within each quarterly schedule below, the forecast windows do not overlap. MAE uses the published return bands.</p>
       <div class="table-scroll"><table>
         <caption>Quarterly sensitivity checks</caption>
-        <thead><tr><th scope="col">Quarterly schedule</th><th scope="col">CatBoost–PLS ensemble</th><th scope="col">CatBoost</th><th scope="col">PLS</th><th scope="col">60-session laggard</th></tr></thead>
+        <thead><tr><th scope="col">Quarterly schedule</th><th scope="col">CatBoost–PLS ensemble</th><th scope="col">CatBoost</th><th scope="col">PLS</th><th scope="col">Weakest recent performer</th></tr></thead>
         <tbody><tr><th scope="row">1</th>
 <td><span class="hit-rate"><strong>70.0%</strong> <small class="hit-count">14/20</small></span></td><td><span class="hit-rate"><strong>45.0%</strong> <small class="hit-count">9/20</small></span></td><td><span class="hit-rate"><strong>70.0%</strong> <small class="hit-count">14/20</small></span></td><td><span class="hit-rate"><strong>55.0%</strong> <small class="hit-count">11/20</small></span></td>        </tr><tr><th scope="row">2</th>
 <td><span class="hit-rate"><strong>50.0%</strong> <small class="hit-count">11/22</small></span></td><td><span class="hit-rate"><strong>54.5%</strong> <small class="hit-count">12/22</small></span></td><td><span class="hit-rate"><strong>50.0%</strong> <small class="hit-count">11/22</small></span></td><td><span class="hit-rate"><strong>36.4%</strong> <small class="hit-count">8/22</small></span></td>        </tr><tr><th scope="row">3</th>
 <td><span class="hit-rate"><strong>66.7%</strong> <small class="hit-count">14/21</small></span></td><td><span class="hit-rate"><strong>71.4%</strong> <small class="hit-count">15/21</small></span></td><td><span class="hit-rate"><strong>66.7%</strong> <small class="hit-count">14/21</small></span></td><td><span class="hit-rate"><strong>61.9%</strong> <small class="hit-count">13/21</small></span></td>        </tr></tbody>
       </table></div>
     </details>
+    <p class="small-note"><a href="./earlier-pls.html">PLS study</a> · Explore the separate model and replay historical forecasts.</p>
   </section>
   <footer class="ensemble-foot">
     <p>Historical price returns exclude dividends and trading costs.</p>

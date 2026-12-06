@@ -38,7 +38,10 @@ test("generated dashboard uses the current source assets", () => {
   }
   assert.match(html, /<form id="scenario">/);
   assert.match(html, /data\/published/);
-  assert.match(html, /href="\.\/earlier-pls\.html">PLS study<\/a>/);
+  const navigation = html.match(/<nav[^>]*aria-label="Dashboard">([\s\S]*?)<\/nav>/)[1];
+  const evaluation = html.match(/<section class="panel evidence-panel"([\s\S]*?)<\/section>/)[1];
+  assert.doesNotMatch(navigation, /earlier-pls\.html/);
+  assert.match(evaluation, /href="\.\/earlier-pls\.html">PLS study<\/a>/);
   assert.match(read("docs/earlier-pls.html"), /class="study-return" href="\.\/">.*Back to prediction<\/a>/);
   const form = html.match(/<form id="scenario">([\s\S]*?)<\/form>/)[1];
   const fields = [...form.matchAll(/<select [^>]*name="([^"]+)"/g)].map(([, field]) => field);
@@ -51,12 +54,12 @@ test("the saved comparison shows the scored winner and the weakest past bank", (
   const section = html.match(/<section class="panel picks-panel"[\s\S]*?<\/section>/)[0];
   const modelPick = [...model.snapshots].sort((a, b) => b.score - a.score)[0];
   const rulePick = model.snapshots.find((sample) => sample.inputs.trailing_rank_60 === 1);
-  assert.ok(section.includes("<h3>Model pick</h3>\n        <p class=\"pick-name\">" + model.banks[modelPick.bank] + "</p>"));
-  assert.ok(section.includes("<h3>Simple rule pick</h3>\n        <p class=\"pick-name\">" + model.banks[rulePick.bank] + "</p>"));
+  assert.ok(section.includes("<h3>Model</h3>\n        <p class=\"pick-name\">" + model.banks[modelPick.bank] + "</p>"));
+  assert.ok(section.includes("<h3>Weakest recent performer</h3>\n        <p class=\"pick-name\">" + model.banks[rulePick.bank] + "</p>"));
 });
 
 test("hit rates lead with the percentage and show the actual count beside it", () => {
-  const summary = html.match(/<dl class="picks-grid hit-summary">([\s\S]*?)<\/dl>/)[1];
+  const summary = html.match(/<p class="hit-summary">([\s\S]*?)<\/p>/)[1];
   assert.match(summary, /<strong>61\.4%<\/strong> <small class="hit-count">534\/870<\/small>/);
   assert.match(summary, /<strong>63\.9%<\/strong> <small class="hit-count">556\/870<\/small>/);
   assert.match(html, /<strong>70\.0%<\/strong> <small class="hit-count">14\/20<\/small>/);

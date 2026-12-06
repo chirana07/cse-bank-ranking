@@ -17,7 +17,7 @@
   <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>CSE Bank Ranking</a>
 </div></header>
 <div class="nav-shell"><nav class="nav" aria-label="Dashboard">
-  <a href="#predict" aria-current="page">Predict</a><a href="#evidence">Evaluation</a><a href="./earlier-pls.html">PLS study</a>
+  <a href="#predict" aria-current="page">Predict</a><a href="#evidence">Evaluation</a>
 </nav></div>
 <main id="predict">
   <header class="predict-intro">
@@ -29,7 +29,7 @@
   <div class="ensemble-grid">
     <section class="panel predict-form" aria-labelledby="scenario-title">
       <h2 id="scenario-title">Choose a bank</h2>
-      <p class="panel-note">The app automatically uses the selected bank’s market data from <time datetime="{{ model.snapshot }}">{{ model.snapshot_label }}</time>.</p>
+      <p class="panel-note">The app fills in the selected bank’s market data automatically.</p>
       <form id="scenario">
         <div class="bank-choice">
           <label for="scenario-bank">Bank</label>
@@ -47,9 +47,9 @@
       <div class="score-status" role="status" aria-atomic="true">
         <p class="pending">Loading saved inputs…</p>
         <div class="score-content" hidden>
-          <p class="score-context"></p>
-          <p class="score-amount"><span class="score"></span> <span class="score-unit">of starting value</span></p>
           <p class="score-meaning"></p>
+          <p class="score-amount"><span class="score"></span> <span class="score-unit">of starting value</span></p>
+          <p class="score-context">Market snapshot from <time datetime="{{ model.snapshot }}">{{ model.snapshot_label }}</time></p>
         </div>
       </div>
       <details class="score-details" hidden>
@@ -70,12 +70,12 @@
     <p class="panel-note">Both picks use the saved market inputs from <time datetime="{{ model.snapshot }}">{{ model.snapshot_label }}</time>.</p>
     <div class="picks-grid">
       <div class="pick">
-        <h3>Model pick</h3>
+        <h3>Model</h3>
         <p class="pick-name">{{ model.banks[ranked[0].bank] }}</p>
         <p class="small-note">Highest three-month prediction among the five banks.</p>
       </div>
       <div class="pick">
-        <h3>Simple rule pick</h3>
+        <h3>{{ model_rows[3].model }}</h3>
         <p class="pick-name">{{ model.banks[rule_pick.bank] }}</p>
         <p class="small-note">Weakest price return over the previous 60 trading sessions.</p>
       </div>
@@ -91,18 +91,9 @@
     </details>
   </section>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">
-    <h2 id="evidence-title">How often did the prediction work?</h2>
-    <p class="panel-note">How often each pick beat the average return of its four peers on the same dates in 2023–2026.</p>
-    <dl class="picks-grid hit-summary">
-      <div class="pick">
-        <dt>Model pick</dt>
-        <dd>{{ hit_rate(model_rows[0].periods[-1]) }}</dd>
-      </div>
-      <div class="pick">
-        <dt>Simple rule pick</dt>
-        <dd>{{ hit_rate(model_rows[3].periods[-1]) }}</dd>
-      </div>
-    </dl>
+    <h2 id="evidence-title">How often did each pick beat its peers?</h2>
+    <p class="hit-summary">In {{ periods[-1] }}, the model’s pick beat its four peers’ average return on {{ hit_rate(model_rows[0].periods[-1]) }} of forecast dates.
+      The weakest recent performer did so on {{ hit_rate(model_rows[3].periods[-1]) }} of the same dates.</p>
     <details class="evidence-details">
       <summary>See the full model comparison</summary>
       <p class="small-note">A peer hit means the selected bank beat the average return of the other four. MAE is the average size of the return forecast error. F1 balances how often predicted outperformance was correct with how many outperformers the model caught.</p>
@@ -124,6 +115,7 @@
         </tr>{% endfor %}</tbody>
       </table></div>
     </details>
+    <p class="small-note"><a href="./earlier-pls.html">PLS study</a> · Explore the separate model and replay historical forecasts.</p>
   </section>
   <footer class="ensemble-foot">
     <p>Historical price returns exclude dividends and trading costs.</p>

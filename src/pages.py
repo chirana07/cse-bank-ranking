@@ -48,7 +48,8 @@ def export_site():
         recent = next(row for row in metrics if row["model"] == name and row["period"] == PERIODS[-1])
         cells = [next(row for row in evidence if row["model"] == name and row["period"] == period)
                  for period in PERIODS]
-        comparison.append({"model": name, "periods": cells, "recent": recent,
+        label = "Weakest recent performer" if name == LAGGARD else name
+        comparison.append({"model": label, "periods": cells, "recent": recent,
                            "quarters": [r for r in quarter if r["model"] == name]})
     output = ROOT / "docs"
     assets = output / "static"

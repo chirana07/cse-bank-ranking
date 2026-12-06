@@ -62,20 +62,18 @@
   border-radius: var(--radius);
   scroll-margin-top: 16px;
 }
-.result-card .score-status { min-height: 128px; margin-block: 19px; }
+.result-card .score-status { margin-block: 16px; }
 .result-card .score-context, .result-card .pending { color: #cbe4d9; font-size: .85rem; }
-.result-card .score-context { margin-bottom: 6px; }
-.result-card .score-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-bottom: 12px; }
+.result-card .score-context { margin-bottom: 0; }
+.result-card .score-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; margin-bottom: 8px; }
 .result-card .score-unit { color: #cbe4d9; font-size: .83rem; }
 .result-card .score {
   color: var(--paper);
-  font-size: clamp(2.25rem, 6vw, 3.9rem);
-  font-weight: 735;
-  line-height: 1.1;
-  letter-spacing: -.05em;
+  font-size: 1.1rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.result-card .score-meaning { max-width: 36ch; margin-bottom: 0; color: #e0efe7; font-size: 1rem; }
+.result-card .score-meaning { max-width: 39ch; margin-bottom: 12px; font-size: 1.12rem; font-weight: 620; }
 .result-card .pending { padding-top: 12px; font-size: 1rem; }
 .result-card .score-details { border-top: 1px solid #54756a; }
 .result-card .score-details summary { color: #d8efe4; }
@@ -98,11 +96,10 @@
 .picks-panel, .evidence-panel { margin-top: 22px; scroll-margin-top: 16px; }
 .picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pick { padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.pick h3, .hit-summary dt { margin: 0 0 3px; color: var(--muted); font-size: .8rem; font-weight: 660; }
+.pick h3 { margin: 0 0 3px; color: var(--muted); font-size: .8rem; font-weight: 660; }
 .pick-name { margin: 0; font-size: 1.13rem; font-weight: 720; }
 .pick .small-note { margin-top: 4px; }
-.hit-summary { margin: 14px 0; }
-.hit-summary dd { margin: 0; font-size: 1.4rem; line-height: 1.25; }
+.hit-summary { max-width: 66ch; margin: 14px 0; }
 .evidence-details { margin-top: 10px; border-top: 1px solid var(--line); }
 .evidence-details .table-scroll { margin-block: 8px; }
 .evidence-panel caption { padding-block: 8px; text-align: left; font-weight: 650; }

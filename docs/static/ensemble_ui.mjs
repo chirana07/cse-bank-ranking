@@ -43,14 +43,14 @@ function calculate() {
   try {
     const sample = model.snapshots.find((item) => item.bank === bank.value);
     const value = predict(model, sample.bank, sample.inputs);
-    const direction = value.score < 0 ? "below" : "above";
+    const name = model.banks[sample.bank];
+    const direction = value.score < 0 ? "behind" : "ahead of";
     const amount = magnitude(value.score);
     const meaning = Number(amount) === 0
-      ? "Starting at Rs. 100 each, this bank is expected to finish about even with the four-bank average."
-      : "Starting at Rs. 100 each, this bank is expected to finish Rs. " + amount + " " + direction + " the four-bank average.";
+      ? `${name} is predicted to finish about even with the other four banks’ average, starting from Rs. 100 each.`
+      : `${name} is predicted to finish Rs. ${amount} ${direction} the other four banks’ average, starting from Rs. 100 each.`;
 
     result.querySelector(".score").textContent = formatScore(value.score);
-    result.querySelector(".score-context").textContent = model.banks[sample.bank];
     result.querySelector(".score-meaning").textContent = meaning;
     const treeWeight = Math.round(100 * model.catboost_weight);
     result.querySelector(".components").textContent =
