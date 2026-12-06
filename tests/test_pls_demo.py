@@ -45,7 +45,7 @@ def test_pls_dashboard_and_api_serve_the_same_candidate():
         assert response.json["model"] == CANDIDATE
         assert response.json["horizon"] == HORIZON
         assert len(response.json["forecast"]["banks"]) == 5
-        page = client.get("/")
+        page = client.get("/earlier-pls.html")
         assert page.status_code == 200
         assert b"Partial Least Squares" in page.data
         assert b"Quarterly checks" in page.data

@@ -3,13 +3,14 @@
 import json
 import os
 
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, send_from_directory
 from waitress import serve
 
 from src.pls import ARTIFACTS
 from src.data import ROOT
 
-app = Flask(__name__, template_folder=str(ROOT / "templates"), static_folder=str(ROOT / "static"))
+SITE = ROOT / "docs"
+app = Flask(__name__, static_folder=str(SITE / "static"))
 
 
 def dashboard():
@@ -20,11 +21,14 @@ def dashboard():
 
 
 @app.get("/")
+@app.get("/index.html")
 def index():
-    payload = dashboard()
-    if payload is None:
-        return render_template("pending.html"), 503
-    return render_template("index.html", data=payload)
+    return send_from_directory(SITE, "index.html")
+
+
+@app.get("/earlier-pls.html")
+def pls_study():
+    return send_from_directory(SITE, "earlier-pls.html")
 
 
 @app.get("/api/forecast")

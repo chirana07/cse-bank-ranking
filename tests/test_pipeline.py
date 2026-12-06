@@ -4,7 +4,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from src.app import app
+from src.app import SITE, app
 from src.artifact import ARTIFACTS
 from src.backtest import OUTPUT, load_cases, stem
 from src.data import HERE, HORIZONS
@@ -62,7 +62,12 @@ def test_packaged_forecast_and_shap_recompute():
 def test_dashboard_routes():
     with app.test_client() as client:
         assert client.get("/health").json == {"ready": True}
-        result = client.get("/")
-        assert result.status_code == 200
-        assert b"Five-bank ranking" in result.data
-        assert b"SHAP feature experiment" in result.data
+        for path, file in (
+            ("/", "index.html"),
+            ("/index.html", "index.html"),
+            ("/earlier-pls.html", "earlier-pls.html"),
+            ("/static/ensemble_ui.mjs", "static/ensemble_ui.mjs"),
+        ):
+            with client.get(path) as response:
+                assert response.status_code == 200
+                assert response.data == (SITE / file).read_bytes()

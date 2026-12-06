@@ -16,7 +16,9 @@ To run the same app locally, use Python 3 and run:
 make serve
 ```
 
-Open [localhost on port 8768](http://127.0.0.1:8768/). On macOS, **Start Ranking Demo.command** also starts the local server. The public GitHub Pages app and local server use the same files under `docs/`.
+Open [localhost on port 8768](http://127.0.0.1:8768/) after starting the server. On macOS, double-click **Start Ranking Demo.command** to start the server and open the page. The dashboard loads its JavaScript modules through this HTTP address.
+
+To run the dashboard with the PLS study’s local forecast API, use `uv run --frozen python -m src.app`. Both servers open the same prediction page and PLS study from `docs/`. Run one server at a time on port 8768.
 
 ## Reproduce the model
 
