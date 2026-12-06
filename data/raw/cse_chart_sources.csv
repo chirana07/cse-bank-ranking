@@ -1,0 +1,6 @@
+symbol,stock_id,period,endpoint,first_retained_session,last_retained_session,retained_rows,snapshot_sha256
+COMB.N0000,208,5,https://www.cse.lk/api/companyChartDataByStock,2026-01-02,2026-11-19,216,5647bc783c436bf6958790c271446fcfac3b2a4e59cbde44e93dbb0863b6a0d4
+HNB.N0000,172,5,https://www.cse.lk/api/companyChartDataByStock,2026-01-02,2026-11-19,216,e3c0e633e1a91cd8e1a77ab8d01c6265addeac26819d7ed0c82a6e9b1b378040
+NTB.N0000,9,5,https://www.cse.lk/api/companyChartDataByStock,2026-01-02,2026-11-19,216,eb700d9eae5d0c2b4652ee85856e707065d6723a343de1c12097aefb5f9013ef
+SAMP.N0000,266,5,https://www.cse.lk/api/companyChartDataByStock,2026-01-02,2026-11-19,216,3224e21ffdc5664896a219c568943c79477043f6218d4f972d7f2e5bfdc8cd70
+SEYB.N0000,42,5,https://www.cse.lk/api/companyChartDataByStock,2026-01-02,2026-11-19,216,590a17d70156ef3607754c19e8fea5757faa14ed7c5a3474a626e00a3e3e832d

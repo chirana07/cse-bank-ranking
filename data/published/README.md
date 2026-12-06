@@ -10,7 +10,19 @@
 | SAMP | Sampath Bank |
 | SEYB | Seylan Bank |
 
-The records are derived from Sri Lankan listed share observations and documented capital events. The source manifests give individual file URLs and hashes. The older local archive was compiled from Colombo Stock Exchange reports. The public CSV contains feature and outcome bands, with exact prices and transaction volumes excluded. [Historical archive notes](https://github.com/TradeIQ-CSE/cse-dataset/blob/7903c390c1b94e050e62440e32b6a5b2d0c399e7/docs/historical_data.md) · [Price manifest](../raw/price_sources.csv) · [Event manifest](../raw/action_sources.csv)
+## Where the observations came from
+
+| Input | Original source | How to trace it |
+| --- | --- | --- |
+| Historical closing prices and share volumes through December 2025 | Colombo Stock Exchange daily share-price lists, available as converted tables in the pinned TradeIQ-CSE archive | [Archive documentation](https://github.com/TradeIQ-CSE/cse-dataset/blob/7903c390c1b94e050e62440e32b6a5b2d0c399e7/docs/historical_data.md) · [Price file links and hashes](../raw/price_sources.csv) |
+| Closing prices and volumes from 2 January to 19 November 2026 | Colombo Stock Exchange company charts for the five voting shares | [CSE website](https://www.cse.lk/) · [Chart request details and snapshot hashes](../raw/cse_chart_sources.csv) |
+| Split, rights-issue and bonus-issue records | Colombo Stock Exchange corporate-action tables in the pinned archive | [Corporate-action file links and hashes](../raw/action_sources.csv) |
+
+The training CSV contains features and outcomes calculated from those records. For example, the published row for **COMB on 2 January 2024** uses the 60-session trailing return rank at that date and the peer-return outcome on **2 April 2024**. Both price dates are covered by the CSE source table for 2024. The five banks’ closing prices at the forecast and outcome dates produce the peer-return label, which is then grouped in a 2.5-percentage-point band. [Pinned 2024 price list](https://raw.githubusercontent.com/TradeIQ-CSE/cse-dataset/7903c390c1b94e050e62440e32b6a5b2d0c399e7/historical_data/csv/stock_data/33Daily%20Shares%20Price%20List%20-2021-2025/2024_Data__2024_Q4.csv)
+
+Training CSV SHA-256 (for verifying a downloaded copy)
+
+`88b1c48a1e4832304ca4a9978b6e765ebacaeef21845c3a9c123c2af14b4f92b`
 
 ## Identifiers and outcomes
 
