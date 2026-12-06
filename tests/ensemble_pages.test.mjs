@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 
 import {predict} from "../docs/static/ensemble_model.mjs";
+import forecastAPI from "../api/predict.mjs";
 
 const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const html = read("docs/index.html");
@@ -26,6 +27,22 @@ test("edited feature values are scored and invalid inputs are rejected", () => {
   assert.notEqual(predict(model, sample.bank, bands).score, sample.score);
   assert.throws(() => predict(model, sample.bank, {...bands, [field]: 0}), RangeError);
   assert.throws(() => predict(model, "UNKNOWN", bands), RangeError);
+});
+
+test("the cloud function scores each saved bank with the published ensemble", async () => {
+  const endpoint = "https://example.com/api/predict";
+  for (const sample of model.snapshots) {
+    const response = forecastAPI.fetch(new Request(endpoint + "?bank=" + sample.bank));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      bank: sample.bank,
+      snapshot: model.snapshot,
+      ...predict(model, sample.bank, sample.inputs),
+    });
+  }
+  assert.equal(forecastAPI.fetch(new Request(endpoint)).status, 400);
+  assert.equal(forecastAPI.fetch(new Request(endpoint + "?bank=UNKNOWN")).status, 400);
+  assert.equal(forecastAPI.fetch(new Request(endpoint, {method: "POST"})).status, 405);
 });
 
 test("generated dashboard uses the current source assets", () => {

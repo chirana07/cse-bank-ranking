@@ -8,6 +8,8 @@ const scoreContent = result.querySelector(".score-content");
 const scoreDetails = result.querySelector(".score-details");
 const pending = result.querySelector(".pending");
 const explanation = document.querySelector("#saved-explanation");
+const forecastEndpoint = window.location.hostname.endsWith(".vercel.app") ? "/api/predict" : null;
+let latestRequest = 0;
 
 const marketLabels = {
   trailing_rank_60: "Recent return rank among the five banks",
@@ -72,10 +74,23 @@ function showExplanation(sample) {
   }));
 }
 
-function calculate() {
+async function calculate() {
+  const request = ++latestRequest;
   try {
     const sample = model.snapshots.find((item) => item.bank === bank.value);
-    const value = predict(model, sample.bank, sample.inputs);
+    let value;
+    if (forecastEndpoint) {
+      showPending("Calculating the prediction…");
+      const response = await fetch(forecastEndpoint + "?" + new URLSearchParams({ bank: sample.bank }));
+      if (!response.ok) throw new Error("The forecast service is temporarily unavailable. Select Predict to try again.");
+      value = await response.json();
+      if (request !== latestRequest) return;
+      if (value.bank !== sample.bank || value.snapshot !== model.snapshot) {
+        throw new Error("The dashboard and prediction service are on different versions. Reload this page to retry.");
+      }
+    } else {
+      value = predict(model, sample.bank, sample.inputs);
+    }
     const name = model.banks[sample.bank];
     const direction = value.score < 0 ? "behind" : "ahead of";
     const amount = magnitude(value.score);
@@ -94,13 +109,13 @@ function calculate() {
     scoreContent.hidden = false;
     scoreDetails.hidden = false;
   } catch (error) {
-    showPending(error.message);
+    if (request === latestRequest) showPending(error.message);
   }
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  calculate();
+  await calculate();
   result.scrollIntoView({ block: "nearest" });
 });
 bank.addEventListener("change", calculate);

@@ -44,6 +44,10 @@ GitHub Pages hosts the app and its model files. The visitor’s browser runs the
 
 The training workflow logs to MLflow on the runner by default. To use a hosted MLflow server, configure the repository variable `MLFLOW_TRACKING_URI` and the Actions secrets `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` as required by your provider. The same tracking URI can be used with `make track` locally.
 
+## Vercel deployment
+
+For a Vercel deployment, use a clean checkout and deploy the project with `npx vercel deploy --prod`. The configuration serves `docs/` and provisions the ensemble prediction function. The dashboard on a `vercel.app` domain calls `GET /api/predict?bank=COMB`. The response includes the market snapshot date and the ensemble, PLS and CatBoost estimates as decimal return gaps. The function uses the same fitted model and saved bank inputs as the GitHub Pages app.
+
 ## PLS study
 
 The [PLS study](https://chirana07.github.io/cse-bank-ranking/earlier-pls.html) uses continuous input features. Its [walkthrough notebook](PLS%20Walkthrough.ipynb) and [source manifests](data/raw/) document that setup. The [ensemble evaluation](RESULTS.md) compares PLS, CatBoost and the ensemble on the shared published dataset.
