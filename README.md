@@ -1,42 +1,43 @@
 # CSE Bank Ranking
 
-A dashboard that ranks five Sri Lankan banks by estimated outperformance over the next **three calendar months**. It uses **Partial Least Squares (PLS)** with eight components and 12 numeric features selected with SHAP at each monthly fit. The five banks are Commercial Bank, HNB, Nations Trust, Sampath and Seylan.
+A three-calendar-month forecasting study and interactive app for five voting shares on the Colombo Stock Exchange. The CatBoost–PLS ensemble predicts a bank’s price return minus the average return of the other four banks. A score of +2 percentage points means the model estimates two points of relative outperformance. The bank’s own price can still decline.
 
-## Open the demo
+- [Public prediction app](https://chirana07.github.io/cse-bank-ranking/)
+- [Published training dataset and data card](https://github.com/chirana07/cse-bank-ranking/tree/main/data/published)
+- [Evaluation and methodology](RESULTS.md) · [Build walkthrough notebook](CSE%20Model%20Walkthrough.ipynb) · [Viva guide](VIVA.md)
 
-Open the [public GitHub Pages dashboard](https://chirana07.github.io/cse-bank-ranking/) for the saved forecast. The evaluator bundle includes the exact market dataset and the local Flask demo. From that folder on macOS, double-click **Start Ranking Demo.command**, or use the terminal:
+## Run the app
+
+In the web app, choose a bank to load its saved 19 November 2026 feature bands. Change one or more bands and select **Predict**. The browser applies the exported CatBoost trees and PLS coefficients to the supplied inputs. The app explains the saved scenarios with SHAP. [Feature band definitions](data/published/#feature-bands)
+
+To run the same app locally, use Python 3 and run:
 
 ```sh
-uv sync --frozen
-make repro-pls
 make serve
 ```
 
-- **Forecast** shows five estimated peer-excess scores, the 60-session laggard benchmark and the date of the price snapshot. Select a bank and toggle **SHAP** or **LIME**.
-- **Model evidence** shows the period and quarterly evaluation, the full-versus-reduced PLS comparison and numerical error metrics.
-- **Historical replay** compares the model and baseline on the first scoreable forecast date of each available month.
-- The [local forecast endpoint](http://127.0.0.1:8768/api/forecast) serves the same saved model output in JSON.
+Open [localhost on port 8768](http://127.0.0.1:8768/). On macOS, **Start Ranking Demo.command** also starts the local server. The public GitHub Pages app and local server use the same files under `docs/`.
 
-The saved price snapshot ends on 19 November 2026. The dashboard displays a forecast from that snapshot. The target is the chosen stock's price return minus the average of the four peers' price returns, excluding dividend income and trading costs.
+## Reproduce the model
 
-## Repeat the MLOps workflow
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and use Node.js 22 for the browser model tests.
 
 ```sh
-make repro
+uv sync --frozen
+make pages
 make test
 make track
-uv run --frozen dvc dag pls_package
+```
+
+`make pages` runs the DVC ensemble stage and exports the web assets. `make ablation` repeats the SHAP-guided feature removal experiment. `make track` logs the DVC output to a local MLflow run, including the training dataset hash, fit parameters, evaluation results and model artifacts.
+
+```sh
+uv run --frozen dvc dag ensemble
 uv run --frozen mlflow ui --backend-store-uri sqlite:///.mlflow/mlflow.db --host 127.0.0.1 --port 5056
 ```
 
-`make repro` runs the complete DVC graph, including the earlier horizon study. `make repro-pls` runs only the stages needed for the current dashboard. The stages prepare the screened price inputs, train and evaluate chronological PLS fits, then package the latest trained estimator, explanations and replay. GitHub Actions checks the deployed snapshot. Full model reproduction uses the evaluator bundle, which contains the CSE CSVs. The dev container can run the same commands in Codespaces once the two market CSVs are supplied.
+Open the [local MLflow UI](http://127.0.0.1:5056/) and choose **CSE CatBoost–PLS ranking**. GitHub Actions verifies the public export on pushes. The optional workflow dispatch also retrains from the public CSV and regenerates the export.
 
-Open the [local MLflow UI](http://127.0.0.1:5056) and choose **CSE bank ranking**. The run records data and model hashes, the selected features and evaluation files. The registry alias **candidate** points to the verified PLS estimator. The evaluator run uses the local registry. Use `make pages` in the evaluator folder to regenerate the static snapshot in `docs/` from the packaged model.
+## Earlier experiments
 
-## Evidence and study material
-
-In 2023–2026, the reduced PLS beat peer averages on **626 of 870** forecast dates. The full PLS got **624** and the 60-session laggard got **556**. These dates were used in development. The stricter quarterly comparisons and earlier-period scores are in the dashboard and report.
-
-- [Executed PLS build notebook](PLS%20Walkthrough.ipynb), [viva guide](VIVA.md), and [viva figures](viva-charts/)
-- [Final results and methodology](RESULTS.md)
-- [Data provenance and source manifests](data/raw/) and [CSE archive documentation](https://github.com/TradeIQ-CSE/cse-dataset/blob/7903c390c1b94e050e62440e32b6a5b2d0c399e7/docs/historical_data.md)
+The original PLS experiments used a richer numeric input representation. They are available in the [earlier walkthrough](PLS%20Walkthrough.ipynb) and [archived dashboard](https://chirana07.github.io/cse-bank-ranking/earlier-pls.html). The matched comparison for the deployed model uses PLS and CatBoost trained on the same published dataset. The earlier raw-data pipeline requires the source snapshots identified in the [provenance manifests](data/raw/).

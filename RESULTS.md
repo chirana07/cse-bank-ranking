@@ -1,31 +1,32 @@
-# Three-month CSE bank ranking
+# Three-month forecasting results
 
-The final model is **Partial Least Squares regression with eight components**. SHAP ranks the 23 numeric inputs using each training fold. The reduced model uses the 12 highest-ranked numeric inputs and the bank's encoded identity. The forecast ranks each of the five banks by its estimated price return over three calendar months minus the average return of the other four.
+Each model assigns a peer-excess score to every available bank on a decision date. The highest-scored bank is the pick. A peer hit means its realized price return exceeded the mean price return of its four peers. The 60-session laggard picks the bank with the weakest recent return and has no numerical return forecast.
 
-## Data and evaluation
+## Model selection
 
-The local CSE snapshot runs through **19 November 2026**. The inputs come from historical closing prices and trading volume for five voting shares. The pipeline flags major capital actions and abrupt price changes, then scores forecast dates with usable histories and completed outcomes. Monthly fits use only outcomes that matured before the cutoff. Imputation, scaling, bank encoding and SHAP feature selection are fitted inside each training window. [Data provenance](data/raw/)
+The final training data contains 14,775 labelled rows for five CSE-listed banks. The model uses a 60-session trailing-return rank, ten ordinal feature bands and one-hot bank identity. PLS projects correlated inputs onto six supervised components. CatBoost uses shallow boosted trees to capture interactions and thresholds. Both predict the representative value of the published peer-excess band.
 
-A peer hit means the chosen bank exceeded the average price return of its four peers, including cases where the selected bank itself fell. The 60-session laggard picks the bank with the weakest trailing 60-session price return.
+Monthly walk-forward fits use training labels whose windows matured before the fit date. The fit uses up to five years of recent training rows and can expand earlier if fewer than 60 dates are available in those five years. At least 100 training dates are needed for the backtest to produce a score. A 12-way grid combined three tree configurations with four weights. It ranked the mean peer hit rate across the two pre-2023 periods on every ninth scored date, with MAE as the first tiebreaker. The selected combination used 45 depth-2 trees, learning rate 0.06, L2 leaf penalty 10 and a 15% tree weight. The retained specification was run across all matched dates. This project explored the 2023–2026 period in earlier studies, so treat it as chronological historical evidence. [Tuning table](reports/ensemble/tuning.csv)
 
-| Historical period | PLS with SHAP | Full PLS | Tuned ridge | 60-session laggard |
-| --- | ---: | ---: | ---: | ---: |
-| 2012–2018 | 573/1,144 | 577/1,144 | 592/1,144 | 596/1,144 |
-| 2020–2022 | 227/369 | 223/369 | 212/369 | 164/369 |
-| 2023–2026 | 626/870 | 624/870 | 620/870 | 556/870 |
+## Matched daily forecasts
 
-The selected model won on **71.95% of the 870 recent dates**. Averaging each year's hit rate with equal weight gives **73.13%**, versus **65.92%** for the laggard. The exact-winner rate was **38.39%** and the best bank was in the model's top two **55.29%** of the time. The return errors were **6.84 percentage points MAE** and **9.11 percentage points RMSE**. A zero peer-excess forecast had smaller corresponding errors of **6.19** and **8.49** points. The evidence is stronger for ranking than for estimating the size of the price-return difference.
+| Method | 2012–2018 | 2020–2022 | 2023–2026 | Recent MAE | Recent RMSE | Recent sign F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CatBoost–PLS | 543/1,144 | 195/369 | 534/870 | 6.37 pp | 8.70 pp | 0.534 |
+| CatBoost | 544/1,144 | 209/369 | 494/870 | 6.13 pp | 8.47 pp | 0.525 |
+| PLS | 543/1,144 | 188/369 | 534/870 | 6.50 pp | 8.81 pp | 0.535 |
+| 60-session laggard | 596/1,144 | 164/369 | 556/870 | — | — | — |
 
-| Quarterly schedule | PLS with SHAP | Full PLS | 60-session laggard |
-| --- | ---: | ---: | ---: |
-| 1 | 14/20 | 14/20 | 11/20 |
-| 2 | 14/22 | 14/22 | 8/22 |
-| 3 | 16/21 | 15/21 | 13/21 |
+The 2023–2026 hit rates were 61.4% for the ensemble and 63.9% for the laggard. The ensemble’s exact-winner rate was 32.1%, compared with 32.0% for PLS and 30.6% for the laggard. The ensemble’s recent bank-row confusion matrix was TN 1,184, FP 1,009, FN 1,005 and TP 1,152. Numerical errors use the representative value of the released return band. The fields in the full metrics table include top-two accuracy and the confusion matrices. [Period results](reports/ensemble/periods.csv) · [Metrics](reports/ensemble/metrics.csv) · [Yearly hit counts](reports/ensemble/years.csv)
 
-The windows do not overlap within a quarterly schedule. The schedules can overlap with each other. The laggard led in 2024 and in the scored part of 2026. PLS picked NTB on 513 of the 870 recent dates. Neighboring daily forecasts often share outcome windows, and the archive informed model selection. The results describe a historical backtest. Returns exclude dividends and trading costs.
+## Quarterly schedules and SHAP experiment
 
-## SHAP and LIME
+Daily forecast windows overlap. Three 2020–2026 quarterly schedules space decision origins by at least three calendar months within each schedule. The ensemble and PLS recorded 14/20, 11/22 and 14/21 hits. The laggard recorded 11/20, 8/22 and 13/21 and CatBoost recorded 9/20, 12/22 and 15/21. The schedules use different starting dates and can overlap with one another. They support a sensitivity check with small samples. [Quarterly scores](reports/ensemble/quarterly.csv)
 
-SHAP reduced 23 numeric inputs to 12 and yielded two extra recent peer wins over full PLS. The reduced model gave up four wins in 2012–2018 and had somewhat larger numerical return errors in 2023–2026. LIME approximates an individual PLS score near a single input row. The dashboard offers both explanations. [Feature comparison and sensitivity results](research/resource_variations/RESULTS.md)
+TreeSHAP explains the CatBoost component. The PLS component uses an independent linear SHAP decomposition around the training feature mean. The displayed ensemble attributions and reference score are the weighted sums of these components. The saved contributions sum to the model output. Correlated features can share or redistribute attribution.
 
-[Build notebook](PLS%20Walkthrough.ipynb) · [Viva figures](viva-charts/) · [Live model evidence](https://chirana07.github.io/cse-bank-ranking/#evidence) · [Earlier horizon study](research/earlier_horizons/RESULTS.md)
+An exploratory removal experiment ranked the ordinal features by mean absolute SHAP on pre-2023 forecasts. Removing the two least influential bands, 20-session relative return and relative traded value, produced 526/870 recent hits versus 534/870 with all bands. This experiment retained all bands for deployment. [Importance](reports/ensemble/shap_importance.csv) · [Ablation results](reports/ensemble/shap_ablation.csv)
+
+## Limitations and future work
+
+Outcome screening excludes cases with missing or unreliable future prices, so retrospective results reflect scoreable dates. The universe is fixed to five banks. Most adjacent daily forecasts share part of the same outcome window. The study excludes cash dividends, transaction costs and execution constraints. A prospective test should commit forecast dates before observing outcomes, then measure coverage, availability and total returns with verified actions.
