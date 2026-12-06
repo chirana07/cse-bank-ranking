@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSE Bank Ranking | Three-month forecast</title>
 <link rel="stylesheet" href="./static/app.css?v=d88377a83a">
-<link rel="stylesheet" href="./static/ensemble.css?v=a877417124">
-<script type="module" src="./static/ensemble_ui.mjs?v=cae81a9a2c"></script>
+<link rel="stylesheet" href="./static/ensemble.css?v=87550bc305">
+<script type="module" src="./static/ensemble_ui.mjs?v=8aa7f43241"></script>
 </head>
 <body class="ensemble-page">
 <a class="skip-link" href="#predict">Skip to prediction</a>
@@ -50,12 +50,14 @@
       </div>
       <details class="score-details" hidden>
         <summary>How the model got this score</summary>
-        <p class="components"></p>
         <section id="saved-explanation">
-          <h3>What moved this score</h3>
-          <p>SHAP shows how inputs move the estimate up or down. The reference is <strong class="reference"></strong> of starting value.</p>
+          <h3>What pushed the estimate up or down?</h3>
+          <p>For each Rs. 100, SHAP starts from <strong class="reference"></strong> using a reference based on the training data.</p>
           <ul class="attributions"></ul>
+          <p class="attribution-note">The bank row combines the five yes/no fields that tell the model which bank you picked.</p>
         </section>
+        <h3>How the two forecasts are combined</h3>
+        <p class="components"></p>
       </details>
     </section>
   </div>

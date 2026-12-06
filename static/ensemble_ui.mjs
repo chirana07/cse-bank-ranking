@@ -9,6 +9,20 @@ const scoreDetails = result.querySelector(".score-details");
 const pending = result.querySelector(".pending");
 const explanation = document.querySelector("#saved-explanation");
 
+const marketLabels = {
+  trailing_rank_60: "Recent return rank among the five banks",
+  relative_20_band: "Return vs peers over 20 trading days",
+  relative_60_band: "Return vs peers over 60 trading days",
+  relative_120_band: "Return vs peers over 120 trading days",
+  drawdown_band: "How far the price is below its high over 60 trading days",
+  volatility_band: "How much the price fluctuated over 60 trading days",
+  volume_band: "Recent change in shares traded compared with peers",
+  value_band: "Recent change in rupees traded compared with peers",
+  sector_band: "Typical bank return over 60 trading days",
+  up_fraction_band: "How often the price rose over 60 trading days",
+  trend_change_band: "Change in the pace of recent returns",
+};
+
 const magnitude = (value) => Math.abs(value * 100).toFixed(2);
 const formatScore = (value) => {
   const amount = magnitude(value);
@@ -24,16 +38,35 @@ function showPending(message) {
 }
 
 function showExplanation(sample) {
-  const features = model.fields.map((field, i) => ({
-    label: model.labels[field] ?? "Bank identity · " + field.slice(5),
-    value: sample.shap[i],
-  })).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
+  let bankEffect = 0;
+  const marketEffects = [];
+  model.fields.forEach((field, index) => {
+    const value = sample.shap[index];
+    if (field.startsWith("bank_")) {
+      bankEffect += value;
+    } else {
+      marketEffects.push({ label: marketLabels[field] ?? model.labels[field], value });
+    }
+  });
+  marketEffects.sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
+  const displayedEffects = [
+    { label: "Bank selected · " + model.banks[sample.bank], value: bankEffect },
+    ...marketEffects.slice(0, 3),
+    { label: "Other market inputs combined",
+      value: marketEffects.slice(3).reduce((sum, { value }) => sum + value, 0) },
+  ];
 
-  explanation.querySelector(".reference").textContent = formatScore(sample.reference);
-  explanation.querySelector(".attributions").replaceChildren(...features.slice(0, 5).map(({ label, value }) => {
+  const reference = magnitude(sample.reference);
+  const referenceDirection = sample.reference < 0 ? "behind peers" : "ahead of peers";
+  explanation.querySelector(".reference").textContent = Number(reference) === 0
+    ? "about even with peers"
+    : "Rs. " + reference + " " + referenceDirection;
+  explanation.querySelector(".attributions").replaceChildren(...displayedEffects.map(({ label, value }) => {
     const row = document.createElement("li");
     const amount = document.createElement("strong");
-    amount.textContent = formatScore(value);
+    const size = magnitude(value);
+    const direction = value < 0 ? "Down" : "Up";
+    amount.textContent = Number(size) === 0 ? "No change" : direction + " Rs. " + size;
     row.append(label, amount);
     return row;
   }));
@@ -54,8 +87,8 @@ function calculate() {
     result.querySelector(".score-meaning").textContent = meaning;
     const treeWeight = Math.round(100 * model.catboost_weight);
     result.querySelector(".components").textContent =
-      (100 - treeWeight) + "% PLS (" + formatScore(value.linear) + ") + " +
-      treeWeight + "% CatBoost (" + formatScore(value.tree) + ")";
+      "PLS predicts " + formatScore(value.linear) + " (" + (100 - treeWeight) + "% weight). " +
+      "CatBoost predicts " + formatScore(value.tree) + " (" + treeWeight + "% weight).";
     showExplanation(sample);
     pending.hidden = true;
     scoreContent.hidden = false;
