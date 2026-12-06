@@ -15,9 +15,6 @@ serve:
 track:
 	MLFLOW_DISABLE_TELEMETRY=1 MLFLOW_DISABLE_AGENT_HINT=1 uv run --frozen python -m src.tracking
 
-.PHONY: pages audit
+.PHONY: pages
 pages: repro-pls
 	uv run --frozen python -m src.pages
-
-audit:
-	OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --frozen python -m src.audit_pls

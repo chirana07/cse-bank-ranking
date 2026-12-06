@@ -16,7 +16,7 @@ From the date's observed price and volume history, estimate each bank's price re
 
 [Open the executed notebook](PLS%20Walkthrough.ipynb). Start with the five-bank dataset and the chronological split. Then show the development comparison from the laggard and tuned ridge through full PLS, SHAP selection and LIME. Use the saved charts in `viva-charts/` if you need static images during the viva.
 
-The worked timeline for the 20 February 2025 forecast shows the last training outcome on 30 January and the fit cutoff on 1 February. The forecast's own outcome matures on 20 May. To repeat the checks behind that claim, run `make audit` in the evaluator bundle. [Full audit](AUDIT.md)
+The worked timeline for the 20 February 2025 forecast shows the last training outcome on 30 January and the fit cutoff on 1 February. The forecast's own outcome matures on 20 May.
 
 ## How to explain PLS
 
