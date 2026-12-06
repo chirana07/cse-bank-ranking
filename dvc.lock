@@ -252,3 +252,68 @@ stages:
       md5: 56924ce632435af536154b27e81d1137.dir
       size: 1423759
       nfiles: 3
+  ensemble:
+    cmd: uv run --frozen python -m src.ensemble
+    deps:
+    - path: data/published/bank_outperformance.csv
+      hash: md5
+      md5: a7e5a8764281d9f1e9e09667f63789fc
+      size: 976424
+    - path: data/published/forecast_calendar.csv
+      hash: md5
+      md5: 06dc3fdb1de7f8b0dd07c695be87d221
+      size: 40133
+    - path: data/published/forecast_inputs.csv
+      hash: md5
+      md5: ff8ca2ce0040610197afad0b8a7a5505
+      size: 369
+    - path: src/data.py
+      hash: md5
+      md5: 19a95625245f332d9abd3208b140bff0
+      size: 11621
+    - path: src/dataset_release.py
+      hash: md5
+      md5: 9796e91dab40995007b78334d87cada5
+      size: 3318
+    - path: src/ensemble.py
+      hash: md5
+      md5: 98a9a0bea3c7f5cd3e2bf3c6e8138457
+      size: 11015
+    - path: src/report.py
+      hash: md5
+      md5: fcf007ac2397f688532884dbd57858e7
+      size: 8280
+    - path: uv.lock
+      hash: md5
+      md5: db694c6ebaba8a758b8dde7b76840dd0
+      size: 256738
+    outs:
+    - path: artifacts_ensemble
+      hash: md5
+      md5: 77afd743a6763f24d8fd5cb761743931.dir
+      size: 69435
+      nfiles: 3
+    - path: reports/ensemble/metrics.csv
+      hash: md5
+      md5: df2e350b3a2b2f7f487468cf025a98b6
+      size: 1458
+    - path: reports/ensemble/periods.csv
+      hash: md5
+      md5: a6fb4bb6bce63598d248b0053028a8df
+      size: 635
+    - path: reports/ensemble/picks.csv
+      hash: md5
+      md5: f8858a54ab5fb3ed7cf8451e93654fcf
+      size: 893382
+    - path: reports/ensemble/quarterly.csv
+      hash: md5
+      md5: 22622f3806afc9877c640a1ec308c1d1
+      size: 285
+    - path: reports/ensemble/tuning.csv
+      hash: md5
+      md5: 87ebe1d9b9c67dc0215c4f64eb8280c2
+      size: 1015
+    - path: reports/ensemble/years.csv
+      hash: md5
+      md5: e0c2797e350b5ce1e5993dad9e3e26de
+      size: 1392

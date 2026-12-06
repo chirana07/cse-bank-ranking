@@ -82,3 +82,27 @@ stages:
       - uv.lock
     outs:
       - artifacts_pls
+  ensemble:
+    cmd: uv run --frozen python -m src.ensemble
+    deps:
+      - data/published/bank_outperformance.csv
+      - data/published/forecast_calendar.csv
+      - data/published/forecast_inputs.csv
+      - src/data.py
+      - src/dataset_release.py
+      - src/ensemble.py
+      - src/report.py
+      - uv.lock
+    outs:
+      - artifacts_ensemble
+      - reports/ensemble/picks.csv
+      - reports/ensemble/metrics.csv:
+          cache: false
+      - reports/ensemble/periods.csv:
+          cache: false
+      - reports/ensemble/quarterly.csv:
+          cache: false
+      - reports/ensemble/tuning.csv:
+          cache: false
+      - reports/ensemble/years.csv:
+          cache: false

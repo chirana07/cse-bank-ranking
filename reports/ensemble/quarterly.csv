@@ -1,0 +1,13 @@
+model,phase,dates,hits
+60-session laggard,1,20,11
+60-session laggard,2,22,8
+60-session laggard,3,21,13
+CatBoost,1,20,9
+CatBoost,2,22,12
+CatBoost,3,21,15
+CatBoost–PLS ensemble,1,20,14
+CatBoost–PLS ensemble,2,22,11
+CatBoost–PLS ensemble,3,21,14
+PLS,1,20,14
+PLS,2,22,11
+PLS,3,21,14

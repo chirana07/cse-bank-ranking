@@ -1,0 +1,53 @@
+model,year,dates,hits
+60-session laggard,2012,233,113
+60-session laggard,2013,226,110
+60-session laggard,2014,233,113
+60-session laggard,2015,228,133
+60-session laggard,2016,185,110
+60-session laggard,2018,39,17
+60-session laggard,2020,87,20
+60-session laggard,2021,126,56
+60-session laggard,2022,156,88
+60-session laggard,2023,240,129
+60-session laggard,2024,240,180
+60-session laggard,2025,238,116
+60-session laggard,2026,152,131
+CatBoost,2012,233,152
+CatBoost,2013,226,34
+CatBoost,2014,233,145
+CatBoost,2015,228,74
+CatBoost,2016,185,109
+CatBoost,2018,39,30
+CatBoost,2020,87,67
+CatBoost,2021,126,67
+CatBoost,2022,156,75
+CatBoost,2023,240,116
+CatBoost,2024,240,133
+CatBoost,2025,238,127
+CatBoost,2026,152,118
+CatBoost–PLS ensemble,2012,233,156
+CatBoost–PLS ensemble,2013,226,26
+CatBoost–PLS ensemble,2014,233,170
+CatBoost–PLS ensemble,2015,228,87
+CatBoost–PLS ensemble,2016,185,98
+CatBoost–PLS ensemble,2018,39,6
+CatBoost–PLS ensemble,2020,87,64
+CatBoost–PLS ensemble,2021,126,60
+CatBoost–PLS ensemble,2022,156,71
+CatBoost–PLS ensemble,2023,240,129
+CatBoost–PLS ensemble,2024,240,139
+CatBoost–PLS ensemble,2025,238,144
+CatBoost–PLS ensemble,2026,152,122
+PLS,2012,233,156
+PLS,2013,226,25
+PLS,2014,233,170
+PLS,2015,228,90
+PLS,2016,185,97
+PLS,2018,39,5
+PLS,2020,87,60
+PLS,2021,126,60
+PLS,2022,156,68
+PLS,2023,240,126
+PLS,2024,240,140
+PLS,2025,238,145
+PLS,2026,152,123

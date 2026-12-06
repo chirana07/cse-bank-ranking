@@ -20,3 +20,4 @@ data/raw/corporate_actions.csv
 /research/**/*_scheduled_picks.csv
 /research/**/daily_scored.csv
 /research/**/scheduled_later.csv
+/artifacts_ensemble
