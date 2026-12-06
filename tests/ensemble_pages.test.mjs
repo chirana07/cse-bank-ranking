@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import test from "node:test";
+
+import {predict} from "../docs/static/ensemble_model.mjs";
+
+const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const html = read("docs/index.html");
+const model = JSON.parse(html.match(/id="ensemble-model">([^<]+)<\/script>/)[1]);
+
+test("GitHub Pages runs the exported model on all five saved scenarios", () => {
+  assert.equal(model.snapshots.length, 5);
+  assert.equal(model.trees.length, model.config.iterations);
+  for (const sample of model.snapshots) {
+    const result = predict(model, sample.bank, sample.inputs);
+    assert.ok(Math.abs(result.score - sample.score) < 1e-10);
+    assert.ok(Math.abs(sample.reference + sample.shap.reduce((a, b) => a + b, 0) - result.score) < 1e-10);
+  }
+});
+
+test("edited feature values are scored and invalid inputs are rejected", () => {
+  const sample = model.snapshots[0];
+  const field = "trailing_rank_60";
+  const bands = {...sample.inputs, [field]: sample.inputs[field] === 5 ? 1 : 5};
+  assert.notEqual(predict(model, sample.bank, bands).score, sample.score);
+  assert.throws(() => predict(model, sample.bank, {...bands, [field]: 0}), RangeError);
+  assert.throws(() => predict(model, "UNKNOWN", bands), RangeError);
+});
+
+test("generated dashboard uses the current source assets", () => {
+  for (const file of ["app.css", "ensemble.css", "ensemble_model.mjs", "ensemble_ui.mjs"]) {
+    assert.equal(read("docs/static/" + file), read("static/" + file));
+  }
+  assert.match(html, /<form id="scenario">/);
+  assert.match(html, /data\/published/);
+});

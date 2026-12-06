@@ -8,29 +8,23 @@ permissions:
   contents: read
 
 jobs:
-  public-snapshot:
+  public-model:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s tests -p test_pages_snapshot.py
-      - run: node --check docs/static/app.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: make test
 
-  reproduce-with-local-data:
+  reproduce:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check data availability
-        id: data
-        run: |
-          if test -f data/raw/prices.csv && test -f data/raw/corporate_actions.csv; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "The full DVC and MLflow reproduction uses the evaluator bundle's local dataset." >> "$GITHUB_STEP_SUMMARY"
-          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - uses: astral-sh/setup-uv@v6
-        if: steps.data.outputs.available == 'true'
       - run: uv sync --frozen
-        if: steps.data.outputs.available == 'true'
-      - run: make repro test track
-        if: steps.data.outputs.available == 'true'
+      - run: make pages test track

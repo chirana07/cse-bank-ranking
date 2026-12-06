@@ -1,29 +1,63 @@
-"""Render a versioned static dashboard from the local model's saved forecast."""
+"""Export the trained CatBoost and PLS models for interactive GitHub Pages inference."""
 
+import csv
+import json
 from shutil import copyfile
 
-from flask import render_template
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from src.app import app, dashboard
 from src.data import ROOT
+from src.dataset_release import BANKS, COLUMNS, RANK
+from src.ensemble import ARTIFACTS, CATBOOST, HYBRID, LAGGARD, PERIODS, PLS, REPORTS
+
+LABELS = {RANK: "60-session return rank", **{field: details[2] for field, details in COLUMNS.items()}}
+
+
+def csv_rows(name):
+    with (REPORTS / f"{name}.csv").open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def model_bundle():
+    summary = json.loads((ARTIFACTS / "summary.json").read_text())
+    native = json.loads((ARTIFACTS / "catboost.json").read_text())
+    feature_order = {item["feature_index"]: item["flat_feature_index"]
+                     for item in native["features_info"]["float_features"]}
+    trees = []
+    for source in native["oblivious_trees"]:
+        splits = source["splits"] or []
+        assert all(split["split_type"] == "FloatFeature" for split in splits)
+        assert len(source["leaf_values"]) == 2 ** len(splits)
+        trees.append({"splits": [[feature_order[s["float_feature_index"]], s["border"]] for s in splits],
+                      "leaves": source["leaf_values"]})
+    scale, (bias,) = native["scale_and_bias"]
+    return {**summary, "banks": BANKS, "labels": LABELS, "scale": scale, "bias": bias, "trees": trees}
 
 
 def export_site():
-    payload = dashboard()
-    if payload is None:
-        raise SystemExit("Run make repro-pls to build the snapshot before exporting the site.")
-    for bank in payload["forecast"]["banks"]:
-        bank.pop("close", None)
+    if not (ARTIFACTS / "summary.json").is_file():
+        raise SystemExit("Run make repro before exporting the site.")
+    model = model_bundle()
+    evidence = csv_rows("periods")
+    metrics = csv_rows("metrics")
+    quarter = csv_rows("quarterly")
+    comparison = []
+    for name in (HYBRID, CATBOOST, PLS, LAGGARD):
+        recent = next(row for row in metrics if row["model"] == name and row["period"] == PERIODS[-1])
+        cells = [next(row for row in evidence if row["model"] == name and row["period"] == period)
+                 for period in PERIODS]
+        comparison.append({"model": name, "periods": cells, "recent": recent,
+                           "quarters": [r for r in quarter if r["model"] == name]})
     output = ROOT / "docs"
     assets = output / "static"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in ("app.css", "app.js"):
+    for name in ("app.css", "ensemble.css", "ensemble_ui.mjs", "ensemble_model.mjs"):
         copyfile(ROOT / "static" / name, assets / name)
-    with app.test_request_context():
-        html = render_template("index.html", data=payload, static_prefix="./static/", public_export=True)
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape())
+    html = env.get_template("ensemble.html").render(model=model, model_rows=comparison, periods=PERIODS, rank=RANK)
     (output / "index.html").write_text(html, encoding="utf-8")
     (output / ".nojekyll").touch()
-    print(f"Exported GitHub Pages dashboard for {payload['forecast']['origin']} to {output.relative_to(ROOT)}.")
+    print(f"Exported interactive GitHub Pages model for {model['snapshot']}.")
 
 
 if __name__ == "__main__":

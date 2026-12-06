@@ -36,7 +36,7 @@ class PublicSnapshotTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         output = root / "docs"
         parser = ExportParser()
-        parser.feed((output / "index.html").read_text(encoding="utf-8"))
+        parser.feed((output / "earlier-pls.html").read_text(encoding="utf-8"))
         self.assertTrue((output / ".nojekyll").exists())
         self.assertEqual(parser.assets, ["./static/app.css", "./static/app.js"])
         for asset in parser.assets:
