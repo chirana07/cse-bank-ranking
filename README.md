@@ -2,13 +2,13 @@
 
 A three-calendar-month forecasting study and interactive app for five voting shares on the Colombo Stock Exchange. The CatBoost–PLS ensemble predicts a bank’s price return minus the average return of the other four banks. The app shows that gap as a percentage of the starting value. For example, +2% means a bank starting at Rs. 100 is forecast to finish Rs. 2 above its four peers’ average, if each also starts at Rs. 100.
 
-- [Public prediction app](https://chirana07.github.io/cse-bank-ranking/)
+- [Public prediction app on Vercel](https://cse-bank-ranking.vercel.app/) · [Predict API example](https://cse-bank-ranking.vercel.app/api/predict?bank=COMB) · [GitHub Pages copy](https://chirana07.github.io/cse-bank-ranking/)
 - [Published dataset and data card on Hugging Face](https://huggingface.co/datasets/Chirana/cse-bank-outperformance) · [Identical training CSV and companion files on GitHub](https://github.com/chirana07/cse-bank-ranking/tree/main/data/published) · [Original data sources](data/raw/README.md)
 - [Evaluation and methodology](RESULTS.md) · [Build walkthrough notebook](CSE%20Model%20Walkthrough.ipynb)
 
 ## Run the app
 
-In the web app, choose a bank and select **Predict**. The app uses the selected bank’s market data from 19 November 2026 and applies the exported CatBoost trees and PLS coefficients in the browser. Open **How the model got this score** to see how SHAP explains the prediction. **Two ways to pick a bank** compares the model and the simple rule on the same market snapshot. [Feature band definitions](data/published/#feature-bands)
+In the web app, choose a bank and select **Predict**. The app uses the selected bank’s market data from 19 November 2026. Open **How the model got this score** to see how SHAP explains the prediction. **Two ways to pick a bank** compares the model and the simple rule on the same market snapshot. [Feature band definitions](data/published/#feature-bands)
 
 To run the same app locally, use Python 3 and run:
 
@@ -40,7 +40,7 @@ uv run --frozen mlflow ui --backend-store-uri sqlite:///.mlflow/mlflow.db --host
 
 Open the [local MLflow UI](http://127.0.0.1:5056/) and choose **CSE CatBoost–PLS ranking**.
 
-GitHub Pages hosts the app and its model files. The visitor’s browser runs the predictions. [Verify CSE ranking](https://github.com/chirana07/cse-bank-ranking/actions/workflows/local-reproduction.yml) checks the release on each push. Select **Run workflow** to train from the published CSV, verify the regenerated site, and save the model, evaluation and site as a downloadable artifact.
+Vercel hosts the dashboard and its prediction API. The GitHub Pages copy and local dashboard run the same exported model in the browser. [Verify CSE ranking](https://github.com/chirana07/cse-bank-ranking/actions/workflows/local-reproduction.yml) checks the release on each push. Select **Run workflow** to train from the published CSV, verify the regenerated site, and save the model, evaluation and site as a downloadable artifact.
 
 The training workflow logs to MLflow on the runner by default. To use a hosted MLflow server, configure the repository variable `MLFLOW_TRACKING_URI` and the Actions secrets `MLFLOW_TRACKING_USERNAME` and `MLFLOW_TRACKING_PASSWORD` as required by your provider. The same tracking URI can be used with `make track` locally.
 
