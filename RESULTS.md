@@ -2,11 +2,13 @@
 
 Each model assigns a peer-excess score to every available bank on a decision date. The highest-scored bank is the pick. A peer hit means its realized price return exceeded the mean price return of its four peers. The 60-session laggard picks the bank with the weakest recent return and has no numerical return forecast.
 
+For example, suppose the selected bank gains 4% over the next three months. If its four peers average 1%, it is a peer hit with +3 percentage points of excess return. Another bank can still finish first. MAE asks how far the numeric scores are from the realized return bands across all five banks on every evaluated date. A method can lower MAE and leave the order of the five scores unchanged.
+
 ## Model selection
 
 The final training data contains 14,775 labelled rows for five CSE-listed banks. The model uses a 60-session trailing-return rank, ten ordinal feature bands and one-hot bank identity. PLS projects correlated inputs onto six supervised components. CatBoost uses shallow boosted trees to capture interactions and thresholds. Both predict the representative value of the published peer-excess band.
 
-Monthly walk-forward fits use training labels whose windows matured before the fit date. The fit uses up to five years of recent training rows and can expand earlier if fewer than 60 dates are available in those five years. At least 100 training dates are needed for the backtest to produce a score. A 12-way grid combined three tree configurations with four weights. It ranked the mean peer hit rate across the two pre-2023 periods on every ninth scored date, with MAE as the first tiebreaker. The selected combination used 45 depth-2 trees, learning rate 0.06, L2 leaf penalty 10 and a 15% tree weight. The retained specification was run across all matched dates. This project explored the 2023–2026 period in earlier studies, so treat it as chronological historical evidence. [Tuning table](reports/ensemble/tuning.csv)
+Monthly walk-forward fits use training labels whose windows matured before the fit date. The fit uses up to five years of recent training rows and can expand earlier if fewer than 60 dates are available in those five years. At least 100 training dates are needed for the backtest to produce a score. A 12-way grid combined three tree configurations with four weights. It ranked the mean peer hit rate across the two pre-2023 periods on every ninth scored date, with MAE as the first tiebreaker. The selected combination used 45 depth-2 trees, learning rate 0.06, L2 leaf penalty 10 and a 15% tree weight. The retained specification was run across all matched dates. The project also used the 2023–2026 period for exploratory analysis, so treat the comparison as chronological historical evidence. [Tuning table](reports/ensemble/tuning.csv)
 
 ## Matched daily forecasts
 

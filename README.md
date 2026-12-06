@@ -38,6 +38,6 @@ uv run --frozen mlflow ui --backend-store-uri sqlite:///.mlflow/mlflow.db --host
 
 Open the [local MLflow UI](http://127.0.0.1:5056/) and choose **CSE CatBoost–PLS ranking**. GitHub Actions verifies the public export on pushes. The optional workflow dispatch also retrains from the public CSV and regenerates the export.
 
-## Earlier experiments
+## PLS study
 
-The original PLS experiments used a richer numeric input representation. They are available in the [earlier walkthrough](PLS%20Walkthrough.ipynb) and [archived dashboard](https://chirana07.github.io/cse-bank-ranking/earlier-pls.html). The matched comparison for the deployed model uses PLS and CatBoost trained on the same published dataset. The earlier raw-data pipeline requires the source snapshots identified in the [provenance manifests](data/raw/).
+The [PLS study](https://chirana07.github.io/cse-bank-ranking/earlier-pls.html) uses continuous input features. Its [walkthrough notebook](PLS%20Walkthrough.ipynb) and [source manifests](data/raw/) document that setup. The [ensemble evaluation](RESULTS.md) compares PLS, CatBoost and the ensemble on the shared published dataset.

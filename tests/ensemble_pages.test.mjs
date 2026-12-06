@@ -33,4 +33,6 @@ test("generated dashboard uses the current source assets", () => {
   }
   assert.match(html, /<form id="scenario">/);
   assert.match(html, /data\/published/);
+  assert.match(html, /href="\.\/earlier-pls\.html">PLS study<\/a>/);
+  assert.match(read("docs/earlier-pls.html"), /href="\.\/">Ensemble demo<\/a>/);
 });
