@@ -33,24 +33,24 @@
           <select id="scenario-bank" name="bank">
 <option value="COMB">Commercial Bank (COMB)</option><option value="HNB">Hatton National Bank (HNB)</option><option value="NTB">Nations Trust Bank (NTB)</option><option value="SAMP">Sampath Bank (SAMP)</option><option value="SEYB">Seylan Bank (SEYB)</option>          </select>
         </div>
-        <div class="rank-field">
-          <label for="return-rank">Recent return rank <span>(optional)</span></label>
-          <select id="return-rank" name="trailing_rank_60" aria-describedby="rank-help">
-            <option value="1">1 · Weakest</option>
-            <option value="2">2 · Below the middle</option>
-            <option value="3">3 · Middle</option>
-            <option value="4">4 · Above the middle</option>
-            <option value="5">5 · Strongest</option>
-          </select>
-          <p class="small-note" id="rank-help">Ranks compare the five banks over the last 60 trading sessions.</p>
-        </div>
         <div class="form-actions">
           <button type="submit">Predict</button>
-          <button type="button" id="restore-preset">Restore saved inputs</button>
+          <button type="button" id="restore-preset" hidden>Restore saved inputs</button>
         </div>
         <details class="advanced-inputs">
-          <summary>More inputs</summary>
-          <p class="small-note">Bands run from 1 (lowest) to 5 (highest). A 0 means the value is missing. <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published#feature-bands">Band definitions</a></p>
+          <summary>Edit the saved inputs <span>(optional)</span></summary>
+          <div class="rank-field">
+            <label for="return-rank">Past performance against the other banks</label>
+            <select id="return-rank" name="trailing_rank_60" aria-describedby="rank-help">
+              <option value="1">Weakest of the five</option>
+              <option value="2">Second weakest</option>
+              <option value="3">Middle of the five</option>
+              <option value="4">Second strongest</option>
+              <option value="5">Strongest of the five</option>
+            </select>
+            <p class="small-note" id="rank-help">This looks back at the last 60 trading sessions.</p>
+          </div>
+          <p class="small-note">The other inputs use bands from 1 (lowest) to 5 (highest). A 0 means the value is missing. <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published#feature-bands">Band definitions</a></p>
           <div class="field-grid">
             <div>
               <label for="input-relative_20_band">20-session return versus sector median</label>
@@ -138,6 +138,32 @@
       </details>
     </section>
   </div>
+  <section class="panel picks-panel" aria-labelledby="picks-title">
+    <h2 id="picks-title">Two ways to pick a bank</h2>
+    <p class="panel-note">Both picks use the saved market inputs from <time datetime="2026-11-19">19 November 2026</time>.</p>
+    <div class="picks-grid">
+      <div class="pick">
+        <h3>Model pick</h3>
+        <p class="pick-name">Nations Trust Bank</p>
+        <p class="small-note">Highest three-month prediction among the five banks.</p>
+      </div>
+      <div class="pick">
+        <h3>Simple rule pick</h3>
+        <p class="pick-name">Seylan Bank</p>
+        <p class="small-note">Weakest price return over the previous 60 trading sessions.</p>
+      </div>
+    </div>
+    <details class="evidence-details">
+      <summary>See the five model scores</summary>
+      <ol class="attributions">
+        <li>Nations Trust Bank <strong>+5.26 pp</strong></li>
+        <li>Seylan Bank <strong>+0.49 pp</strong></li>
+        <li>Hatton National Bank <strong>+0.29 pp</strong></li>
+        <li>Commercial Bank <strong>-1.87 pp</strong></li>
+        <li>Sampath Bank <strong>-2.72 pp</strong></li>
+      </ol>
+    </details>
+  </section>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">
     <h2 id="evidence-title">How often did the prediction work?</h2>
     <p class="panel-note">From 2023 to 2026, the model’s top pick beat its peers’ average on <strong>534 of 870</strong> historical dates. The rule that picks the weakest recent bank got <strong>556</strong> hits on the same dates.</p>
@@ -170,17 +196,6 @@
 <td>11/22</td><td>12/22</td><td>11/22</td><td>8/22</td>        </tr><tr><th scope="row">3</th>
 <td>14/21</td><td>15/21</td><td>14/21</td><td>13/21</td>        </tr></tbody>
       </table></div>
-    </details>
-    <details class="evidence-details">
-      <summary>Compare the five banks on their saved inputs</summary>
-      <p class="small-note">All five model estimates use market inputs from 19 November 2026.</p>
-      <ol class="attributions">
-        <li>Nations Trust Bank <strong>+5.26 pp</strong></li>
-        <li>Seylan Bank <strong>+0.49 pp</strong></li>
-        <li>Hatton National Bank <strong>+0.29 pp</strong></li>
-        <li>Commercial Bank <strong>-1.87 pp</strong></li>
-        <li>Sampath Bank <strong>-2.72 pp</strong></li>
-      </ol>
     </details>
   </section>
   <footer class="ensemble-foot">

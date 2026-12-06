@@ -8,7 +8,9 @@ Aim for 4 minutes 40 seconds, including the public demo.
 | 0:35–1:15 | Show the published dataset, the dates, feature bands and one price-return example. |
 | 1:15–2:05 | Explain why the fits follow the calendar. Show how PLS and CatBoost contribute to one score. |
 | 2:05–3:15 | Compare the methods on identical dates. Explain recent hit rate, the overlapping windows and the quarterly check. |
-| 3:15–4:40 | Open the public demo, choose a bank, change its 60-session rank and select **Predict**. Restore the saved inputs and open **How the model got this score** to show SHAP. |
+| 3:15–4:40 | Choose a bank and select **Predict**. Show **Two ways to pick a bank** and explain why the model picks Nations Trust Bank while the rule picks Seylan Bank. Open **How the model got this score** to show SHAP. |
+
+If you demonstrate the what-if example from the slides, choose Commercial Bank and open **Edit the saved inputs**. Change **Past performance against the other banks** from **Second strongest** to **Strongest of the five**, then select **Predict**. The score changes from −1.87 pp to −2.11 pp.
 
 ## Explain the output once
 

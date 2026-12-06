@@ -8,7 +8,7 @@ A three-calendar-month forecasting study and interactive app for five voting sha
 
 ## Run the app
 
-In the web app, choose a bank to load its saved 19 November 2026 feature bands. Select **Predict** to score those inputs, or change the recent return rank to test an alternative. **More inputs** opens the remaining bands. The browser applies the exported CatBoost trees and PLS coefficients. Open **How the model got this score** to see the blend and the saved scenario’s SHAP explanation. [Feature band definitions](data/published/#feature-bands)
+In the web app, choose a bank to load its saved 19 November 2026 feature bands. Select **Predict** to score those inputs. **Two ways to pick a bank** compares the model and the simple rule on the same market snapshot. Open **Edit the saved inputs** for optional what-if tests. The browser applies the exported CatBoost trees and PLS coefficients. Open **How the model got this score** to see the blend and the saved scenario’s SHAP explanation. [Feature band definitions](data/published/#feature-bands)
 
 To run the same app locally, use Python 3 and run:
 

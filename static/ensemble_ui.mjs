@@ -3,6 +3,7 @@ import { predict } from "./ensemble_model.mjs";
 const model = JSON.parse(document.querySelector("#ensemble-model").textContent);
 const form = document.querySelector("#scenario");
 const bank = form.elements.bank;
+const restore = document.querySelector("#restore-preset");
 const result = document.querySelector("#scenario-result");
 const scoreContent = result.querySelector(".score-content");
 const scoreDetails = result.querySelector(".score-details");
@@ -66,6 +67,7 @@ function calculate() {
     result.querySelector(".components").textContent =
       (100 - treeWeight) + "% PLS (" + formatScore(value.linear) + ") + " +
       treeWeight + "% CatBoost (" + formatScore(value.tree) + ")";
+    restore.hidden = isSaved;
     if (isSaved) showExplanation(sample);
     explanation.hidden = !isSaved;
     result.querySelector(".edited-explanation").hidden = isSaved;
@@ -86,8 +88,12 @@ form.addEventListener("change", (event) => {
   if (event.target === bank) {
     loadPreset();
   } else {
+    restore.hidden = false;
     showPending("Inputs changed. Select Predict to see the updated estimate.");
   }
 });
-document.querySelector("#restore-preset").addEventListener("click", loadPreset);
+restore.addEventListener("click", () => {
+  loadPreset();
+  form.querySelector('button[type="submit"]').focus();
+});
 loadPreset();

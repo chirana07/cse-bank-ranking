@@ -35,6 +35,17 @@ test("generated dashboard uses the current source assets", () => {
   assert.match(html, /data\/published/);
   assert.match(html, /href="\.\/earlier-pls\.html">PLS study<\/a>/);
   assert.match(read("docs/earlier-pls.html"), /class="study-return" href="\.\/">.*Back to prediction<\/a>/);
-  assert.match(html, /<details class="advanced-inputs">\s*<summary>More inputs<\/summary>/);
+  const advanced = html.match(/<details class="advanced-inputs">([\s\S]*?)<\/details>/);
+  assert.match(advanced[1], /Edit the saved inputs/);
+  assert.match(advanced[1], /name="trailing_rank_60"/);
+  assert.ok(!html.slice(0, advanced.index).includes('name="trailing_rank_60"'));
   assert.match(html, /<details class="score-details" hidden>/);
+});
+
+test("the saved comparison shows the scored winner and the weakest past bank", () => {
+  const section = html.match(/<section class="panel picks-panel"[\s\S]*?<\/section>/)[0];
+  const modelPick = [...model.snapshots].sort((a, b) => b.score - a.score)[0];
+  const rulePick = model.snapshots.find((sample) => sample.inputs.trailing_rank_60 === 1);
+  assert.ok(section.includes("<h3>Model pick</h3>\n        <p class=\"pick-name\">" + model.banks[modelPick.bank] + "</p>"));
+  assert.ok(section.includes("<h3>Simple rule pick</h3>\n        <p class=\"pick-name\">" + model.banks[rulePick.bank] + "</p>"));
 });

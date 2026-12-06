@@ -15,8 +15,8 @@
   gap: 18px;
   align-items: start;
 }
-.predict-form, .result-card, .evidence-panel { padding: clamp(19px, 3vw, 30px); }
-.predict-form h2, .result-card h2, .evidence-panel h2 { font-size: 1.2rem; }
+.predict-form, .result-card, .picks-panel, .evidence-panel { padding: clamp(19px, 3vw, 30px); }
+.predict-form h2, .result-card h2, .picks-panel h2, .evidence-panel h2 { font-size: 1.2rem; }
 .bank-choice, .rank-field { margin-block: 17px; }
 .bank-choice, .field-grid > div {
   display: grid;
@@ -25,7 +25,6 @@
 }
 .bank-choice label, .rank-field label, .field-grid label { font-weight: 650; font-size: .86rem; }
 .rank-field label { display: block; margin-bottom: 5px; }
-.rank-field label span { color: var(--muted); font-weight: 480; }
 .rank-field .small-note { margin-top: 5px; }
 #scenario select {
   width: 100%;
@@ -61,7 +60,9 @@
 }
 .ensemble-page summary:hover { text-decoration: underline; }
 .advanced-inputs { border-top: 1px solid var(--line); }
-.advanced-inputs .small-note { margin: 0 0 12px; }
+.advanced-inputs summary span { color: var(--muted); font-weight: 480; }
+.advanced-inputs > .small-note { margin: 0 0 12px; }
+.advanced-inputs .rank-field { margin: 2px 0 18px; }
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .result-card {
   min-width: 0;
@@ -102,7 +103,12 @@
 .result-card .attributions li { border-color: #54756a; }
 .attributions li:last-child { border-bottom: 0; }
 .attributions strong { flex: none; font-family: var(--numeric); }
-.evidence-panel { margin-top: 22px; scroll-margin-top: 16px; }
+.picks-panel, .evidence-panel { margin-top: 22px; scroll-margin-top: 16px; }
+.picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pick { padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pick h3 { margin: 0 0 3px; color: var(--muted); font-size: .8rem; font-weight: 660; }
+.pick-name { margin: 0; font-size: 1.13rem; font-weight: 720; }
+.pick .small-note { margin-top: 4px; }
 .evidence-details { margin-top: 10px; border-top: 1px solid var(--line); }
 .evidence-details .table-scroll { margin-block: 8px; }
 .evidence-panel caption { padding-block: 8px; text-align: left; font-weight: 650; }
@@ -124,5 +130,5 @@
 }
 @media (max-width: 420px) {
   .ensemble-page main { width: calc(100% - 28px); }
-  .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .field-grid, .picks-grid { grid-template-columns: minmax(0, 1fr); }
 }

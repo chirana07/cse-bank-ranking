@@ -34,24 +34,24 @@
             {% for symbol, name in model.banks.items() %}<option value="{{ symbol }}">{{ name }} ({{ symbol }})</option>{% endfor %}
           </select>
         </div>
-        <div class="rank-field">
-          <label for="return-rank">Recent return rank <span>(optional)</span></label>
-          <select id="return-rank" name="{{ rank }}" aria-describedby="rank-help">
-            <option value="1">1 · Weakest</option>
-            <option value="2">2 · Below the middle</option>
-            <option value="3">3 · Middle</option>
-            <option value="4">4 · Above the middle</option>
-            <option value="5">5 · Strongest</option>
-          </select>
-          <p class="small-note" id="rank-help">Ranks compare the five banks over the last 60 trading sessions.</p>
-        </div>
         <div class="form-actions">
           <button type="submit">Predict</button>
-          <button type="button" id="restore-preset">Restore saved inputs</button>
+          <button type="button" id="restore-preset" hidden>Restore saved inputs</button>
         </div>
         <details class="advanced-inputs">
-          <summary>More inputs</summary>
-          <p class="small-note">Bands run from 1 (lowest) to 5 (highest). A 0 means the value is missing. <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published#feature-bands">Band definitions</a></p>
+          <summary>Edit the saved inputs <span>(optional)</span></summary>
+          <div class="rank-field">
+            <label for="return-rank">Past performance against the other banks</label>
+            <select id="return-rank" name="{{ rank }}" aria-describedby="rank-help">
+              <option value="1">Weakest of the five</option>
+              <option value="2">Second weakest</option>
+              <option value="3">Middle of the five</option>
+              <option value="4">Second strongest</option>
+              <option value="5">Strongest of the five</option>
+            </select>
+            <p class="small-note" id="rank-help">This looks back at the last 60 trading sessions.</p>
+          </div>
+          <p class="small-note">The other inputs use bands from 1 (lowest) to 5 (highest). A 0 means the value is missing. <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published#feature-bands">Band definitions</a></p>
           <div class="field-grid">
             {% for field, label in model.labels.items() if field != rank %}
             <div>
@@ -88,6 +88,32 @@
       </details>
     </section>
   </div>
+  {% set ranked = model.snapshots|sort(attribute="score", reverse=true) %}
+  {% set rule_pick = (model.snapshots|sort(attribute="inputs." ~ rank))|first %}
+  <section class="panel picks-panel" aria-labelledby="picks-title">
+    <h2 id="picks-title">Two ways to pick a bank</h2>
+    <p class="panel-note">Both picks use the saved market inputs from <time datetime="{{ model.snapshot }}">{{ model.snapshot_label }}</time>.</p>
+    <div class="picks-grid">
+      <div class="pick">
+        <h3>Model pick</h3>
+        <p class="pick-name">{{ model.banks[ranked[0].bank] }}</p>
+        <p class="small-note">Highest three-month prediction among the five banks.</p>
+      </div>
+      <div class="pick">
+        <h3>Simple rule pick</h3>
+        <p class="pick-name">{{ model.banks[rule_pick.bank] }}</p>
+        <p class="small-note">Weakest price return over the previous 60 trading sessions.</p>
+      </div>
+    </div>
+    <details class="evidence-details">
+      <summary>See the five model scores</summary>
+      <ol class="attributions">
+        {% for sample in ranked %}
+        <li>{{ model.banks[sample.bank] }} <strong>{{ "%+.2f"|format(sample.score * 100) }} pp</strong></li>
+        {% endfor %}
+      </ol>
+    </details>
+  </section>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">
     <h2 id="evidence-title">How often did the prediction work?</h2>
     <p class="panel-note">From 2023 to 2026, the model’s top pick beat its peers’ average on <strong>{{ model_rows[0].periods[-1].hits }} of {{ model_rows[0].periods[-1].dates }}</strong> historical dates. The rule that picks the weakest recent bank got <strong>{{ model_rows[3].periods[-1].hits }}</strong> hits on the same dates.</p>
@@ -111,15 +137,6 @@
           {% for row in model_rows %}{% set value = row.quarters[phase_index] %}<td>{{ value.hits }}/{{ value.dates }}</td>{% endfor %}
         </tr>{% endfor %}</tbody>
       </table></div>
-    </details>
-    <details class="evidence-details">
-      <summary>Compare the five banks on their saved inputs</summary>
-      <p class="small-note">All five model estimates use market inputs from {{ model.snapshot_label }}.</p>
-      <ol class="attributions">
-        {% for sample in model.snapshots|sort(attribute="score", reverse=true) %}
-        <li>{{ model.banks[sample.bank] }} <strong>{{ "%+.2f"|format(sample.score * 100) }} pp</strong></li>
-        {% endfor %}
-      </ol>
     </details>
   </section>
   <footer class="ensemble-foot">
