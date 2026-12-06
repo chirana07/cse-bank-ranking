@@ -1,7 +1,8 @@
-"""Record the reproducible ranking run and its evaluation files in local MLflow."""
+"""Track the reproducible ranking run and evaluation files in MLflow."""
 
 import hashlib
 import json
+import os
 
 import mlflow
 import pandas as pd
@@ -12,9 +13,12 @@ from src.ensemble import ARTIFACTS, HYBRID, PERIODS, REPORTS
 
 
 def main():
-    tracking = ROOT / ".mlflow"
-    tracking.mkdir(exist_ok=True)
-    mlflow.set_tracking_uri(f"sqlite:///{tracking / 'mlflow.db'}")
+    uri = os.environ.get("MLFLOW_TRACKING_URI")
+    if not uri:
+        tracking = ROOT / ".mlflow"
+        tracking.mkdir(exist_ok=True)
+        uri = f"sqlite:///{tracking / 'mlflow.db'}"
+    mlflow.set_tracking_uri(uri)
     mlflow.set_experiment("CSE CatBoost–PLS ranking")
     summary = json.loads((ARTIFACTS / "summary.json").read_text())
     periods = pd.read_csv(REPORTS / "periods.csv").set_index(["model", "period"])
@@ -32,7 +36,7 @@ def main():
             mlflow.log_artifact(str(ARTIFACTS / name), artifact_path="model")
         for name in ("tuning.csv", "periods.csv", "quarterly.csv", "metrics.csv"):
             mlflow.log_artifact(str(REPORTS / name), artifact_path="evaluation")
-        print(f"Tracked run {run.info.run_id} in {tracking / 'mlflow.db'}.")
+        print(f"MLflow run: {run.info.run_id}")
 
 
 if __name__ == "__main__":

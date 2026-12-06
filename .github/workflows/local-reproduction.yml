@@ -20,6 +20,7 @@ jobs:
   reproduce:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,4 +28,20 @@ jobs:
           node-version: "22"
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
-      - run: make pages test track
+      - name: Reproduce and verify the model
+        run: make pages test
+      - name: Record the run in MLflow
+        run: make track
+        env:
+          MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI }}
+          MLFLOW_TRACKING_USERNAME: ${{ secrets.MLFLOW_TRACKING_USERNAME }}
+          MLFLOW_TRACKING_PASSWORD: ${{ secrets.MLFLOW_TRACKING_PASSWORD }}
+      - name: Save the reproduced release
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cse-ranking-reproduction
+          if-no-files-found: error
+          path: |
+            artifacts_ensemble/
+            reports/ensemble/
+            docs/
