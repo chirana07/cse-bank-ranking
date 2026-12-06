@@ -3,6 +3,7 @@
 import csv
 import json
 from datetime import date
+from hashlib import sha256
 from shutil import copyfile
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -52,15 +53,19 @@ def export_site():
     output = ROOT / "docs"
     assets = output / "static"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in ("app.css", "ensemble.css", "ensemble_ui.mjs", "ensemble_model.mjs"):
-        copyfile(ROOT / "static" / name, assets / name)
+    asset_versions = {}
+    for name in ("app.css", "app.js", "ensemble.css", "ensemble_ui.mjs", "ensemble_model.mjs"):
+        source = ROOT / "static" / name
+        copyfile(source, assets / name)
+        asset_versions[name] = sha256(source.read_bytes()).hexdigest()[:10]
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(),
         trim_blocks=True, lstrip_blocks=True,
     )
     snapshot_label = date.fromisoformat(model["snapshot"]).strftime("%d %B %Y").lstrip("0")
     html = env.get_template("ensemble.html").render(
-        model={**model, "snapshot_label": snapshot_label}, model_rows=comparison, periods=PERIODS, rank=RANK,
+        model={**model, "snapshot_label": snapshot_label}, model_rows=comparison,
+        periods=PERIODS, rank=RANK, asset_versions=asset_versions,
     )
     (output / "index.html").write_text(html, encoding="utf-8")
     (output / ".nojekyll").touch()

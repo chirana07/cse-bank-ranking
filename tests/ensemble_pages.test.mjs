@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 
@@ -31,6 +32,10 @@ test("generated dashboard uses the current source assets", () => {
   for (const file of ["app.css", "ensemble.css", "ensemble_model.mjs", "ensemble_ui.mjs"]) {
     assert.equal(read("docs/static/" + file), read("static/" + file));
   }
+  for (const file of ["app.css", "ensemble.css", "ensemble_ui.mjs"]) {
+    const version = createHash("sha256").update(read("static/" + file)).digest("hex").slice(0, 10);
+    assert.ok(html.includes("./static/" + file + "?v=" + version));
+  }
   assert.match(html, /<form id="scenario">/);
   assert.match(html, /data\/published/);
   assert.match(html, /href="\.\/earlier-pls\.html">PLS study<\/a>/);
@@ -48,4 +53,12 @@ test("the saved comparison shows the scored winner and the weakest past bank", (
   const rulePick = model.snapshots.find((sample) => sample.inputs.trailing_rank_60 === 1);
   assert.ok(section.includes("<h3>Model pick</h3>\n        <p class=\"pick-name\">" + model.banks[modelPick.bank] + "</p>"));
   assert.ok(section.includes("<h3>Simple rule pick</h3>\n        <p class=\"pick-name\">" + model.banks[rulePick.bank] + "</p>"));
+});
+
+test("hit rates lead with the percentage and show the actual count beside it", () => {
+  const summary = html.match(/<dl class="picks-grid hit-summary">([\s\S]*?)<\/dl>/)[1];
+  assert.match(summary, /<strong>61\.4%<\/strong> <small class="hit-count">534\/870<\/small>/);
+  assert.match(summary, /<strong>63\.9%<\/strong> <small class="hit-count">556\/870<\/small>/);
+  assert.match(html, /<strong>70\.0%<\/strong> <small class="hit-count">14\/20<\/small>/);
+  assert.match(html, /class="score-unit">of starting value<\/span>/);
 });

@@ -10,7 +10,7 @@ Aim for 4 minutes 40 seconds, including the public demo.
 | 2:05–3:15 | Compare the methods on identical dates. Explain recent hit rate, the overlapping windows and the quarterly check. |
 | 3:15–4:40 | Choose a bank and select **Predict**. Show **Two ways to pick a bank** and explain why the model picks Nations Trust Bank while the rule picks Seylan Bank. Open **How the model got this score** to show SHAP. |
 
-If you demonstrate the what-if example from the slides, choose Commercial Bank and open **Edit the saved inputs**. Change **Past performance against the other banks** from **Second strongest** to **Strongest of the five**, then select **Predict**. The score changes from −1.87 pp to −2.11 pp.
+If you demonstrate the what-if example from the slides, choose Commercial Bank and open **Edit the saved inputs**. Change **Past performance against the other banks** from **Second strongest** to **Strongest of the five**, then select **Predict**. The score changes from −1.87% to −2.11% of starting value.
 
 ## Explain the output once
 

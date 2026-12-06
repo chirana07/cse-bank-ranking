@@ -74,8 +74,9 @@
 .result-card .score-status { min-height: 128px; margin-block: 19px; }
 .result-card .score-context, .result-card .pending { color: #cbe4d9; font-size: .85rem; }
 .result-card .score-context { margin-bottom: 6px; }
+.result-card .score-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-bottom: 12px; }
+.result-card .score-unit { color: #cbe4d9; font-size: .83rem; }
 .result-card .score {
-  margin-bottom: 12px;
   color: var(--paper);
   font-size: clamp(2.25rem, 6vw, 3.9rem);
   font-weight: 735;
@@ -106,9 +107,11 @@
 .picks-panel, .evidence-panel { margin-top: 22px; scroll-margin-top: 16px; }
 .picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pick { padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.pick h3 { margin: 0 0 3px; color: var(--muted); font-size: .8rem; font-weight: 660; }
+.pick h3, .hit-summary dt { margin: 0 0 3px; color: var(--muted); font-size: .8rem; font-weight: 660; }
 .pick-name { margin: 0; font-size: 1.13rem; font-weight: 720; }
 .pick .small-note { margin-top: 4px; }
+.hit-summary { margin: 14px 0; }
+.hit-summary dd { margin: 0; font-size: 1.4rem; line-height: 1.25; }
 .evidence-details { margin-top: 10px; border-top: 1px solid var(--line); }
 .evidence-details .table-scroll { margin-block: 8px; }
 .evidence-panel caption { padding-block: 8px; text-align: left; font-weight: 650; }

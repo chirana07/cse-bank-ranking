@@ -1,12 +1,15 @@
+{% macro hit_rate(row) -%}
+<span class="hit-rate"><strong>{{ "%.1f"|format(row.hits|int * 100 / row.dates|int) }}%</strong> <small class="hit-count">{{ row.hits }}/{{ row.dates }}</small></span>
+{%- endmacro %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSE Bank Ranking | Three-month forecast</title>
-<link rel="stylesheet" href="./static/app.css">
-<link rel="stylesheet" href="./static/ensemble.css">
-<script type="module" src="./static/ensemble_ui.mjs"></script>
+<link rel="stylesheet" href="./static/app.css?v={{ asset_versions["app.css"] }}">
+<link rel="stylesheet" href="./static/ensemble.css?v={{ asset_versions["ensemble.css"] }}">
+<script type="module" src="./static/ensemble_ui.mjs?v={{ asset_versions["ensemble_ui.mjs"] }}"></script>
 </head>
 <body class="ensemble-page">
 <a class="skip-link" href="#predict">Skip to prediction</a>
@@ -72,7 +75,7 @@
         <p class="pending">Loading saved inputs…</p>
         <div class="score-content" hidden>
           <p class="score-context"></p>
-          <p class="score"></p>
+          <p class="score-amount"><span class="score"></span> <span class="score-unit">of starting value</span></p>
           <p class="score-meaning"></p>
         </div>
       </div>
@@ -82,7 +85,7 @@
         <p class="edited-explanation" hidden>Restore the saved inputs to see the feature explanation.</p>
         <section id="saved-explanation" hidden>
           <h3>What moved the saved score</h3>
-          <p>SHAP shows how the model’s inputs moved the score up or down from its reference of <strong class="reference"></strong>.</p>
+          <p>SHAP shows how inputs move the estimate up or down. The reference is <strong class="reference"></strong> of starting value.</p>
           <ul class="attributions"></ul>
         </section>
       </details>
@@ -107,25 +110,36 @@
     </div>
     <details class="evidence-details">
       <summary>See the five model scores</summary>
+      <p class="small-note">Each score is the forecast gap as a percentage of starting value.</p>
       <ol class="attributions">
         {% for sample in ranked %}
-        <li>{{ model.banks[sample.bank] }} <strong>{{ "%+.2f"|format(sample.score * 100) }} pp</strong></li>
+        <li>{{ model.banks[sample.bank] }} <strong>{{ "%+.2f"|format(sample.score * 100) }}%</strong></li>
         {% endfor %}
       </ol>
     </details>
   </section>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">
     <h2 id="evidence-title">How often did the prediction work?</h2>
-    <p class="panel-note">From 2023 to 2026, the model’s top pick beat its peers’ average on <strong>{{ model_rows[0].periods[-1].hits }} of {{ model_rows[0].periods[-1].dates }}</strong> historical dates. The rule that picks the weakest recent bank got <strong>{{ model_rows[3].periods[-1].hits }}</strong> hits on the same dates.</p>
+    <p class="panel-note">How often each pick beat the average return of its four peers on the same dates in 2023–2026.</p>
+    <dl class="picks-grid hit-summary">
+      <div class="pick">
+        <dt>Model pick</dt>
+        <dd>{{ hit_rate(model_rows[0].periods[-1]) }}</dd>
+      </div>
+      <div class="pick">
+        <dt>Simple rule pick</dt>
+        <dd>{{ hit_rate(model_rows[3].periods[-1]) }}</dd>
+      </div>
+    </dl>
     <details class="evidence-details">
       <summary>See the full model comparison</summary>
       <p class="small-note">A peer hit means the selected bank beat the average return of the other four. MAE is the average size of the return forecast error. F1 balances how often predicted outperformance was correct with how many outperformers the model caught.</p>
       <div class="table-scroll"><table>
         <caption>Matched daily forecasts</caption>
-        <thead><tr><th scope="col">Method</th>{% for period in periods %}<th scope="col">{{ period }} hits</th>{% endfor %}<th scope="col">Recent MAE</th><th scope="col">Recent F1</th></tr></thead>
+        <thead><tr><th scope="col">Method</th>{% for period in periods %}<th scope="col">{{ period }} hits</th>{% endfor %}<th scope="col">Recent MAE<br>(percentage points)</th><th scope="col">Recent F1</th></tr></thead>
         <tbody>{% for row in model_rows %}<tr><th scope="row">{{ row.model }}</th>
-          {% for cell in row.periods %}<td>{{ cell.hits }}/{{ cell.dates }}<br><span class="small-note">{{ "%.1f"|format(cell.hits|int * 100 / cell.dates|int) }}%</span></td>{% endfor %}
-          <td>{{ ("%.2f pp"|format(row.recent.mae_pp|float)) if row.recent.mae_pp else "—" }}</td>
+          {% for cell in row.periods %}<td>{{ hit_rate(cell) }}</td>{% endfor %}
+          <td>{{ ("%.2f"|format(row.recent.mae_pp|float)) if row.recent.mae_pp else "—" }}</td>
           <td>{{ ("%.3f"|format(row.recent.direction_f1|float)) if row.recent.direction_f1 else "—" }}</td>
         </tr>{% endfor %}</tbody>
       </table></div>
@@ -134,7 +148,7 @@
         <caption>Quarterly sensitivity checks</caption>
         <thead><tr><th scope="col">Quarterly schedule</th>{% for row in model_rows %}<th scope="col">{{ row.model }}</th>{% endfor %}</tr></thead>
         <tbody>{% for cell in model_rows[0].quarters %}{% set phase_index = loop.index0 %}<tr><th scope="row">{{ cell.phase }}</th>
-          {% for row in model_rows %}{% set value = row.quarters[phase_index] %}<td>{{ value.hits }}/{{ value.dates }}</td>{% endfor %}
+          {% for row in model_rows %}{% set value = row.quarters[phase_index] %}<td>{{ hit_rate(value) }}</td>{% endfor %}
         </tr>{% endfor %}</tbody>
       </table></div>
     </details>

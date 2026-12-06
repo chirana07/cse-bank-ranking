@@ -127,16 +127,22 @@ showExplanation();
 
 function metric(label, value, note) {
   const card = node("div", undefined, "metric-card");
-  card.append(node("p", label, "meta"), node("p", value, "overview-value"), node("p", note, "subtext"));
+  const primary = node("p", undefined, "overview-value");
+  primary.append(value);
+  card.append(node("p", label, "meta"), primary, node("p", note, "subtext"));
   return card;
 }
 
+function hitRate(hits, dates) {
+  const value = node("span", undefined, "hit-rate");
+  value.append(node("strong", percent(hits / dates)), node("small", hits + "/" + dates, "hit-count"));
+  return value;
+}
+
 element("model-metrics").append(
-  metric("Recent model hits", selected.recent_hits + "/" + selected.recent_dates,
-    percent(selected.recent_hits / selected.recent_dates) + " of dates · " +
+  metric("Recent model hit rate", hitRate(selected.recent_hits, selected.recent_dates),
     percent(selected.recent_equal_year_hit_rate) + " with equal year weight"),
-  metric("Recent benchmark hits", selected.recent_benchmark_hits + "/" + selected.recent_dates,
-    percent(selected.recent_benchmark_hits / selected.recent_dates) + " of dates · " +
+  metric("Recent benchmark hit rate", hitRate(selected.recent_benchmark_hits, selected.recent_dates),
     percent(selected.recent_benchmark_equal_year_hit_rate) + " with equal year weight"),
   metric("Quarterly schedules won", selected.quarterly_wins + " of " + selected.quarterly_schedules,
     "Compared with the 60-session laggard"),
@@ -187,9 +193,9 @@ element("pick-chart").append(node("p", biggest.symbol + " accounted for " + bigg
   biggest.dates + " PLS picks.", "small-note"));
 
 const recent = data.periods.filter((row) => row.period === "2023–2026");
-function hitCount(rows, name) {
+function hitRateFor(rows, name) {
   const score = rows.find((row) => row.model === name);
-  return score ? score.hits + "/" + score.dates : "—";
+  return score ? hitRate(score.hits, score.dates) : "—";
 }
 
 function resultsRow(table, label, rows, models) {
@@ -197,7 +203,11 @@ function resultsRow(table, label, rows, models) {
   const heading = node("th", label);
   heading.scope = "row";
   item.append(heading);
-  for (const model of models) item.append(node("td", hitCount(rows, model), model === selected.model ? "value" : ""));
+  for (const model of models) {
+    const cell = node("td", undefined, model === selected.model ? "value" : "");
+    cell.append(hitRateFor(rows, model));
+    item.append(cell);
+  }
   element(table).append(item);
 }
 
@@ -220,7 +230,9 @@ for (const [label, name] of [["All 23 numeric inputs", data.models.full_pls], ["
   const line = node("tr");
   const heading = node("th", label);
   heading.scope = "row";
-  line.append(heading, node("td", hitCount(recent, name), "value"));
+  const cell = node("td", undefined, "value");
+  cell.append(hitRateFor(recent, name));
+  line.append(heading, cell);
   comparison.append(line);
 }
 xai.append(comparison, node("p", "Matched 2023–2026 forecasts. LIME provides another local explanation.", "small-note"));

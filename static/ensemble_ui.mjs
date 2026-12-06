@@ -14,7 +14,7 @@ const magnitude = (value) => Math.abs(value * 100).toFixed(2);
 const formatScore = (value) => {
   const amount = magnitude(value);
   const sign = Number(amount) === 0 ? "" : value < 0 ? "−" : "+";
-  return sign + amount + " pp";
+  return sign + amount + "%";
 };
 
 function showPending(message) {
@@ -54,11 +54,11 @@ function calculate() {
   try {
     const value = predict(model, bank.value, fields);
     const isSaved = Object.entries(sample.inputs).every(([field, band]) => fields[field] === band);
-    const direction = value.score < 0 ? "trail" : "beat";
+    const direction = value.score < 0 ? "below" : "above";
     const amount = magnitude(value.score);
     const meaning = Number(amount) === 0
-      ? "Estimated to perform about the same as the average of the other four banks."
-      : "Estimated to " + direction + " the other four banks’ average return by " + amount + " percentage points.";
+      ? "Starting at Rs. 100 each, this bank is expected to finish about even with the four-bank average."
+      : "Starting at Rs. 100 each, this bank is expected to finish Rs. " + amount + " " + direction + " the four-bank average.";
 
     result.querySelector(".score").textContent = formatScore(value.score);
     result.querySelector(".score-context").textContent = model.banks[bank.value] + (isSaved ? " · saved inputs" : " · edited inputs");

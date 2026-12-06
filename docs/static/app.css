@@ -183,6 +183,8 @@ details[open] summary { margin-bottom: 5px; }
 .metric-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: var(--shadow); }
 .metric-card:first-child { border-color: #aed4bd; background: var(--mint); }
 .metric-card .overview-value { font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.hit-rate { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; font-variant-numeric: tabular-nums; }
+.hit-count { color: var(--muted); font-size: .76em; font-weight: 500; white-space: nowrap; }
 .evidence-table th { white-space: nowrap; }
 .evidence-charts { margin-bottom: 19px; }
 .evidence-charts .panel { height: 100%; }
