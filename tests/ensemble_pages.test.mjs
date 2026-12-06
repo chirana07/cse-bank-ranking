@@ -40,10 +40,10 @@ test("generated dashboard uses the current source assets", () => {
   assert.match(html, /data\/published/);
   assert.match(html, /href="\.\/earlier-pls\.html">PLS study<\/a>/);
   assert.match(read("docs/earlier-pls.html"), /class="study-return" href="\.\/">.*Back to prediction<\/a>/);
-  const advanced = html.match(/<details class="advanced-inputs">([\s\S]*?)<\/details>/);
-  assert.match(advanced[1], /Edit the saved inputs/);
-  assert.match(advanced[1], /name="trailing_rank_60"/);
-  assert.ok(!html.slice(0, advanced.index).includes('name="trailing_rank_60"'));
+  const form = html.match(/<form id="scenario">([\s\S]*?)<\/form>/)[1];
+  const fields = [...form.matchAll(/<select [^>]*name="([^"]+)"/g)].map(([, field]) => field);
+  assert.deepEqual(fields, ["bank"]);
+  assert.match(form, /<button type="submit">Predict<\/button>/);
   assert.match(html, /<details class="score-details" hidden>/);
 });
 

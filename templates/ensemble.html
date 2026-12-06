@@ -29,7 +29,7 @@
   <div class="ensemble-grid">
     <section class="panel predict-form" aria-labelledby="scenario-title">
       <h2 id="scenario-title">Choose a bank</h2>
-      <p class="panel-note">Each bank starts with saved market inputs from <time datetime="{{ model.snapshot }}">{{ model.snapshot_label }}</time>.</p>
+      <p class="panel-note">The app automatically uses the selected bank’s market data from <time datetime="{{ model.snapshot }}">{{ model.snapshot_label }}</time>.</p>
       <form id="scenario">
         <div class="bank-choice">
           <label for="scenario-bank">Bank</label>
@@ -39,34 +39,7 @@
         </div>
         <div class="form-actions">
           <button type="submit">Predict</button>
-          <button type="button" id="restore-preset" hidden>Restore saved inputs</button>
         </div>
-        <details class="advanced-inputs">
-          <summary>Edit the saved inputs <span>(optional)</span></summary>
-          <div class="rank-field">
-            <label for="return-rank">Past performance against the other banks</label>
-            <select id="return-rank" name="{{ rank }}" aria-describedby="rank-help">
-              <option value="1">Weakest of the five</option>
-              <option value="2">Second weakest</option>
-              <option value="3">Middle of the five</option>
-              <option value="4">Second strongest</option>
-              <option value="5">Strongest of the five</option>
-            </select>
-            <p class="small-note" id="rank-help">This looks back at the last 60 trading sessions.</p>
-          </div>
-          <p class="small-note">The other inputs use bands from 1 (lowest) to 5 (highest). A 0 means the value is missing. <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published#feature-bands">Band definitions</a></p>
-          <div class="field-grid">
-            {% for field, label in model.labels.items() if field != rank %}
-            <div>
-              <label for="input-{{ field }}">{{ label }}</label>
-              <select id="input-{{ field }}" name="{{ field }}">
-                <option value="0">0 · Missing</option>
-                {% for level in range(1, 6) %}<option value="{{ level }}">{{ level }}</option>{% endfor %}
-              </select>
-            </div>
-            {% endfor %}
-          </div>
-        </details>
       </form>
     </section>
     <section class="result-card" id="scenario-result" aria-labelledby="result-title">
@@ -82,9 +55,8 @@
       <details class="score-details" hidden>
         <summary>How the model got this score</summary>
         <p class="components"></p>
-        <p class="edited-explanation" hidden>Restore the saved inputs to see the feature explanation.</p>
-        <section id="saved-explanation" hidden>
-          <h3>What moved the saved score</h3>
+        <section id="saved-explanation">
+          <h3>What moved this score</h3>
           <p>SHAP shows how inputs move the estimate up or down. The reference is <strong class="reference"></strong> of starting value.</p>
           <ul class="attributions"></ul>
         </section>

@@ -17,15 +17,13 @@
 }
 .predict-form, .result-card, .picks-panel, .evidence-panel { padding: clamp(19px, 3vw, 30px); }
 .predict-form h2, .result-card h2, .picks-panel h2, .evidence-panel h2 { font-size: 1.2rem; }
-.bank-choice, .rank-field { margin-block: 17px; }
-.bank-choice, .field-grid > div {
+.bank-choice {
+  margin-block: 17px;
   display: grid;
   align-content: start;
   gap: 5px;
 }
-.bank-choice label, .rank-field label, .field-grid label { font-weight: 650; font-size: .86rem; }
-.rank-field label { display: block; margin-bottom: 5px; }
-.rank-field .small-note { margin-top: 5px; }
+.bank-choice label { font-weight: 650; font-size: .86rem; }
 #scenario select {
   width: 100%;
   min-width: 0;
@@ -36,7 +34,7 @@
   background-color: var(--surface);
   color: var(--ink);
 }
-.form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-block: 21px 14px; }
+.form-actions { margin-top: 21px; }
 .form-actions button {
   min-height: 44px;
   padding: 8px 17px;
@@ -47,9 +45,7 @@
   font-weight: 690;
   cursor: pointer;
 }
-.form-actions button[type="submit"]:hover { background: var(--navy); }
-.form-actions button[type="button"] { background: var(--paper); color: var(--green); }
-.form-actions button[type="button"]:hover { background: var(--mint); }
+.form-actions button:hover { background: var(--navy); }
 .ensemble-page summary {
   min-height: 44px;
   padding-block: 10px;
@@ -59,11 +55,6 @@
   cursor: pointer;
 }
 .ensemble-page summary:hover { text-decoration: underline; }
-.advanced-inputs { border-top: 1px solid var(--line); }
-.advanced-inputs summary span { color: var(--muted); font-weight: 480; }
-.advanced-inputs > .small-note { margin: 0 0 12px; }
-.advanced-inputs .rank-field { margin: 2px 0 18px; }
-.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .result-card {
   min-width: 0;
   background: var(--navy);
@@ -133,5 +124,5 @@
 }
 @media (max-width: 420px) {
   .ensemble-page main { width: calc(100% - 28px); }
-  .field-grid, .picks-grid { grid-template-columns: minmax(0, 1fr); }
+  .picks-grid { grid-template-columns: minmax(0, 1fr); }
 }
