@@ -1,6 +1,6 @@
 # CSE bank outperformance dataset
 
-[Download the final model training CSV](bank_outperformance.csv). This is the dataset read directly by the CatBoost–PLS training pipeline. It contains **14,775 observations** across 2,955 eligible trading dates from **8 July 2002 to 19 August 2026**. There are five records per date, one for each voting share in the study.
+[Download the final model training CSV](bank_outperformance.csv). This is the dataset read directly by the CatBoost–PLS training pipeline. It contains **14,775 observations** across 2,955 eligible trading dates from **8 July 2002 to 19 August 2026**. There are five records per date, one for each voting share in the study. [Hugging Face mirror](https://huggingface.co/datasets/Chirana/cse-bank-outperformance)
 
 | Code | Bank |
 | --- | --- |

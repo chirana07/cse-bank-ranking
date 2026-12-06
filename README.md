@@ -3,7 +3,7 @@
 A three-calendar-month forecasting study and interactive app for five voting shares on the Colombo Stock Exchange. The CatBoost–PLS ensemble predicts a bank’s price return minus the average return of the other four banks. The app shows that gap as a percentage of the starting value. For example, +2% means a bank starting at Rs. 100 is forecast to finish Rs. 2 above its four peers’ average, if each also starts at Rs. 100.
 
 - [Public prediction app](https://chirana07.github.io/cse-bank-ranking/)
-- [Published training dataset and data card](https://github.com/chirana07/cse-bank-ranking/tree/main/data/published) · [Original data sources](data/raw/README.md)
+- [Published training dataset and data card](https://github.com/chirana07/cse-bank-ranking/tree/main/data/published) · [Hugging Face mirror](https://huggingface.co/datasets/Chirana/cse-bank-outperformance) · [Original data sources](data/raw/README.md)
 - [Evaluation and methodology](RESULTS.md) · [Build walkthrough notebook](CSE%20Model%20Walkthrough.ipynb)
 
 ## Run the app
