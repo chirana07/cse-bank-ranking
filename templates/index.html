@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#112b3a">
+  <meta name="theme-color" content="#102e28">
   <title>CSE Bank Ranking</title>
   <link rel="stylesheet" href="{{ static_prefix ~ 'app.css' if static_prefix is defined else url_for('static', filename='app.css') }}">
   <script type="application/json" id="study-data">{{ data | tojson }}</script>
@@ -28,39 +28,36 @@
 <main id="main-content">
   <p class="decision-note" id="script-status">Enable JavaScript to view the forecast scores, explanations and replay. If JavaScript is enabled, reload the page.</p>
   <section id="forecast" class="page">
-    <header class="page-heading">
-      <div>
+    <header class="forecast-hero">
+      <div class="hero-intro">
+        <p class="hero-context">Colombo Stock Exchange · Three-month horizon</p>
         <h1 tabindex="-1">Bank outperformance forecast</h1>
-        <p>3 calendar months ahead · Partial Least Squares (PLS)</p>
+        <p class="hero-method">Partial Least Squares with SHAP-selected features</p>
+        <p class="forecast-as-of">Forecast as of <time id="origin" datetime="{{ data.forecast.origin }}">{{ data.forecast.origin }}</time></p>
       </div>
-      <span class="status">Saved market snapshot</span>
+      <div class="hero-summary">
+        <div class="hero-leaders">
+          <div>
+            <p class="meta">Model pick</p>
+            <p class="top-symbol">{{ data.forecast.banks[0].symbol }}</p>
+            <p class="company">{{ data.forecast.banks[0].name }}</p>
+          </div>
+          <div class="hero-score">
+            <p class="meta">Estimated peer excess</p>
+            <p class="overview-value" id="top-score">{{ "%+.2f"|format(100 * data.forecast.banks[0].score) }}%</p>
+            <p class="company">Compared with the other four banks</p>
+          </div>
+        </div>
+        <div class="hero-benchmark">
+          <div><span class="meta">Benchmark pick</span><strong>{{ data.forecast.benchmark_pick }}</strong></div>
+          <span>{{ data.forecast.benchmark_rule }}</span>
+        </div>
+      </div>
     </header>
-    <div class="overview">
-      <div class="overview-primary">
-        <p class="meta">Model pick</p>
-        <p class="top-symbol">{{ data.forecast.banks[0].symbol }}</p>
-        <p class="company">{{ data.forecast.banks[0].name }}</p>
-      </div>
-      <div class="overview-box">
-        <p class="meta">Estimated peer excess</p>
-        <p class="overview-value" id="top-score"></p>
-        <p class="subtext">Ranking score against the other four banks’ average return.</p>
-      </div>
-      <div class="overview-box divider">
-        <p class="meta">Benchmark pick</p>
-        <p class="overview-value">{{ data.forecast.benchmark_pick }}</p>
-        <p class="subtext">{{ data.forecast.benchmark_rule }}</p>
-      </div>
-      <div class="overview-box divider">
-        <p class="meta">Forecast as of</p>
-        <p class="overview-value as-of" id="origin"></p>
-        <p class="subtext">Using closing prices from the saved snapshot.</p>
-      </div>
-    </div>
     <div class="columns">
       <section class="panel">
         <h2>Five-bank ranking</h2>
-        <p class="panel-note">Select a bank to see why it received its score.</p>
+        <p class="panel-note">Select a bank to inspect its score.</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Bank ranking table">
           <table class="rank-table">
             <thead><tr><th scope="col">Bank</th>{% if not public_export %}<th scope="col">Close</th>{% endif %}<th scope="col">60-session return</th><th scope="col">Score</th></tr></thead>
@@ -75,9 +72,13 @@
         </div>
         <div class="explain-controls">
           <div><label for="bank-select">Bank</label><select id="bank-select"></select></div>
-          <div><label for="explain-method">Method</label>
-            <select id="explain-method"><option value="shap">SHAP</option><option value="lime">LIME</option></select>
-          </div>
+          <fieldset id="explain-method" class="method-switch">
+            <legend>Method</legend>
+            <div class="method-options">
+              <label><input type="radio" name="explanation-method" value="shap" checked><span>SHAP</span></label>
+              <label><input type="radio" name="explanation-method" value="lime"><span>LIME</span></label>
+            </div>
+          </fieldset>
         </div>
         <div id="explanation" aria-live="polite"></div>
       </section>

@@ -50,3 +50,5 @@ def test_pls_dashboard_and_api_serve_the_same_candidate():
         assert b"Partial Least Squares" in page.data
         assert b"Quarterly checks" in page.data
         assert b'id="explain-method"' in page.data
+        assert b'name="explanation-method" value="shap" checked' in page.data
+        assert b'name="explanation-method" value="lime"' in page.data

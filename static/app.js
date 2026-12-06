@@ -44,14 +44,19 @@ element("top-score").textContent = signed(forecast.banks[0].score);
 const selectedBank = element("bank-select");
 const explainMethod = element("explain-method");
 const bankButtons = new Map();
-for (const bank of forecast.banks) {
+for (const [index, bank] of forecast.banks.entries()) {
   const option = node("option", bank.symbol + " · " + bank.name);
   option.value = bank.symbol;
   selectedBank.append(option);
   const row = node("tr");
   const button = node("button");
   button.type = "button";
-  button.append(node("strong", bank.symbol), node("span", bank.name, "bank-name"));
+  button.setAttribute("aria-controls", "explanation");
+  const position = node("span", String(index + 1).padStart(2, "0"), "rank-position");
+  position.setAttribute("aria-hidden", "true");
+  const name = node("span", undefined, "bank-identity");
+  name.append(node("strong", bank.symbol), node("span", bank.name, "bank-name"));
+  button.append(position, name);
   button.addEventListener("click", () => {
     selectedBank.value = bank.symbol;
     showExplanation();
@@ -61,14 +66,16 @@ for (const bank of forecast.banks) {
   identity.append(button);
   row.append(identity);
   if (Number.isFinite(bank.close)) row.append(node("td", bank.close.toFixed(2), "value"));
-  row.append(node("td", signed(bank.return_60, 1), "value " + tone(bank.return_60)),
-    node("td", signed(bank.score), "value " + tone(bank.score)));
+  const scoreCell = node("td");
+  scoreCell.append(node("span", signed(bank.score), "score-chip " + tone(bank.score)));
+  row.append(node("td", signed(bank.return_60, 1), "value " + tone(bank.return_60)), scoreCell);
   element("ranking-table").append(row);
 }
 
 function shapValue(value, reference = false) {
-  const sign = value > 0 && !reference ? "+" : "";
-  return sign + (100 * value).toFixed(2) + (reference ? "%" : " pp");
+  const rounded = Number((100 * value).toFixed(2));
+  const sign = rounded > 0 && !reference ? "+" : "";
+  return sign + rounded.toFixed(2) + (reference ? "%" : " pp");
 }
 
 function showExplanation() {
@@ -76,7 +83,7 @@ function showExplanation() {
   const destination = element("explanation");
   destination.replaceChildren();
   for (const [symbol, button] of bankButtons) button.setAttribute("aria-pressed", String(symbol === bank.symbol));
-  const isLime = explainMethod.value === "lime";
+  const isLime = explainMethod.querySelector(":checked").value === "lime";
   const parts = isLime ? bank.lime.weights : bank.contributions;
   const equation = node("div", undefined, "shap-equation");
   if (isLime) {
@@ -247,7 +254,7 @@ function showReplay() {
     card.append(node("p", label, "meta"), node("p", pick.symbol, "overview-value"),
       node("p", "Share price return " + signed(pick.return), "subtext"),
       node("p", "Compared with peers " + signed(pick.excess), "subtext " + tone(pick.excess)),
-      node("strong", pick.win ? "Beat peers" : "Did not beat peers", "value " + tone(pick.win ? 1 : -1)));
+      node("strong", pick.win ? "Beat peers" : "Did not beat peers", "outcome " + tone(pick.win ? 1 : -1)));
     container.append(card);
   }
 }
