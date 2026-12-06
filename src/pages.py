@@ -2,6 +2,7 @@
 
 import csv
 import json
+from datetime import date
 from shutil import copyfile
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -53,8 +54,14 @@ def export_site():
     assets.mkdir(parents=True, exist_ok=True)
     for name in ("app.css", "ensemble.css", "ensemble_ui.mjs", "ensemble_model.mjs"):
         copyfile(ROOT / "static" / name, assets / name)
-    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape())
-    html = env.get_template("ensemble.html").render(model=model, model_rows=comparison, periods=PERIODS, rank=RANK)
+    env = Environment(
+        loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(),
+        trim_blocks=True, lstrip_blocks=True,
+    )
+    snapshot_label = date.fromisoformat(model["snapshot"]).strftime("%d %B %Y").lstrip("0")
+    html = env.get_template("ensemble.html").render(
+        model={**model, "snapshot_label": snapshot_label}, model_rows=comparison, periods=PERIODS, rank=RANK,
+    )
     (output / "index.html").write_text(html, encoding="utf-8")
     (output / ".nojekyll").touch()
     print(f"Exported interactive GitHub Pages model for {model['snapshot']}.")

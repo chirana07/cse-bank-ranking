@@ -8,189 +8,187 @@
 <link rel="stylesheet" href="./static/ensemble.css">
 <script type="module" src="./static/ensemble_ui.mjs"></script>
 </head>
-<body>
+<body class="ensemble-page">
+<a class="skip-link" href="#predict">Skip to prediction</a>
 <header class="masthead"><div class="mast-inner">
   <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>CSE Bank Ranking</a>
-  <span class="snapshot">Input snapshot <time datetime="2026-11-19">2026-11-19</time></span>
 </div></header>
 <div class="nav-shell"><nav class="nav" aria-label="Dashboard">
-  <a href="#predict" aria-current="page">Predict</a><a href="#evidence">Evaluation</a>
-  <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published">Dataset</a>
-  <a href="./earlier-pls.html">PLS study</a>
-  <a href="https://github.com/chirana07/cse-bank-ranking">Source</a>
+  <a href="#predict" aria-current="page">Predict</a><a href="#evidence">Evaluation</a><a href="./earlier-pls.html">PLS study</a>
 </nav></div>
-<main>
-  <section class="forecast-hero" id="predict" aria-labelledby="main-title">
-    <div class="hero-intro">
-      <p class="hero-context">COLOMBO STOCK EXCHANGE · THREE CALENDAR MONTHS</p>
-      <h1 id="main-title">How might a bank perform against its peers?</h1>
-      <p class="hero-method">Predict the bank’s price return minus the average return of four peers. Change any band to test a scenario.</p>
-    </div>
-    <div class="hero-summary score-box" id="scenario-result" aria-live="polite">
-      <p class="meta">Estimated peer excess return</p>
-      <p class="score overview-value">Loading…</p>
-      <p class="score-context company"></p>
-      <p class="components company"></p>
-      <p class="pending company"></p>
-    </div>
-  </section>
-  <noscript><p class="panel">Enable JavaScript to submit a scenario. The historical evaluation table is available below.</p></noscript>
+<main id="predict">
+  <header class="predict-intro">
+    <p class="predict-kicker">Colombo Stock Exchange</p>
+    <h1>Could this bank beat its peers?</h1>
+    <p>Estimate how a bank’s return could compare with the average return of the other four banks over three months.</p>
+  </header>
+  <noscript><p class="panel">Enable JavaScript to generate a prediction. You can still review the historical evaluation below.</p></noscript>
   <div class="ensemble-grid">
-    <section class="panel" aria-labelledby="scenario-title">
-      <h2 id="scenario-title">Scenario inputs</h2>
-      <p class="panel-note">Bands run from 1 (lowest) to 5 (highest). Rank 1 is the weakest trailing return. A band of 0 represents missing data.</p>
+    <section class="panel predict-form" aria-labelledby="scenario-title">
+      <h2 id="scenario-title">Choose a bank</h2>
+      <p class="panel-note">Each bank starts with saved market inputs from <time datetime="2026-11-19">19 November 2026</time>.</p>
       <form id="scenario">
-        <label class="bank-choice">Bank
-          <select name="bank">
-            <option value="COMB">Commercial Bank (COMB)</option><option value="HNB">Hatton National Bank (HNB)</option><option value="NTB">Nations Trust Bank (NTB)</option><option value="SAMP">Sampath Bank (SAMP)</option><option value="SEYB">Seylan Bank (SEYB)</option>
-          </select>
-        </label>
-        <div class="field-grid">
-          
-          <label>60-session return rank
-            <select name="trailing_rank_60">
-              
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>20-session return versus sector median
-            <select name="relative_20_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>60-session return versus sector median
-            <select name="relative_60_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>120-session return versus sector median
-            <select name="relative_120_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>Drawdown from the 60-session high
-            <select name="drawdown_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>60-session daily return volatility
-            <select name="volatility_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>Volume trend versus the other banks
-            <select name="volume_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>Traded value trend versus the other banks
-            <select name="value_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>Median bank return over 60 sessions
-            <select name="sector_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>Share of up sessions over 60 sessions
-            <select name="up_fraction_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
-          <label>20-session return minus one-third of 60-session return
-            <select name="trend_change_band">
-              <option value="0">0 · Missing</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </label>
-          
+        <div class="bank-choice">
+          <label for="scenario-bank">Bank</label>
+          <select id="scenario-bank" name="bank">
+<option value="COMB">Commercial Bank (COMB)</option><option value="HNB">Hatton National Bank (HNB)</option><option value="NTB">Nations Trust Bank (NTB)</option><option value="SAMP">Sampath Bank (SAMP)</option><option value="SEYB">Seylan Bank (SEYB)</option>          </select>
         </div>
-        <div class="form-actions"><button type="submit">Predict</button><button type="button" id="restore-preset">Restore saved inputs</button>
-          <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published#feature-bands">Band definitions</a></div>
+        <div class="rank-field">
+          <label for="return-rank">Recent return rank <span>(optional)</span></label>
+          <select id="return-rank" name="trailing_rank_60" aria-describedby="rank-help">
+            <option value="1">1 · Weakest</option>
+            <option value="2">2 · Below the middle</option>
+            <option value="3">3 · Middle</option>
+            <option value="4">4 · Above the middle</option>
+            <option value="5">5 · Strongest</option>
+          </select>
+          <p class="small-note" id="rank-help">Ranks compare the five banks over the last 60 trading sessions.</p>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Predict</button>
+          <button type="button" id="restore-preset">Restore saved inputs</button>
+        </div>
+        <details class="advanced-inputs">
+          <summary>More inputs</summary>
+          <p class="small-note">Bands run from 1 (lowest) to 5 (highest). A 0 means the value is missing. <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published#feature-bands">Band definitions</a></p>
+          <div class="field-grid">
+            <div>
+              <label for="input-relative_20_band">20-session return versus sector median</label>
+              <select id="input-relative_20_band" name="relative_20_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-relative_60_band">60-session return versus sector median</label>
+              <select id="input-relative_60_band" name="relative_60_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-relative_120_band">120-session return versus sector median</label>
+              <select id="input-relative_120_band" name="relative_120_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-drawdown_band">Drawdown from the 60-session high</label>
+              <select id="input-drawdown_band" name="drawdown_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-volatility_band">60-session daily return volatility</label>
+              <select id="input-volatility_band" name="volatility_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-volume_band">Volume trend versus the other banks</label>
+              <select id="input-volume_band" name="volume_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-value_band">Traded value trend versus the other banks</label>
+              <select id="input-value_band" name="value_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-sector_band">Median bank return over 60 sessions</label>
+              <select id="input-sector_band" name="sector_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-up_fraction_band">Share of up sessions over 60 sessions</label>
+              <select id="input-up_fraction_band" name="up_fraction_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+            <div>
+              <label for="input-trend_change_band">20-session return minus one-third of 60-session return</label>
+              <select id="input-trend_change_band" name="trend_change_band">
+                <option value="0">0 · Missing</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>              </select>
+            </div>
+          </div>
+        </details>
       </form>
     </section>
-    <aside class="ensemble-aside">
-      <section class="panel">
-        <h2>Saved bank ranking</h2>
-        <p class="panel-note">Model scores for inputs dated 2026-11-19, in percentage points.</p>
-        <ol class="attributions">
-          
-          <li>Nations Trust Bank <strong>+5.26 pp</strong></li>
-          
-          <li>Seylan Bank <strong>+0.49 pp</strong></li>
-          
-          <li>Hatton National Bank <strong>+0.29 pp</strong></li>
-          
-          <li>Commercial Bank <strong>-1.87 pp</strong></li>
-          
-          <li>Sampath Bank <strong>-2.72 pp</strong></li>
-          
-        </ol>
-      </section>
-      <section class="panel" id="saved-explanation" hidden>
-        <h3></h3>
-        <p class="panel-note">SHAP contributions for the saved inputs. The five largest contributions are listed below. Reference score <strong class="reference"></strong>.</p>
-        <ol class="attributions"></ol>
-      </section>
-    </aside>
+    <section class="result-card" id="scenario-result" aria-labelledby="result-title">
+      <h2 id="result-title">Three-month prediction</h2>
+      <div class="score-status" role="status" aria-atomic="true">
+        <p class="pending">Loading saved inputs…</p>
+        <div class="score-content" hidden>
+          <p class="score-context"></p>
+          <p class="score"></p>
+          <p class="score-meaning"></p>
+        </div>
+      </div>
+      <details class="score-details" hidden>
+        <summary>How the model got this score</summary>
+        <p class="components"></p>
+        <p class="edited-explanation" hidden>Restore the saved inputs to see the feature explanation.</p>
+        <section id="saved-explanation" hidden>
+          <h3>What moved the saved score</h3>
+          <p>SHAP shows how the model’s inputs moved the score up or down from its reference of <strong class="reference"></strong>.</p>
+          <ul class="attributions"></ul>
+        </section>
+      </details>
+    </section>
   </div>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">
-    <h2 id="evidence-title">How the models performed</h2>
-    <p class="panel-note">Peer hit means the selected bank beat the average return of its four peers. Each method sees the same historical decision dates.</p>
-    <div class="table-scroll"><table>
-      <thead><tr><th scope="col">Method</th><th scope="col">2012–2018 hits</th><th scope="col">2020–2022 hits</th><th scope="col">2023–2026 hits</th><th scope="col">Recent MAE</th><th scope="col">Recent F1</th></tr></thead>
-      <tbody><tr><th scope="row">CatBoost–PLS ensemble</th>
-        <td>543/1144<br><span class="small-note">47.5%</span></td><td>195/369<br><span class="small-note">52.8%</span></td><td>534/870<br><span class="small-note">61.4%</span></td>
-        <td>6.37 pp</td>
-        <td>0.534</td>
-      </tr><tr><th scope="row">CatBoost</th>
-        <td>544/1144<br><span class="small-note">47.6%</span></td><td>209/369<br><span class="small-note">56.6%</span></td><td>494/870<br><span class="small-note">56.8%</span></td>
-        <td>6.13 pp</td>
-        <td>0.525</td>
-      </tr><tr><th scope="row">PLS</th>
-        <td>543/1144<br><span class="small-note">47.5%</span></td><td>188/369<br><span class="small-note">50.9%</span></td><td>534/870<br><span class="small-note">61.4%</span></td>
-        <td>6.50 pp</td>
-        <td>0.535</td>
-      </tr><tr><th scope="row">60-session laggard</th>
-        <td>596/1144<br><span class="small-note">52.1%</span></td><td>164/369<br><span class="small-note">44.4%</span></td><td>556/870<br><span class="small-note">63.9%</span></td>
-        <td>—</td>
-        <td>—</td>
-      </tr></tbody>
-    </table></div>
-    <p class="small-note">Daily forecast windows overlap. Each row below contains a separate quarterly schedule with non-overlapping forecast windows. MAE uses the published return bands.</p>
-    <div class="table-scroll"><table>
-      <thead><tr><th scope="col">Quarterly schedule</th><th scope="col">CatBoost–PLS ensemble</th><th scope="col">CatBoost</th><th scope="col">PLS</th><th scope="col">60-session laggard</th></tr></thead>
-      <tbody><tr><th scope="row">1</th>
-        <td>14/20</td><td>9/20</td><td>14/20</td><td>11/20</td>
-      </tr><tr><th scope="row">2</th>
-        <td>11/22</td><td>12/22</td><td>11/22</td><td>8/22</td>
-      </tr><tr><th scope="row">3</th>
-        <td>14/21</td><td>15/21</td><td>14/21</td><td>13/21</td>
-      </tr></tbody>
-    </table></div>
+    <h2 id="evidence-title">How often did the prediction work?</h2>
+    <p class="panel-note">From 2023 to 2026, the model’s top pick beat its peers’ average on <strong>534 of 870</strong> historical dates. The rule that picks the weakest recent bank got <strong>556</strong> hits on the same dates.</p>
+    <details class="evidence-details">
+      <summary>See the full model comparison</summary>
+      <p class="small-note">A peer hit means the selected bank beat the average return of the other four. MAE is the average size of the return forecast error. F1 balances how often predicted outperformance was correct with how many outperformers the model caught.</p>
+      <div class="table-scroll"><table>
+        <caption>Matched daily forecasts</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">2012–2018 hits</th><th scope="col">2020–2022 hits</th><th scope="col">2023–2026 hits</th><th scope="col">Recent MAE</th><th scope="col">Recent F1</th></tr></thead>
+        <tbody><tr><th scope="row">CatBoost–PLS ensemble</th>
+<td>543/1144<br><span class="small-note">47.5%</span></td><td>195/369<br><span class="small-note">52.8%</span></td><td>534/870<br><span class="small-note">61.4%</span></td>          <td>6.37 pp</td>
+          <td>0.534</td>
+        </tr><tr><th scope="row">CatBoost</th>
+<td>544/1144<br><span class="small-note">47.6%</span></td><td>209/369<br><span class="small-note">56.6%</span></td><td>494/870<br><span class="small-note">56.8%</span></td>          <td>6.13 pp</td>
+          <td>0.525</td>
+        </tr><tr><th scope="row">PLS</th>
+<td>543/1144<br><span class="small-note">47.5%</span></td><td>188/369<br><span class="small-note">50.9%</span></td><td>534/870<br><span class="small-note">61.4%</span></td>          <td>6.50 pp</td>
+          <td>0.535</td>
+        </tr><tr><th scope="row">60-session laggard</th>
+<td>596/1144<br><span class="small-note">52.1%</span></td><td>164/369<br><span class="small-note">44.4%</span></td><td>556/870<br><span class="small-note">63.9%</span></td>          <td>—</td>
+          <td>—</td>
+        </tr></tbody>
+      </table></div>
+      <p class="small-note">Daily forecasts overlap. Within each quarterly schedule below, the forecast windows do not overlap. MAE uses the published return bands.</p>
+      <div class="table-scroll"><table>
+        <caption>Quarterly sensitivity checks</caption>
+        <thead><tr><th scope="col">Quarterly schedule</th><th scope="col">CatBoost–PLS ensemble</th><th scope="col">CatBoost</th><th scope="col">PLS</th><th scope="col">60-session laggard</th></tr></thead>
+        <tbody><tr><th scope="row">1</th>
+<td>14/20</td><td>9/20</td><td>14/20</td><td>11/20</td>        </tr><tr><th scope="row">2</th>
+<td>11/22</td><td>12/22</td><td>11/22</td><td>8/22</td>        </tr><tr><th scope="row">3</th>
+<td>14/21</td><td>15/21</td><td>14/21</td><td>13/21</td>        </tr></tbody>
+      </table></div>
+    </details>
+    <details class="evidence-details">
+      <summary>Compare the five banks on their saved inputs</summary>
+      <p class="small-note">All five model estimates use market inputs from 19 November 2026.</p>
+      <ol class="attributions">
+        <li>Nations Trust Bank <strong>+5.26 pp</strong></li>
+        <li>Seylan Bank <strong>+0.49 pp</strong></li>
+        <li>Hatton National Bank <strong>+0.29 pp</strong></li>
+        <li>Commercial Bank <strong>-1.87 pp</strong></li>
+        <li>Sampath Bank <strong>-2.72 pp</strong></li>
+      </ol>
+    </details>
   </section>
-  <footer class="ensemble-foot">Historical price returns for five selected banks. Dividend income, trading costs and current market data are outside the model.</footer>
+  <footer class="ensemble-foot">
+    <p>Historical price returns exclude dividends and trading costs.</p>
+    <a href="https://github.com/chirana07/cse-bank-ranking/tree/main/data/published">Dataset</a>
+    <a href="https://github.com/chirana07/cse-bank-ranking">Source code</a>
+  </footer>
 </main>
-<script type="application/json" id="ensemble-model">{"banks": {"COMB": "Commercial Bank", "HNB": "Hatton National Bank", "NTB": "Nations Trust Bank", "SAMP": "Sampath Bank", "SEYB": "Seylan Bank"}, "bias": -0.0003153153811581433, "candidate": "CatBoost\u2013PLS ensemble", "catboost_weight": 0.15, "config": {"depth": 2, "iterations": 45, "l2_leaf_reg": 10, "learning_rate": 0.06}, "cutoff": "2026-11-01", "fields": ["trailing_rank_60", "relative_20_band", "relative_60_band", "relative_120_band", "drawdown_band", "volatility_band", "volume_band", "value_band", "sector_band", "up_fraction_band", "trend_change_band", "bank_COMB", "bank_HNB", "bank_NTB", "bank_SAMP", "bank_SEYB"], "labels": {"drawdown_band": "Drawdown from the 60-session high", "relative_120_band": "120-session return versus sector median", "relative_20_band": "20-session return versus sector median", "relative_60_band": "60-session return versus sector median", "sector_band": "Median bank return over 60 sessions", "trailing_rank_60": "60-session return rank", "trend_change_band": "20-session return minus one-third of 60-session return", "up_fraction_band": "Share of up sessions over 60 sessions", "value_band": "Traded value trend versus the other banks", "volatility_band": "60-session daily return volatility", "volume_band": "Volume trend versus the other banks"}, "last_matured_target": "2026-10-31", "linear": {"coef": [-0.002139251171725382, -0.012609449062886113, -0.0049320030194538785, -0.025937221732099468, -0.014028664307570406, -0.008683715687083298, 0.006543155101358836, 0.0024123062852230066, 0.008731642325642879, 0.0002204822052814992, 0.0032713439184877432, -0.022813427676582673, -0.0035074080508496995, 0.06749777635297706, -0.013796766817307352, -0.027380173808237186], "intercept": 0.14559977941442526}, "scale": 1, "snapshot": "2026-11-19", "snapshots": [{"bank": "COMB", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 4, "trend_change_band": 4, "up_fraction_band": 3, "value_band": 4, "volatility_band": 2, "volume_band": 3}, "reference": -0.0003154518256992799, "score": -0.018681375935748926, "shap": [-0.0018258523841947593, 0.0001161468127590433, -1.0785768218972701e-05, 0.0020552015339255127, -0.007009345715418396, 0.007451924840389053, 0.0003090841715823228, 0.002018317991125638, -0.0035224110477193966, 8.041309068357757e-05, 0.0028138180657380275, -0.015513130820076217, 0.000596259368644449, -0.01295663180742281, 0.00234545035894225, 0.004685617199211016]}, {"bank": "HNB", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 3, "trend_change_band": 4, "up_fraction_band": 2, "value_band": 3, "volatility_band": 2, "volume_band": 4}, "reference": -0.0003154518256992799, "score": 0.002870915861316858, "shap": [-7.4888882281844944e-06, 0.0001161468127590433, -1.0785768218972701e-05, 0.0020552015339255127, -0.007009345715418396, 0.007451924840389053, 0.005870766007737333, -3.214235131391748e-05, -0.0035224110477193966, -0.00010699678380569674, 0.0028138180657380275, 0.0038782827050190542, -0.002385037474577796, -0.01295663180742281, 0.00234545035894225, 0.004685617199211016]}, {"bank": "NTB", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 2, "trend_change_band": 4, "up_fraction_band": 2, "value_band": 1, "volatility_band": 2, "volume_band": 1}, "reference": -0.0003154518256992799, "score": 0.05255020549522661, "shap": [0.001841748939573646, 1.1784605105428581e-05, -0.00011416706602094298, 0.0025326034285653633, -0.007009345715418396, 0.007444693667866777, -0.011136174393368038, -0.004133063036193029, -0.0035224110477193966, -0.00010699678380569674, 0.0029907720631338884, 0.0038782827050190542, 0.000596259368644449, 0.0525606030273895, 0.00234545035894225, 0.004685617199211016]}, {"bank": "SAMP", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 5, "trend_change_band": 4, "up_fraction_band": 2, "value_band": 3, "volatility_band": 2, "volume_band": 1}, "reference": -0.0003154518256992799, "score": -0.027242243377297568, "shap": [-0.00427957903788222, 0.0001161468127590433, -1.464813833258852e-05, 0.0020552015339255127, -0.006986951453445192, 0.00744695230175076, -0.011212528272237895, -3.214235131391748e-05, -0.0035224110477193966, -0.00010699678380569674, 0.0028138180657380275, 0.0038782827050190542, 0.000596259368644449, -0.012982011018140257, -0.009381801435769, 0.004685617199211016]}, {"bank": "SEYB", "inputs": {"drawdown_band": 4, "relative_120_band": 2, "relative_20_band": 4, "relative_60_band": 2, "sector_band": 3, "trailing_rank_60": 1, "trend_change_band": 5, "up_fraction_band": 2, "value_band": 5, "volatility_band": 2, "volume_band": 3}, "reference": -0.0003154518256992799, "score": 0.004878690680620993, "shap": [0.004246006011531209, -0.010601884890694153, 0.005733070871358464, 0.02407117786946954, -0.007047669856992918, 0.007465164631657789, 0.0003090841715823228, 0.004068778333565193, -0.0035224110477193966, -0.00010699678380569674, 0.0055944603964526085, 0.0038782827050190542, 0.000596259368644449, -0.013092160835846398, 0.00234545035894225, -0.018742468796844065]}], "training_dates": 1110, "trees": [{"leaves": [-0.00017313152550984482, 0.004974227399909304, -0.003382755955907919, 0.00025018878134918564], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [-0.00016277133525488172, 0.004680866828069135, -0.0031826492700311325, 0.00023545339830644137], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [0.0009229943193756816, 0.007407945669456286, -0.001175660545210358, 0.0016523937128738158], "splits": [[13, 0.5], [2, 2.5]]}, {"leaves": [0.0008151120661166306, 0.006538921560747717, -0.0009141414839805943, 0.0011627941212172318], "splits": [[13, 0.5], [1, 2.5]]}, {"leaves": [-8.828409455623105e-05, 0.004089774048684487, -0.002894010287177917, 7.326256990811776e-07], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [0.0007933663437797556, -0.0008264844046851414, 0.005998686643747365, 0.0009788466572709016], "splits": [[1, 2.5], [13, 0.5]]}, {"leaves": [-5.34231567259894e-05, 0.0037116941030859918, -0.00268939312416886, -9.294953429081394e-05], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [-5.022631509896367e-05, -0.0025303022668585248, 0.0034927928311824508, -8.74750802244288e-05], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [0.008294207738212347, -0.002980727312904822, 0.0007656811258284599, -0.0003123255686676529], "splits": [[1, 2.5], [4, 1.5]]}, {"leaves": [0.007831356155894025, -0.002811008353371711, 0.0007202109649052219, -0.0002936298701330126], "splits": [[1, 2.5], [4, 1.5]]}, {"leaves": [0.0017035626606481705, -0.003369800381108194, -0.00027532628954217414, -0.005601812163706817], "splits": [[5, 4.5], [1, 2.5]]}, {"leaves": [0.0008727251662859162, -0.0008991768733501174, 0.006029066057552429, 0.0010170244783711227], "splits": [[2, 2.5], [13, 0.5]]}, {"leaves": [0.0005409979325582605, -0.0012359478086349405, -0.005367507838121971, -0.003290490827907442], "splits": [[2, 3.5], [5, 4.5]]}, {"leaves": [0.00151006001981955, -0.0047048176212635675, -0.0003426124495136704, -0.004292457821557888], "splits": [[5, 4.5], [2, 2.5]]}, {"leaves": [-0.0002775510992244005, 0.0021433589312846143, -0.0036779436426925723, -0.0009275204244060751], "splits": [[13, 0.5], [3, 4.5]]}, {"leaves": [0.0015276826027650868, -0.002788633740144077, -0.0002568727332219552, -0.004785387551612582], "splits": [[5, 4.5], [1, 2.5]]}, {"leaves": [-2.9046523457304923e-05, -0.0022012457436411887, 0.002990476401649359, -0.00015031888537105187], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [0.001129002200301744, -0.000785304982610004, 0.0030515138078435764, 0.0011903039365242728], "splits": [[0, 1.5], [13, 0.5]]}, {"leaves": [-0.0002263243493817331, -0.004303328285750596, 0.0013217227518902367, 0], "splits": [[5, 4.5], [13, 0.5]]}, {"leaves": [0.0007163889740994283, -0.0006959813910039546, 0.005108652511700278, 0.0006614701874235482], "splits": [[2, 2.5], [13, 0.5]]}, {"leaves": [2.5311037565923102e-05, 0.0025611186310167872, -0.001976973552506758, -0.000346670695746898], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [0.001122211481607528, 0.002031732769320876, 0.00013490344037262416, -0.001510969387292707], "splits": [[2, 3.5], [1, 2.5]]}, {"leaves": [0.006107183434037001, 8.633849966190239e-05, -0.0024606878941722168, -0.00017261163934520807], "splits": [[1, 1.5], [4, 2.5]]}, {"leaves": [1.5370418174897308e-05, -0.0018261862787673352, 0.0023915100516018668, -0.00028730380337734114], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [0.0006393513482320047, -0.0005974742375596047, 0.004566041637070418, 0.0005173707735479157], "splits": [[2, 2.5], [13, 0.5]]}, {"leaves": [0.00042086721139296255, -0.0044203737605735035, -0.0009567456638444207, -0.002326993040991691], "splits": [[5, 4.5], [2, 3.5]]}, {"leaves": [0.00962517346579614, 0.0005197028293871743, 0.0012276452634783963, -0.00011386349826067201], "splits": [[3, 1.5], [4, 1.5]]}, {"leaves": [0.0052897868732673, -0.0001662850433878424, 0.0006568139874442088, -0.00031764249816754674], "splits": [[2, 2.5], [4, 1.5]]}, {"leaves": [5.222418967818333e-05, -0.0017660525435931214, 0.0014700915808016624, 9.788565041012218e-05], "splits": [[0, 4.5], [13, 0.5]]}, {"leaves": [0.0003644239174327158, -0.003814288434235023, -0.0010276889499939968, -0.0023895193543803936], "splits": [[5, 4.5], [0, 4.5]]}, {"leaves": [0.004239411867708715, -0.00327221173957278, -8.382182456266496e-06, -0.0033625255413136847], "splits": [[5, 4.5], [3, 1.5]]}, {"leaves": [0.0022852711192666852, -0.0038634630890942256, 0.0001161342228865279, -0.0008376928192765985], "splits": [[0, 4.5], [4, 1.5]]}, {"leaves": [-0.00014726597895065106, -0.002766332174592097, 0.0013780846485640773, -0.0009310647930653599], "splits": [[3, 4.5], [13, 0.5]]}, {"leaves": [1.763170872959869e-05, -0.0015164937912417378, 0.0020151515092013566, -0.00030936389000558133], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [-0.0005901186104072053, 0.0006247575813667799, -0.0014573720086054937, -0.0004545250367184291], "splits": [[6, 2.5], [2, 3.5]]}, {"leaves": [0.0063395686018075485, -0.0026762355044513526, 0.0002447257323835617, -0.00014505660177921269], "splits": [[1, 2.5], [4, 1.5]]}, {"leaves": [0.0006553465663783507, 0.001633110297340063, 2.3556041204147248e-06, -0.0037955165599453822], "splits": [[5, 4.5], [9, 1.5]]}, {"leaves": [0.004866881571779891, -0.0003898193900944183, 0.000613017356069696, -0.00023505929855755715], "splits": [[0, 1.5], [4, 1.5]]}, {"leaves": [0.00017734550654766097, -1.9718297845121423e-06, -0.0009444793266963811, 0.0024934949964448483], "splits": [[13, 0.5], [10, 3.5]]}, {"leaves": [-0.001511807341696973, 7.86450685161288e-05, 0.0005136966185260286, 0.0008582724504558244], "splits": [[6, 1.5], [13, 0.5]]}, {"leaves": [-0.00011101710812116793, 0.0011053527512824995, -0.004116903931415854, 0.0017130851781046925], "splits": [[6, 4.5], [5, 4.5]]}, {"leaves": [-0.0006368331554463887, 0.0037372441605207324, 0.00012737855480548604, -0.004231779814410557], "splits": [[5, 4.5], [8, 1.5]]}, {"leaves": [-0.00010535233089659645, -0.0024562264765629143, 0.0011269507147088074, -0.0009245285914385834], "splits": [[3, 4.5], [13, 0.5]]}, {"leaves": [0.0010831020210105597, -0.0034349568677187734, -0.0001930230123118144, -0.0022626448932246803], "splits": [[5, 4.5], [0, 1.5]]}, {"leaves": [-0.000896274033922991, 0.00016847624188186356, 0.004633053685503385, -0.0010688597300780906], "splits": [[3, 1.5], [15, 0.5]]}]}</script>
+<script type="application/json" id="ensemble-model">{"banks": {"COMB": "Commercial Bank", "HNB": "Hatton National Bank", "NTB": "Nations Trust Bank", "SAMP": "Sampath Bank", "SEYB": "Seylan Bank"}, "bias": -0.0003153153811581433, "candidate": "CatBoost\u2013PLS ensemble", "catboost_weight": 0.15, "config": {"depth": 2, "iterations": 45, "l2_leaf_reg": 10, "learning_rate": 0.06}, "cutoff": "2026-11-01", "fields": ["trailing_rank_60", "relative_20_band", "relative_60_band", "relative_120_band", "drawdown_band", "volatility_band", "volume_band", "value_band", "sector_band", "up_fraction_band", "trend_change_band", "bank_COMB", "bank_HNB", "bank_NTB", "bank_SAMP", "bank_SEYB"], "labels": {"drawdown_band": "Drawdown from the 60-session high", "relative_120_band": "120-session return versus sector median", "relative_20_band": "20-session return versus sector median", "relative_60_band": "60-session return versus sector median", "sector_band": "Median bank return over 60 sessions", "trailing_rank_60": "60-session return rank", "trend_change_band": "20-session return minus one-third of 60-session return", "up_fraction_band": "Share of up sessions over 60 sessions", "value_band": "Traded value trend versus the other banks", "volatility_band": "60-session daily return volatility", "volume_band": "Volume trend versus the other banks"}, "last_matured_target": "2026-10-31", "linear": {"coef": [-0.002139251171725382, -0.012609449062886113, -0.0049320030194538785, -0.025937221732099468, -0.014028664307570406, -0.008683715687083298, 0.006543155101358836, 0.0024123062852230066, 0.008731642325642879, 0.0002204822052814992, 0.0032713439184877432, -0.022813427676582673, -0.0035074080508496995, 0.06749777635297706, -0.013796766817307352, -0.027380173808237186], "intercept": 0.14559977941442526}, "scale": 1, "snapshot": "2026-11-19", "snapshot_label": "19 November 2026", "snapshots": [{"bank": "COMB", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 4, "trend_change_band": 4, "up_fraction_band": 3, "value_band": 4, "volatility_band": 2, "volume_band": 3}, "reference": -0.0003154518256992799, "score": -0.018681375935748926, "shap": [-0.0018258523841947593, 0.0001161468127590433, -1.0785768218972701e-05, 0.0020552015339255127, -0.007009345715418396, 0.007451924840389053, 0.0003090841715823228, 0.002018317991125638, -0.0035224110477193966, 8.041309068357757e-05, 0.0028138180657380275, -0.015513130820076217, 0.000596259368644449, -0.01295663180742281, 0.00234545035894225, 0.004685617199211016]}, {"bank": "HNB", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 3, "trend_change_band": 4, "up_fraction_band": 2, "value_band": 3, "volatility_band": 2, "volume_band": 4}, "reference": -0.0003154518256992799, "score": 0.002870915861316858, "shap": [-7.4888882281844944e-06, 0.0001161468127590433, -1.0785768218972701e-05, 0.0020552015339255127, -0.007009345715418396, 0.007451924840389053, 0.005870766007737333, -3.214235131391748e-05, -0.0035224110477193966, -0.00010699678380569674, 0.0028138180657380275, 0.0038782827050190542, -0.002385037474577796, -0.01295663180742281, 0.00234545035894225, 0.004685617199211016]}, {"bank": "NTB", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 2, "trend_change_band": 4, "up_fraction_band": 2, "value_band": 1, "volatility_band": 2, "volume_band": 1}, "reference": -0.0003154518256992799, "score": 0.05255020549522661, "shap": [0.001841748939573646, 1.1784605105428581e-05, -0.00011416706602094298, 0.0025326034285653633, -0.007009345715418396, 0.007444693667866777, -0.011136174393368038, -0.004133063036193029, -0.0035224110477193966, -0.00010699678380569674, 0.0029907720631338884, 0.0038782827050190542, 0.000596259368644449, 0.0525606030273895, 0.00234545035894225, 0.004685617199211016]}, {"bank": "SAMP", "inputs": {"drawdown_band": 4, "relative_120_band": 3, "relative_20_band": 3, "relative_60_band": 3, "sector_band": 3, "trailing_rank_60": 5, "trend_change_band": 4, "up_fraction_band": 2, "value_band": 3, "volatility_band": 2, "volume_band": 1}, "reference": -0.0003154518256992799, "score": -0.027242243377297568, "shap": [-0.00427957903788222, 0.0001161468127590433, -1.464813833258852e-05, 0.0020552015339255127, -0.006986951453445192, 0.00744695230175076, -0.011212528272237895, -3.214235131391748e-05, -0.0035224110477193966, -0.00010699678380569674, 0.0028138180657380275, 0.0038782827050190542, 0.000596259368644449, -0.012982011018140257, -0.009381801435769, 0.004685617199211016]}, {"bank": "SEYB", "inputs": {"drawdown_band": 4, "relative_120_band": 2, "relative_20_band": 4, "relative_60_band": 2, "sector_band": 3, "trailing_rank_60": 1, "trend_change_band": 5, "up_fraction_band": 2, "value_band": 5, "volatility_band": 2, "volume_band": 3}, "reference": -0.0003154518256992799, "score": 0.004878690680620993, "shap": [0.004246006011531209, -0.010601884890694153, 0.005733070871358464, 0.02407117786946954, -0.007047669856992918, 0.007465164631657789, 0.0003090841715823228, 0.004068778333565193, -0.0035224110477193966, -0.00010699678380569674, 0.0055944603964526085, 0.0038782827050190542, 0.000596259368644449, -0.013092160835846398, 0.00234545035894225, -0.018742468796844065]}], "training_dates": 1110, "trees": [{"leaves": [-0.00017313152550984482, 0.004974227399909304, -0.003382755955907919, 0.00025018878134918564], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [-0.00016277133525488172, 0.004680866828069135, -0.0031826492700311325, 0.00023545339830644137], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [0.0009229943193756816, 0.007407945669456286, -0.001175660545210358, 0.0016523937128738158], "splits": [[13, 0.5], [2, 2.5]]}, {"leaves": [0.0008151120661166306, 0.006538921560747717, -0.0009141414839805943, 0.0011627941212172318], "splits": [[13, 0.5], [1, 2.5]]}, {"leaves": [-8.828409455623105e-05, 0.004089774048684487, -0.002894010287177917, 7.326256990811776e-07], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [0.0007933663437797556, -0.0008264844046851414, 0.005998686643747365, 0.0009788466572709016], "splits": [[1, 2.5], [13, 0.5]]}, {"leaves": [-5.34231567259894e-05, 0.0037116941030859918, -0.00268939312416886, -9.294953429081394e-05], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [-5.022631509896367e-05, -0.0025303022668585248, 0.0034927928311824508, -8.74750802244288e-05], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [0.008294207738212347, -0.002980727312904822, 0.0007656811258284599, -0.0003123255686676529], "splits": [[1, 2.5], [4, 1.5]]}, {"leaves": [0.007831356155894025, -0.002811008353371711, 0.0007202109649052219, -0.0002936298701330126], "splits": [[1, 2.5], [4, 1.5]]}, {"leaves": [0.0017035626606481705, -0.003369800381108194, -0.00027532628954217414, -0.005601812163706817], "splits": [[5, 4.5], [1, 2.5]]}, {"leaves": [0.0008727251662859162, -0.0008991768733501174, 0.006029066057552429, 0.0010170244783711227], "splits": [[2, 2.5], [13, 0.5]]}, {"leaves": [0.0005409979325582605, -0.0012359478086349405, -0.005367507838121971, -0.003290490827907442], "splits": [[2, 3.5], [5, 4.5]]}, {"leaves": [0.00151006001981955, -0.0047048176212635675, -0.0003426124495136704, -0.004292457821557888], "splits": [[5, 4.5], [2, 2.5]]}, {"leaves": [-0.0002775510992244005, 0.0021433589312846143, -0.0036779436426925723, -0.0009275204244060751], "splits": [[13, 0.5], [3, 4.5]]}, {"leaves": [0.0015276826027650868, -0.002788633740144077, -0.0002568727332219552, -0.004785387551612582], "splits": [[5, 4.5], [1, 2.5]]}, {"leaves": [-2.9046523457304923e-05, -0.0022012457436411887, 0.002990476401649359, -0.00015031888537105187], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [0.001129002200301744, -0.000785304982610004, 0.0030515138078435764, 0.0011903039365242728], "splits": [[0, 1.5], [13, 0.5]]}, {"leaves": [-0.0002263243493817331, -0.004303328285750596, 0.0013217227518902367, 0], "splits": [[5, 4.5], [13, 0.5]]}, {"leaves": [0.0007163889740994283, -0.0006959813910039546, 0.005108652511700278, 0.0006614701874235482], "splits": [[2, 2.5], [13, 0.5]]}, {"leaves": [2.5311037565923102e-05, 0.0025611186310167872, -0.001976973552506758, -0.000346670695746898], "splits": [[13, 0.5], [3, 3.5]]}, {"leaves": [0.001122211481607528, 0.002031732769320876, 0.00013490344037262416, -0.001510969387292707], "splits": [[2, 3.5], [1, 2.5]]}, {"leaves": [0.006107183434037001, 8.633849966190239e-05, -0.0024606878941722168, -0.00017261163934520807], "splits": [[1, 1.5], [4, 2.5]]}, {"leaves": [1.5370418174897308e-05, -0.0018261862787673352, 0.0023915100516018668, -0.00028730380337734114], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [0.0006393513482320047, -0.0005974742375596047, 0.004566041637070418, 0.0005173707735479157], "splits": [[2, 2.5], [13, 0.5]]}, {"leaves": [0.00042086721139296255, -0.0044203737605735035, -0.0009567456638444207, -0.002326993040991691], "splits": [[5, 4.5], [2, 3.5]]}, {"leaves": [0.00962517346579614, 0.0005197028293871743, 0.0012276452634783963, -0.00011386349826067201], "splits": [[3, 1.5], [4, 1.5]]}, {"leaves": [0.0052897868732673, -0.0001662850433878424, 0.0006568139874442088, -0.00031764249816754674], "splits": [[2, 2.5], [4, 1.5]]}, {"leaves": [5.222418967818333e-05, -0.0017660525435931214, 0.0014700915808016624, 9.788565041012218e-05], "splits": [[0, 4.5], [13, 0.5]]}, {"leaves": [0.0003644239174327158, -0.003814288434235023, -0.0010276889499939968, -0.0023895193543803936], "splits": [[5, 4.5], [0, 4.5]]}, {"leaves": [0.004239411867708715, -0.00327221173957278, -8.382182456266496e-06, -0.0033625255413136847], "splits": [[5, 4.5], [3, 1.5]]}, {"leaves": [0.0022852711192666852, -0.0038634630890942256, 0.0001161342228865279, -0.0008376928192765985], "splits": [[0, 4.5], [4, 1.5]]}, {"leaves": [-0.00014726597895065106, -0.002766332174592097, 0.0013780846485640773, -0.0009310647930653599], "splits": [[3, 4.5], [13, 0.5]]}, {"leaves": [1.763170872959869e-05, -0.0015164937912417378, 0.0020151515092013566, -0.00030936389000558133], "splits": [[3, 3.5], [13, 0.5]]}, {"leaves": [-0.0005901186104072053, 0.0006247575813667799, -0.0014573720086054937, -0.0004545250367184291], "splits": [[6, 2.5], [2, 3.5]]}, {"leaves": [0.0063395686018075485, -0.0026762355044513526, 0.0002447257323835617, -0.00014505660177921269], "splits": [[1, 2.5], [4, 1.5]]}, {"leaves": [0.0006553465663783507, 0.001633110297340063, 2.3556041204147248e-06, -0.0037955165599453822], "splits": [[5, 4.5], [9, 1.5]]}, {"leaves": [0.004866881571779891, -0.0003898193900944183, 0.000613017356069696, -0.00023505929855755715], "splits": [[0, 1.5], [4, 1.5]]}, {"leaves": [0.00017734550654766097, -1.9718297845121423e-06, -0.0009444793266963811, 0.0024934949964448483], "splits": [[13, 0.5], [10, 3.5]]}, {"leaves": [-0.001511807341696973, 7.86450685161288e-05, 0.0005136966185260286, 0.0008582724504558244], "splits": [[6, 1.5], [13, 0.5]]}, {"leaves": [-0.00011101710812116793, 0.0011053527512824995, -0.004116903931415854, 0.0017130851781046925], "splits": [[6, 4.5], [5, 4.5]]}, {"leaves": [-0.0006368331554463887, 0.0037372441605207324, 0.00012737855480548604, -0.004231779814410557], "splits": [[5, 4.5], [8, 1.5]]}, {"leaves": [-0.00010535233089659645, -0.0024562264765629143, 0.0011269507147088074, -0.0009245285914385834], "splits": [[3, 4.5], [13, 0.5]]}, {"leaves": [0.0010831020210105597, -0.0034349568677187734, -0.0001930230123118144, -0.0022626448932246803], "splits": [[5, 4.5], [0, 1.5]]}, {"leaves": [-0.000896274033922991, 0.00016847624188186356, 0.004633053685503385, -0.0010688597300780906], "splits": [[3, 1.5], [15, 0.5]]}]}</script>
 </body>
 </html>

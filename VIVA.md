@@ -8,7 +8,7 @@ Aim for 4 minutes 40 seconds, including the public demo.
 | 0:35–1:15 | Show the published dataset, the dates, feature bands and one price-return example. |
 | 1:15–2:05 | Explain why the fits follow the calendar. Show how PLS and CatBoost contribute to one score. |
 | 2:05–3:15 | Compare the methods on identical dates. Explain recent hit rate, the overlapping windows and the quarterly check. |
-| 3:15–4:40 | Open the public demo, choose a bank, change its 60-session rank and select **Predict**. Restore the preset to show its SHAP explanation. |
+| 3:15–4:40 | Open the public demo, choose a bank, change its 60-session rank and select **Predict**. Restore the saved inputs and open **How the model got this score** to show SHAP. |
 
 ## Explain the output once
 
