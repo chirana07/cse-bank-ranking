@@ -10,6 +10,7 @@
   <script defer src="{{ static_prefix ~ 'app.js' if static_prefix is defined else url_for('static', filename='app.js') }}"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to dashboard content</a>
 <header class="masthead">
   <div class="mast-inner">
     <a class="brand" href="#forecast"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>CSE Bank Ranking</a>
@@ -24,11 +25,12 @@
   </nav>
 </div>
 
-<main>
+<main id="main-content">
+  <p class="decision-note" id="script-status">Enable JavaScript to view the forecast scores, explanations and replay. If JavaScript is enabled, reload the page.</p>
   <section id="forecast" class="page">
     <header class="page-heading">
       <div>
-        <h1>Bank outperformance forecast</h1>
+        <h1 tabindex="-1">Bank outperformance forecast</h1>
         <p>3 calendar months ahead · Partial Least Squares (PLS)</p>
       </div>
       <span class="status">Saved market snapshot</span>
@@ -59,7 +61,7 @@
       <section class="panel">
         <h2>Five-bank ranking</h2>
         <p class="panel-note">Select a bank to see why it received its score.</p>
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Bank ranking table">
           <table class="rank-table">
             <thead><tr><th scope="col">Bank</th>{% if not public_export %}<th scope="col">Close</th>{% endif %}<th scope="col">60-session return</th><th scope="col">Score</th></tr></thead>
             <tbody id="ranking-table"></tbody>
@@ -84,13 +86,25 @@
 
   <section id="evidence" class="page" hidden>
     <header class="page-heading">
-      <div><h1>Model evidence</h1><p>Three-month forecasts on the same dates.</p></div>
+      <div><h1 tabindex="-1">Model evidence</h1><p>Three-month forecasts on the same dates.</p></div>
     </header>
     <div class="metrics-grid" id="model-metrics"></div>
+    <div class="columns evidence-charts">
+      <section class="panel" aria-labelledby="year-chart-heading">
+        <h2 id="year-chart-heading">When did PLS beat the rule?</h2>
+        <p class="panel-note">Hit rate by year on the same forecast dates.</p>
+        <div id="year-chart"></div>
+      </section>
+      <section class="panel" aria-labelledby="pick-chart-heading">
+        <h2 id="pick-chart-heading">Which banks did it pick?</h2>
+        <p class="panel-note">Share of each method’s picks from 2023 through 2026.</p>
+        <div id="pick-chart"></div>
+      </section>
+    </div>
     <section class="panel">
       <h2>Hits by market period</h2>
       <p class="panel-note">A hit means the chosen bank beat the average price return of its four peers.</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Hits by market period table">
         <table class="evidence-table">
           <thead><tr><th scope="col">Period</th><th scope="col">PLS + SHAP</th><th scope="col">Full PLS</th><th scope="col">Tuned ridge</th><th scope="col">60-session laggard</th></tr></thead>
           <tbody id="period-table"></tbody>
@@ -100,8 +114,8 @@
     <div class="columns secondary">
       <section class="panel">
         <h2>Quarterly checks</h2>
-        <p class="panel-note">Forecast windows do not overlap within a schedule. The three schedules start in different months.</p>
-        <div class="table-scroll">
+        <p class="panel-note">Forecast windows do not overlap within a schedule. Windows can overlap across schedules.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Quarterly checks table">
           <table>
             <thead><tr><th scope="col">Schedule</th><th scope="col">PLS + SHAP</th><th scope="col">Full PLS</th><th scope="col">60-session laggard</th></tr></thead>
             <tbody id="quarterly-table"></tbody>
@@ -114,7 +128,7 @@
           <li><strong>Fit on the past.</strong> Fit imputation, scaling and bank encoding on completed earlier outcomes at each monthly fit.</li>
           <li><strong>Compare on the same dates.</strong> Check earlier and later wins, then repeat with schedules that use non-overlapping windows within each schedule.</li>
         </ol>
-        <p class="small-note">The years have been used in research before. The backtest measures price returns and excludes dividend income and trading costs.</p>
+        <p class="small-note">These years were used to choose the model. The backtest excludes dividends and trading costs.</p>
       </section>
     </div>
     <div class="columns secondary">
@@ -124,7 +138,7 @@
   </section>
 
   <section id="replay" class="page" hidden>
-    <header class="page-heading"><div><h1>Historical replay</h1><p>Follow one past forecast from decision to outcome.</p></div></header>
+    <header class="page-heading"><div><h1 tabindex="-1">Historical replay</h1><p>Follow one past forecast from decision to outcome.</p></div></header>
     <section class="panel replay-panel">
       <label for="replay-date">Forecast date</label>
       <select id="replay-date"></select>
@@ -134,10 +148,10 @@
         <div><p class="meta">Outcome known</p><strong id="replay-end"></strong></div>
       </div>
       <div class="replay-results" id="replay-results"></div>
-      <p class="small-note">A win means the pick beat the other four banks’ average price return over the same period. The replay uses the first scored decision of each available month.</p>
+      <p class="small-note">A win means the pick beat the other four banks’ average price return. The replay uses the first scored date in each available month.</p>
     </section>
   </section>
-  <footer>Historical CSE price research · Five ordinary voting shares · Saved snapshot{% if public_export %} · <a href="https://github.com/chirana07/cse-bank-ranking">Project source</a>{% endif %}</footer>
+  <footer>Historical CSE price research · Five ordinary voting shares · Saved snapshot{% if public_export %} · <a href="https://github.com/chirana07/cse-bank-ranking">Project source</a> · <a href="https://github.com/chirana07/cse-bank-ranking/blob/main/PLS%20Walkthrough.ipynb">Build notebook</a> · <a href="https://github.com/chirana07/cse-bank-ranking/blob/main/AUDIT.md">Audit</a>{% endif %}</footer>
 </main>
 </body>
 </html>

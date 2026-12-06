@@ -236,8 +236,8 @@ stages:
       size: 2648
     - path: src/pls_artifact.py
       hash: md5
-      md5: 2b8264db9de2174fae6c6b707b210705
-      size: 5259
+      md5: b68aec6b8924442dc9670dd1ff629d83
+      size: 6356
     - path: src/pls_backtest.py
       hash: md5
       md5: a59147aa8a5eb5c348f18a0468573e9b
@@ -249,6 +249,6 @@ stages:
     outs:
     - path: artifacts_pls
       hash: md5
-      md5: 94b2283c61a9803f325a8a3771bf4b0e.dir
-      size: 1421297
+      md5: 56924ce632435af536154b27e81d1137.dir
+      size: 1423759
       nfiles: 3

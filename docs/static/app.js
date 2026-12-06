@@ -20,7 +20,7 @@ function node(tag, text, css) {
 const selectors = [...document.querySelectorAll("nav [data-section]")];
 const sections = [...document.querySelectorAll("main .page")];
 
-function showSection() {
+function showSection(moveFocus = false) {
   const wanted = window.location.hash.slice(1);
   const key = sections.some((section) => section.id === wanted) ? wanted : "forecast";
   for (const section of sections) section.hidden = section.id !== key;
@@ -28,9 +28,14 @@ function showSection() {
     if (link.dataset.section === key) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  if (moveFocus) element(key).querySelector("h1").focus({ preventScroll: true });
 }
 
-window.addEventListener("hashchange", showSection);
+window.addEventListener("hashchange", () => showSection(true));
+document.querySelector(".skip-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.querySelector(".page:not([hidden]) h1").focus();
+});
 showSection();
 element("snapshot-end").textContent = day(forecast.snapshot_end);
 element("origin").textContent = day(forecast.origin);
@@ -128,6 +133,50 @@ element("model-metrics").append(
     "Compared with the 60-session laggard"),
 );
 
+function chartTracks(target, groups) {
+  const section = element(target);
+  for (const { label, subtitle, series } of groups) {
+    const group = node("div", undefined, "chart-group");
+    const heading = node("div", undefined, "chart-heading");
+    heading.append(node("strong", label));
+    if (subtitle) heading.append(node("span", subtitle));
+    group.append(heading);
+    for (const { name, count, total, css } of series) {
+      const row = node("div", undefined, "chart-row");
+      const track = node("span", undefined, "chart-track");
+      const bar = node("span", undefined, "chart-fill " + css);
+      track.setAttribute("aria-hidden", "true");
+      bar.style.width = (100 * count / total).toFixed(2) + "%";
+      track.append(bar);
+      row.append(node("span", name), track, node("span", percent(count / total), "value chart-rate"));
+      group.append(row);
+    }
+    section.append(group);
+  }
+}
+
+const { years, picks, model_only_hits: modelOnly, benchmark_only_hits: benchmarkOnly } = data.diagnostics;
+const chartSeries = (model, count, total) => ({
+  count, total, name: model === selected.model ? "PLS + SHAP" : "Laggard",
+  css: model === selected.model ? "chart-model" : "chart-rule",
+});
+const models = [selected.model, selected.benchmark];
+chartTracks("year-chart", Array.from(new Set(years.map((row) => row.year)), (year) => {
+  const matching = models.map((model) => years.find((row) => row.year === year && row.model === model));
+  return { label: String(year), subtitle: matching[0].dates + " dates",
+    series: matching.map((row) => chartSeries(row.model, row.hits, row.dates)) };
+}));
+element("year-chart").append(node("p", modelOnly + " model-only hits and " + benchmarkOnly +
+  " laggard-only hits over " + selected.recent_dates + " matched recent dates.", "small-note"));
+
+chartTracks("pick-chart", Array.from(new Set(picks.map((row) => row.symbol)), (symbol) => {
+  const matching = models.map((model) => picks.find((row) => row.symbol === symbol && row.model === model));
+  return { label: symbol, series: matching.map((row) => chartSeries(row.model, row.picks, row.dates)) };
+}));
+const biggest = picks.filter((row) => row.model === selected.model).reduce((a, b) => a.picks > b.picks ? a : b);
+element("pick-chart").append(node("p", biggest.symbol + " accounted for " + biggest.picks + " of " +
+  biggest.dates + " PLS picks.", "small-note"));
+
 const recent = data.periods.filter((row) => row.period === "2023–2026");
 function hitCount(rows, name) {
   const score = rows.find((row) => row.model === name);
@@ -182,7 +231,11 @@ for (const example of data.replay) {
 
 function showReplay() {
   const example = data.replay.find((item) => item.date === replaySelect.value);
-  if (!example) return;
+  if (!example) {
+    replaySelect.disabled = true;
+    element("replay-results").append(node("p", "No completed forecasts are available for replay.", "subtext"));
+    return;
+  }
   element("replay-origin").textContent = day(example.date);
   element("replay-end").textContent = day(example.end);
   const container = element("replay-results");
@@ -199,3 +252,4 @@ function showReplay() {
 
 replaySelect.addEventListener("change", showReplay);
 showReplay();
+element("script-status").hidden = true;

@@ -45,6 +45,23 @@ def historical_replay():
     return examples[::-1]
 
 
+def recent_diagnostics():
+    picks = pd.read_csv(REPORTS / "picks.csv")
+    recent = picks.loc[picks.period.eq("2023–2026") & picks.model.isin([CANDIDATE, LAGGARD])]
+    counts = recent.groupby(["model", "year"], as_index=False).agg(dates=("date", "size"), hits=("hit", "sum"))
+    symbols = [f"{code}.N0000" for code in LABELS]
+    models = [CANDIDATE, LAGGARD]
+    distribution = recent.groupby(["model", "symbol"]).size().reindex(pd.MultiIndex.from_product(
+        [models, symbols], names=["model", "symbol"],
+    ), fill_value=0).rename("picks").reset_index()
+    distribution["dates"] = distribution.groupby("model").picks.transform("sum")
+    distribution["symbol"] = distribution.symbol.str.split(".").str[0]
+    paired = recent.pivot(index="date", columns="model", values="hit")
+    return {"years": counts.to_dict("records"), "picks": distribution.to_dict("records"),
+            "model_only_hits": int((paired[CANDIDATE] & ~paired[LAGGARD]).sum()),
+            "benchmark_only_hits": int((~paired[CANDIDATE] & paired[LAGGARD]).sum())}
+
+
 def decision_snapshot(model, train, origin, fields, closes):
     values = model.predict(origin).ravel()
     processor, explainer = shap_explainer(model, train)
@@ -90,6 +107,7 @@ def package():
                      "benchmark_pick": baseline_pick, "benchmark_rule": LAGGARD, "banks": banks},
         "periods": pd.read_csv(REPORTS / "periods.csv").to_dict("records"),
         "quarterly": pd.read_csv(REPORTS / "quarterly.csv").to_dict("records"),
+        "diagnostics": recent_diagnostics(),
         "replay": historical_replay(),
     }
     ARTIFACTS.mkdir(exist_ok=True)

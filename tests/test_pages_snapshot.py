@@ -58,6 +58,15 @@ class PublicSnapshotTests(unittest.TestCase):
         ]
         self.assertEqual(sum(block["dates"] for block in candidates), selected["matched_dates"])
         self.assertEqual(candidates[-1]["hits"], selected["recent_hits"])
+        diagnostics = snapshot["diagnostics"]
+        yearly = [row for row in diagnostics["years"] if row["model"] == selected["model"]]
+        grouped = [row for row in diagnostics["picks"] if row["model"] == selected["model"]]
+        self.assertEqual(sum(row["dates"] for row in yearly), selected["recent_dates"])
+        self.assertEqual(sum(row["hits"] for row in yearly), selected["recent_hits"])
+        self.assertEqual(sum(row["picks"] for row in grouped), selected["recent_dates"])
+        self.assertEqual({row["symbol"] for row in grouped}, {bank["symbol"] for bank in snapshot["forecast"]["banks"]})
+        self.assertEqual(diagnostics["model_only_hits"] - diagnostics["benchmark_only_hits"],
+                         selected["recent_hits"] - selected["recent_benchmark_hits"])
 
 
 if __name__ == "__main__":

@@ -8,9 +8,15 @@ From the date's observed price and volume history, estimate each bank's price re
 
 1. Open **Forecast**. Point out the saved date, the five bank scores, the model's pick and the rule's pick.
 2. Select a bank and show **SHAP**. The reference score plus the feature contributions equals this bank's model score. **LIME** fits a small local model that approximates the PLS score for variations near this bank's inputs. Its local fit R² measures agreement with PLS.
-3. Open **Model evidence**. The 2023–2026 result was 626 of 870 for the reduced PLS, 624 for full PLS and 556 for the benchmark. The reduced PLS won 14/20, 14/22 and 16/21 on the three quarterly schedules. The laggard won 11/20, 8/22 and 13/21. Windows within each schedule do not overlap. The daily dates overlap, and the schedules overlap with each other.
+3. Open **Model evidence**. Use the yearly chart to explain the 2024 and 2026 losses. Use the adjacent bank chart to show why NTB concentration matters. The 2023–2026 result was 626 of 870 for the reduced PLS, 624 for full PLS and 556 for the benchmark. The reduced PLS won 14/20, 14/22 and 16/21 on the three quarterly schedules. The laggard won 11/20, 8/22 and 13/21. Windows within each schedule do not overlap. The daily dates overlap, and the schedules overlap with each other.
 4. Show **SHAP feature experiment**. In every historical training fold, fit the full model on 23 numeric features and bank identity, calculate mean absolute training SHAP contributions, keep the top 12 numeric features and refit. The reduced model had two extra recent hits and one extra quarterly hit against full PLS. It had four fewer hits in 2012–2018 and slightly worse numerical return error recently.
 5. Open **Historical replay**. Choose a forecast date and explain what information the model had then and what became observable three calendar months later.
+
+## Present the build notebook
+
+[Open the executed notebook](PLS%20Walkthrough.ipynb). Start with the five-bank dataset and the chronological split. Then show the development comparison from the laggard and tuned ridge through full PLS, SHAP selection and LIME. Use the saved charts in `viva-charts/` if you need static images during the viva.
+
+The worked timeline for the 20 February 2025 forecast shows the last training outcome on 30 January and the fit cutoff on 1 February. The forecast's own outcome matures on 20 May. To repeat the checks behind that claim, run `make audit` in the evaluator bundle. [Full audit](AUDIT.md)
 
 ## How to explain PLS
 

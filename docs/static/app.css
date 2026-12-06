@@ -127,3 +127,20 @@ footer { color: var(--muted); padding: 24px 0; font-size: .76rem; }
 .explain-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, .44fr); gap: 10px; margin-top: 8px; }
 .explain-controls label { display: block; font-size: .74rem; color: var(--muted); font-weight: 640; }
 .explain-controls select { margin-top: 4px; min-width: 0; }
+
+/* Evaluation charts share the dashboard's text and data hierarchy. */
+.evidence-charts { margin-bottom: 20px; }
+.evidence-charts .panel { height: 100%; }
+.chart-group + .chart-group { margin-top: 11px; }
+.chart-heading, .chart-row { display: grid; align-items: center; gap: 8px; }
+.chart-heading { grid-template-columns: 1fr auto; margin: 0 0 2px; font-size: .84rem; }
+.chart-heading span { font-size: .73rem; color: var(--muted); }
+.chart-row { grid-template-columns: 78px minmax(44px, 1fr) 47px; font-size: .75rem; line-height: 1.53; }
+.chart-rate { text-align: right; }
+.chart-track { display: block; background: #edf1f3; height: 8px; border-radius: 3px; overflow: hidden; }
+.chart-fill { display: block; height: 100%; border-radius: inherit; }
+.chart-model { background: var(--green); }
+.chart-rule { background: #607485; }
+.skip-link { position: fixed; z-index: 3; top: .5rem; left: .5rem; padding: .6rem .9rem; background: var(--paper); transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+h1:focus-visible, .table-scroll:focus-visible { outline: 3px solid #4983e6; outline-offset: 3px; }

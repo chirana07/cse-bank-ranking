@@ -24,6 +24,7 @@ The saved price snapshot ends on 19 November 2026. The dashboard displays a fore
 ```sh
 make repro
 make test
+make audit
 make track
 uv run --frozen dvc dag pls_package
 uv run --frozen mlflow ui --backend-store-uri sqlite:///.mlflow/mlflow.db --host 127.0.0.1 --port 5056
@@ -37,7 +38,7 @@ Open the [local MLflow UI](http://127.0.0.1:5056) and choose **CSE bank ranking*
 
 In 2023–2026, the reduced PLS beat peer averages on **626 of 870** forecast dates. The full PLS got **624** and the 60-session laggard got **556**. These dates were used in development. The stricter quarterly comparisons and earlier-period scores are in the dashboard and report.
 
-- [PLS walkthrough notebook](PLS%20Walkthrough.ipynb) and [viva guide](VIVA.md)
+- [Executed PLS build notebook](PLS%20Walkthrough.ipynb), [viva guide](VIVA.md), and [audit with four figures](AUDIT.md)
 - [PLS results and LIME experiments](research/resource_variations/RESULTS.md)
 - [Earlier horizon study](RESULTS.md) and [its notebook](Walkthrough.ipynb)
 - [Data provenance and source manifests](data/raw/) and [CSE archive documentation](https://github.com/TradeIQ-CSE/cse-dataset/blob/7903c390c1b94e050e62440e32b6a5b2d0c399e7/docs/historical_data.md)

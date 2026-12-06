@@ -2,7 +2,8 @@
 
 - [Public GitHub Pages dashboard](https://chirana07.github.io/cse-bank-ranking/)
 - [Source repository](https://github.com/chirana07/cse-bank-ranking)
-- [PLS walkthrough](PLS%20Walkthrough.ipynb)
+- [Executed PLS build notebook](PLS%20Walkthrough.ipynb)
+- [Submission audit and viva figures](AUDIT.md)
 - [Viva guide](VIVA.md)
 
 The submitted estimator is eight-component Partial Least Squares with 12 numeric features selected by SHAP. The dashboard includes SHAP and LIME explanations. It uses a saved CSE market snapshot ending on 19 November 2026.
