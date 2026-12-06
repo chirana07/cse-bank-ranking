@@ -1,0 +1,46 @@
+phase,model,dates,wins,rate,avg_excess_return,gained,lost,changed_picks
+1,5-session laggard,20,6,0.3,-0.0211604716772,2,7,14
+1,60-session laggard,20,11,0.55,0.0203855570658,0,0,0
+1,65% laggard rank + 35% logistic rank,20,12,0.6,0.0193586009163,3,2,8
+1,Calendar-balanced ridge,20,7,0.35,-0.00211475657658,1,5,12
+1,Historical mean return by bank,20,10,0.5,0.00352995546172,6,7,19
+1,Historical relative-strength rule,20,10,0.5,0.00819636934615,4,5,19
+1,Logistic regression on same-day feature ranks,20,10,0.5,0.0120820943392,4,5,16
+1,Logistic switch between the two laggards,20,9,0.45,0.0021709297912,0,2,2
+1,"Original ridge with bank identity, 2017 onward",20,12,0.6,0.0395901230252,4,3,14
+1,Pairwise logistic ranking,20,10,0.5,0.0269318598349,4,5,16
+1,"Ridge with bank identity, expanding",20,12,0.6,-0.00193341709933,6,5,14
+1,"Ridge with bank identity, trailing five years",20,13,0.65,0.038445329481,4,2,13
+1,Ridge with market trend interactions,20,6,0.3,0.00172362035363,0,5,11
+1,Ridge · full history,20,10,0.5,0.0176970758201,2,3,11
+1,"Ridge, trailing five years",20,13,0.65,0.0198321842557,5,3,12
+2,5-session laggard,22,10,0.454545454545,0.00183261511276,6,4,16
+2,60-session laggard,22,8,0.363636363636,-0.00440700152308,0,0,0
+2,65% laggard rank + 35% logistic rank,22,11,0.5,0.034194069873,5,2,13
+2,Calendar-balanced ridge,22,7,0.318181818182,-0.0222260473681,3,4,14
+2,Historical mean return by bank,22,10,0.454545454545,0.000730342661249,8,6,20
+2,Historical relative-strength rule,22,13,0.590909090909,-0.00424320767767,6,1,20
+2,Logistic regression on same-day feature ranks,22,9,0.409090909091,-0.00452002848142,5,4,19
+2,Logistic switch between the two laggards,22,7,0.318181818182,-0.00616911085261,0,1,1
+2,"Original ridge with bank identity, 2017 onward",22,11,0.5,0.0122643446291,6,3,17
+2,Pairwise logistic ranking,22,10,0.454545454545,-0.000635685475466,6,4,20
+2,"Ridge with bank identity, expanding",22,9,0.409090909091,-0.0120476620536,6,5,19
+2,"Ridge with bank identity, trailing five years",22,13,0.590909090909,0.0146563925773,7,2,17
+2,Ridge with market trend interactions,22,9,0.409090909091,-0.0110654826977,4,3,12
+2,Ridge · full history,22,7,0.318181818182,-0.0203686664516,3,4,12
+2,"Ridge, trailing five years",22,12,0.545454545455,0.0301939059673,7,3,17
+3,5-session laggard,21,12,0.571428571429,0.018737846226,2,3,13
+3,60-session laggard,21,13,0.619047619048,0.0131436709487,0,0,0
+3,65% laggard rank + 35% logistic rank,21,12,0.571428571429,-0.010565470676,0,1,4
+3,Calendar-balanced ridge,21,8,0.380952380952,-0.0171733379814,0,5,12
+3,Historical mean return by bank,21,8,0.380952380952,-0.0034580555195,2,7,17
+3,Historical relative-strength rule,21,16,0.761904761905,0.0198055975981,5,2,13
+3,Logistic regression on same-day feature ranks,21,9,0.428571428571,-0.00224527383419,2,6,17
+3,Logistic switch between the two laggards,21,12,0.571428571429,0.0126396613846,1,2,6
+3,"Original ridge with bank identity, 2017 onward",21,15,0.714285714286,0.0362881661257,4,2,16
+3,Pairwise logistic ranking,21,8,0.380952380952,0.0106613668756,3,8,19
+3,"Ridge with bank identity, expanding",21,8,0.380952380952,-0.00426915992724,0,5,12
+3,"Ridge with bank identity, trailing five years",21,14,0.666666666667,0.0298389130474,3,2,15
+3,Ridge with market trend interactions,21,8,0.380952380952,-0.00698188174606,0,5,11
+3,Ridge · full history,21,7,0.333333333333,-0.0284546431749,0,6,13
+3,"Ridge, trailing five years",21,11,0.52380952381,0.00523151069681,3,5,14

@@ -1,0 +1,71 @@
+{
+  "three_month": {
+    "first_model_origin": "2012-01-02",
+    "first_scored_origin": "2012-01-02",
+    "all_clean_label_dates": 2955,
+    "maximum_non_overlapping_labels": 57,
+    "matched_forecast_dates": 2383,
+    "maximum_non_overlapping_test_periods": 44,
+    "scheduled_attempts": 143,
+    "scheduled_scored": 121,
+    "periods": {
+      "2012–2018": {
+        "origins": 1144,
+        "non_overlapping": 21
+      },
+      "2019–2022": {
+        "origins": 369,
+        "non_overlapping": 8
+      },
+      "2023–2026": {
+        "origins": 870,
+        "non_overlapping": 15
+      }
+    },
+    "challenger_by_development": "Logistic regression on same-day feature ranks",
+    "passed_consistency": [],
+    "follow_up_passed_consistency": [
+      "Ridge with bank identity, trailing five years"
+    ]
+  },
+  "annual": {
+    "first_model_origin": "2014-01-02",
+    "first_scored_origin": "2014-01-02",
+    "all_clean_label_dates": 1974,
+    "maximum_non_overlapping_labels": 10,
+    "matched_forecast_dates": 1287,
+    "maximum_non_overlapping_test_periods": 7,
+    "scheduled_attempts": 120,
+    "scheduled_scored": 67,
+    "periods": {
+      "Before 2023": {
+        "origins": 597,
+        "non_overlapping": 4
+      },
+      "From 2023": {
+        "origins": 690,
+        "non_overlapping": 3
+      }
+    }
+  },
+  "annual_split_adjusted": {
+    "first_model_origin": "2012-01-02",
+    "first_scored_origin": "2012-01-02",
+    "all_clean_label_dates": 2439,
+    "maximum_non_overlapping_labels": 13,
+    "matched_forecast_dates": 1953,
+    "maximum_non_overlapping_test_periods": 10,
+    "scheduled_attempts": 147,
+    "scheduled_scored": 100,
+    "periods": {
+      "Before 2023": {
+        "origins": 1263,
+        "non_overlapping": 7
+      },
+      "From 2023": {
+        "origins": 690,
+        "non_overlapping": 3
+      }
+    }
+  }
+}

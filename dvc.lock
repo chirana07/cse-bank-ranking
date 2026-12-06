@@ -1,0 +1,254 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run --frozen python -m src.data
+    deps:
+    - path: data/raw/action_sources.csv
+      hash: md5
+      md5: 6e93ff0cc646576f11f2a0b9c026e3e1
+      size: 18130
+    - path: data/raw/corporate_actions.csv
+      hash: md5
+      md5: b9235edc1cf878444b28a0e42568e123
+      size: 23253
+    - path: data/raw/price_sources.csv
+      hash: md5
+      md5: 7157f375681bef093ab5b34ce4a4525b
+      size: 9118
+    - path: data/raw/prices.csv
+      hash: md5
+      md5: c70f55a8f1d77881b88d3836f19d00a7
+      size: 3026191
+    - path: src/data.py
+      hash: md5
+      md5: 19a95625245f332d9abd3208b140bff0
+      size: 11621
+    - path: uv.lock
+      hash: md5
+      md5: 061c8673c2bd1fba9a7b3e87d7435500
+      size: 251967
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 1b584e990df3077d102ce1909c75c22e.dir
+      size: 56505782
+      nfiles: 21
+  backtest:
+    cmd: uv run --frozen python -m src.backtest
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1b584e990df3077d102ce1909c75c22e.dir
+      size: 56505782
+      nfiles: 21
+    - path: src/backtest.py
+      hash: md5
+      md5: 646a2820c3a7a8e46be1671dd463740a
+      size: 2772
+    - path: src/data.py
+      hash: md5
+      md5: 19a95625245f332d9abd3208b140bff0
+      size: 11621
+    - path: src/models.py
+      hash: md5
+      md5: b42f39bfc2fa961c59860d38eb1d08a9
+      size: 4745
+    outs:
+    - path: data/backtest
+      hash: md5
+      md5: f6106bc17b344254b8e3d8eb67f61b87.dir
+      size: 16295555
+      nfiles: 8
+  evaluate:
+    cmd: uv run --frozen python -m src.report
+    deps:
+    - path: data/backtest
+      hash: md5
+      md5: f6106bc17b344254b8e3d8eb67f61b87.dir
+      size: 16295555
+      nfiles: 8
+    - path: data/processed/calendar.csv
+      hash: md5
+      md5: a7d2ee24287a1947226adbe689e5038d
+      size: 67919
+    - path: src/backtest.py
+      hash: md5
+      md5: 646a2820c3a7a8e46be1671dd463740a
+      size: 2772
+    - path: src/data.py
+      hash: md5
+      md5: 19a95625245f332d9abd3208b140bff0
+      size: 11621
+    - path: src/models.py
+      hash: md5
+      md5: b42f39bfc2fa961c59860d38eb1d08a9
+      size: 4745
+    - path: src/report.py
+      hash: md5
+      md5: fcf007ac2397f688532884dbd57858e7
+      size: 8280
+    outs:
+    - path: reports/all_models.csv
+      hash: md5
+      md5: 7e536dcf5d05874f5bdfb656a73d6ca6
+      size: 16191
+    - path: reports/horizon_comparison.csv
+      hash: md5
+      md5: 31d022372ffc77a93b5a78a8e6b484ef
+      size: 2648
+    - path: reports/scheduled_scores.csv
+      hash: md5
+      md5: eb894506bf4690a4643949cfb22e11b2
+      size: 20840
+    - path: reports/selection.json
+      hash: md5
+      md5: bb5eca4e20a86bc4ebd107af573485c5
+      size: 11115
+  package:
+    cmd: uv run --frozen python -m src.artifact
+    deps:
+    - path: data/backtest
+      hash: md5
+      md5: f6106bc17b344254b8e3d8eb67f61b87.dir
+      size: 16295555
+      nfiles: 8
+    - path: data/processed
+      hash: md5
+      md5: 1b584e990df3077d102ce1909c75c22e.dir
+      size: 56505782
+      nfiles: 21
+    - path: data/raw/prices.csv
+      hash: md5
+      md5: c70f55a8f1d77881b88d3836f19d00a7
+      size: 3026191
+    - path: reports/selection.json
+      hash: md5
+      md5: bb5eca4e20a86bc4ebd107af573485c5
+      size: 11115
+    - path: src/artifact.py
+      hash: md5
+      md5: 7575433c8874ee562087b1e61978683b
+      size: 5710
+    - path: src/backtest.py
+      hash: md5
+      md5: 646a2820c3a7a8e46be1671dd463740a
+      size: 2772
+    - path: src/data.py
+      hash: md5
+      md5: 19a95625245f332d9abd3208b140bff0
+      size: 11621
+    - path: src/models.py
+      hash: md5
+      md5: b42f39bfc2fa961c59860d38eb1d08a9
+      size: 4745
+    outs:
+    - path: artifacts
+      hash: md5
+      md5: 2f5ba4a2731ef7890b5efb4dd96246a8.dir
+      size: 39539
+      nfiles: 2
+  pls_backtest:
+    cmd: uv run --frozen python -m src.pls_backtest
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1b584e990df3077d102ce1909c75c22e.dir
+      size: 56505782
+      nfiles: 21
+    - path: src/backtest.py
+      hash: md5
+      md5: 646a2820c3a7a8e46be1671dd463740a
+      size: 2772
+    - path: src/data.py
+      hash: md5
+      md5: 19a95625245f332d9abd3208b140bff0
+      size: 11621
+    - path: src/models.py
+      hash: md5
+      md5: b42f39bfc2fa961c59860d38eb1d08a9
+      size: 4745
+    - path: src/pls.py
+      hash: md5
+      md5: 02f8ea8b457d1e8c8b759d64ecaacd15
+      size: 2648
+    - path: src/pls_backtest.py
+      hash: md5
+      md5: a59147aa8a5eb5c348f18a0468573e9b
+      size: 6815
+    - path: src/ranking_metrics.py
+      hash: md5
+      md5: a5d5e68e837fa04696484a429372b921
+      size: 1162
+    - path: src/report.py
+      hash: md5
+      md5: fcf007ac2397f688532884dbd57858e7
+      size: 8280
+    - path: uv.lock
+      hash: md5
+      md5: 061c8673c2bd1fba9a7b3e87d7435500
+      size: 251967
+    outs:
+    - path: reports/pls
+      hash: md5
+      md5: be9f5633f5a4d239103c6057e0b49854.dir
+      size: 1671797
+      nfiles: 7
+  pls_package:
+    cmd: uv run --frozen python -m src.pls_artifact
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1b584e990df3077d102ce1909c75c22e.dir
+      size: 56505782
+      nfiles: 21
+    - path: data/raw/prices.csv
+      hash: md5
+      md5: c70f55a8f1d77881b88d3836f19d00a7
+      size: 3026191
+    - path: reports/pls
+      hash: md5
+      md5: be9f5633f5a4d239103c6057e0b49854.dir
+      size: 1671797
+      nfiles: 7
+    - path: src/artifact.py
+      hash: md5
+      md5: 7575433c8874ee562087b1e61978683b
+      size: 5710
+    - path: src/backtest.py
+      hash: md5
+      md5: 646a2820c3a7a8e46be1671dd463740a
+      size: 2772
+    - path: src/data.py
+      hash: md5
+      md5: 19a95625245f332d9abd3208b140bff0
+      size: 11621
+    - path: src/lime_explanation.py
+      hash: md5
+      md5: 6b3e7170372873d536382a7f02774c03
+      size: 1758
+    - path: src/models.py
+      hash: md5
+      md5: b42f39bfc2fa961c59860d38eb1d08a9
+      size: 4745
+    - path: src/pls.py
+      hash: md5
+      md5: 02f8ea8b457d1e8c8b759d64ecaacd15
+      size: 2648
+    - path: src/pls_artifact.py
+      hash: md5
+      md5: 2b8264db9de2174fae6c6b707b210705
+      size: 5259
+    - path: src/pls_backtest.py
+      hash: md5
+      md5: a59147aa8a5eb5c348f18a0468573e9b
+      size: 6815
+    - path: uv.lock
+      hash: md5
+      md5: 061c8673c2bd1fba9a7b3e87d7435500
+      size: 251967
+    outs:
+    - path: artifacts_pls
+      hash: md5
+      md5: 94b2283c61a9803f325a8a3771bf4b0e.dir
+      size: 1421297
+      nfiles: 3

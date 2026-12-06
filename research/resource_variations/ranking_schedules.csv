@@ -1,0 +1,85 @@
+phase,model,dates,wins,gained,lost
+1,5-session laggard,20,6,1,8
+1,60-session laggard,20,11,2,4
+1,Elastic net + joint quant features,20,14,3,2
+1,Joint ridge with 3-year history,20,12,1,2
+1,Joint ridge with 8-year history,20,11,1,3
+1,Joint ridge with penalty 25,20,13,2,2
+1,Joint ridge with penalty 400,20,12,1,2
+1,Joint ridge without bank identity,20,12,3,4
+1,Reversal rule · OLS spreads (120 sessions),20,7,1,7
+1,Reversal rule · OLS spreads (240 sessions),20,8,1,6
+1,Reversal rule · OLS spreads (60 sessions),20,9,1,5
+1,Reversal rule · log-price ratios (120 sessions),20,11,2,4
+1,Reversal rule · log-price ratios (240 sessions),20,12,4,5
+1,Reversal rule · log-price ratios (60 sessions),20,8,0,5
+1,Richer ridge divided by forecast volatility,20,14,1,0
+1,Ridge + AR,20,13,2,2
+1,Ridge + Kalman,20,13,0,0
+1,Ridge + OLS spreads (120 sessions),20,15,2,0
+1,Ridge + OLS spreads (240 sessions),20,12,0,1
+1,Ridge + OLS spreads (60 sessions),20,14,1,0
+1,Ridge + PCA,20,14,1,0
+1,Ridge + Volatility,20,14,2,1
+1,Ridge + joint quant features,20,13,2,2
+1,Ridge + log-price ratios (120 sessions),20,15,3,1
+1,Ridge + log-price ratios (240 sessions),20,15,2,0
+1,Ridge + log-price ratios (60 sessions),20,14,1,0
+1,Ridge with richer price and volume features,20,13,0,0
+1,Shallow tree + joint quant features,20,11,1,3
+2,5-session laggard,22,10,2,5
+2,60-session laggard,22,8,3,8
+2,Elastic net + joint quant features,22,11,1,3
+2,Joint ridge with 3-year history,22,13,3,3
+2,Joint ridge with 8-year history,22,11,2,4
+2,Joint ridge with penalty 25,22,12,1,2
+2,Joint ridge with penalty 400,22,12,1,2
+2,Joint ridge without bank identity,22,12,3,4
+2,Reversal rule · OLS spreads (120 sessions),22,11,3,5
+2,Reversal rule · OLS spreads (240 sessions),22,7,0,6
+2,Reversal rule · OLS spreads (60 sessions),22,11,3,5
+2,Reversal rule · log-price ratios (120 sessions),22,11,4,6
+2,Reversal rule · log-price ratios (240 sessions),22,13,5,5
+2,Reversal rule · log-price ratios (60 sessions),22,12,4,5
+2,Richer ridge divided by forecast volatility,22,12,0,1
+2,Ridge + AR,22,12,1,2
+2,Ridge + Kalman,22,13,0,0
+2,Ridge + OLS spreads (120 sessions),22,12,0,1
+2,Ridge + OLS spreads (240 sessions),22,14,2,1
+2,Ridge + OLS spreads (60 sessions),22,13,0,0
+2,Ridge + PCA,22,14,1,0
+2,Ridge + Volatility,22,12,0,1
+2,Ridge + joint quant features,22,12,1,2
+2,Ridge + log-price ratios (120 sessions),22,14,1,0
+2,Ridge + log-price ratios (240 sessions),22,14,1,0
+2,Ridge + log-price ratios (60 sessions),22,14,1,0
+2,Ridge with richer price and volume features,22,13,0,0
+2,Shallow tree + joint quant features,22,12,5,6
+3,5-session laggard,21,12,1,3
+3,60-session laggard,21,13,1,2
+3,Elastic net + joint quant features,21,15,2,1
+3,Joint ridge with 3-year history,21,14,1,1
+3,Joint ridge with 8-year history,21,17,3,0
+3,Joint ridge with penalty 25,21,14,1,1
+3,Joint ridge with penalty 400,21,14,1,1
+3,Joint ridge without bank identity,21,16,3,1
+3,Reversal rule · OLS spreads (120 sessions),21,12,0,2
+3,Reversal rule · OLS spreads (240 sessions),21,12,1,3
+3,Reversal rule · OLS spreads (60 sessions),21,12,0,2
+3,Reversal rule · log-price ratios (120 sessions),21,13,1,2
+3,Reversal rule · log-price ratios (240 sessions),21,11,1,4
+3,Reversal rule · log-price ratios (60 sessions),21,13,0,1
+3,Richer ridge divided by forecast volatility,21,12,0,2
+3,Ridge + AR,21,15,1,0
+3,Ridge + Kalman,21,14,1,1
+3,Ridge + OLS spreads (120 sessions),21,14,1,1
+3,Ridge + OLS spreads (240 sessions),21,14,1,1
+3,Ridge + OLS spreads (60 sessions),21,13,0,1
+3,Ridge + PCA,21,12,1,3
+3,Ridge + Volatility,21,12,1,3
+3,Ridge + joint quant features,21,14,1,1
+3,Ridge + log-price ratios (120 sessions),21,14,0,0
+3,Ridge + log-price ratios (240 sessions),21,15,1,0
+3,Ridge + log-price ratios (60 sessions),21,13,0,1
+3,Ridge with richer price and volume features,21,14,0,0
+3,Shallow tree + joint quant features,21,16,3,1

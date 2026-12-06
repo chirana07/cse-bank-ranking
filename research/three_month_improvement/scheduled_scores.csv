@@ -1,0 +1,40 @@
+phase,model,dates,wins,rate,avg_excess_return,gained,lost,changed_picks
+1,18-month recency weighting,20,12,0.6,0.0395901230252,0,1,2
+1,5-session laggard,20,6,0.3,-0.0211604716773,1,8,14
+1,60-session laggard,20,11,0.55,0.0203855570658,2,4,13
+1,Balanced by origin quarter,20,13,0.65,0.0416723124073,1,1,4
+1,Boosted decision stumps with richer features,20,13,0.65,0.00700534252912,3,3,9
+1,Equal ridge and laggard ranks,20,10,0.5,0.000979776910318,0,3,5
+1,Five-year direct logistic,20,13,0.65,0.013564856327,3,3,9
+1,Five-year ridge with sector context,20,11,0.55,0.0375149576613,0,2,3
+1,Huber with richer price and volume features,20,15,0.75,0.0445874612166,3,1,6
+1,Learned switch from ridge to laggard,20,13,0.65,0.038445329481,0,0,0
+1,More shrinkage on bank identity,20,15,0.75,0.0545003396528,2,0,4
+1,"Ridge with bank identity, trailing five years",20,13,0.65,0.0384453294809,0,0,0
+1,Ridge with richer price and volume features,20,13,0.65,0.0441214665785,0,0,2
+2,18-month recency weighting,22,12,0.545454545455,0.0112261442387,0,1,5
+2,5-session laggard,22,10,0.454545454545,0.00183261511273,3,6,16
+2,60-session laggard,22,8,0.363636363636,-0.00440700152309,2,7,17
+2,Balanced by origin quarter,22,12,0.545454545455,0.019622312838,2,3,5
+2,Boosted decision stumps with richer features,22,12,0.545454545455,-0.0101862935581,1,2,10
+2,Equal ridge and laggard ranks,22,10,0.454545454545,0.00892500910504,1,4,9
+2,Five-year direct logistic,22,12,0.545454545455,0.0026509881251,0,1,9
+2,Five-year ridge with sector context,22,12,0.545454545455,0.0142465942589,1,2,5
+2,Huber with richer price and volume features,22,12,0.545454545455,0.0175406079383,0,1,7
+2,Learned switch from ridge to laggard,22,13,0.590909090909,0.0146563925773,0,0,0
+2,More shrinkage on bank identity,22,9,0.409090909091,0.00334855187423,0,4,4
+2,"Ridge with bank identity, trailing five years",22,13,0.590909090909,0.0146563925773,0,0,0
+2,Ridge with richer price and volume features,22,13,0.590909090909,0.0230942390448,1,1,4
+3,18-month recency weighting,21,13,0.619047619048,0.0274767163158,0,1,4
+3,5-session laggard,21,12,0.571428571429,0.018737846226,3,5,14
+3,60-session laggard,21,13,0.619047619048,0.0131436709488,2,3,15
+3,Balanced by origin quarter,21,12,0.571428571429,0.00479494877049,0,2,5
+3,Boosted decision stumps with richer features,21,12,0.571428571429,0.016301521577,2,4,11
+3,Equal ridge and laggard ranks,21,12,0.571428571429,0.0224270830741,0,2,7
+3,Five-year direct logistic,21,13,0.619047619048,0.0254221678966,2,3,8
+3,Five-year ridge with sector context,21,13,0.619047619048,0.0184728488674,1,2,6
+3,Huber with richer price and volume features,21,14,0.666666666667,0.0392804284865,3,3,9
+3,Learned switch from ridge to laggard,21,14,0.666666666667,0.0298389130474,0,0,0
+3,More shrinkage on bank identity,21,11,0.52380952381,0.00443576352091,0,3,5
+3,"Ridge with bank identity, trailing five years",21,14,0.666666666667,0.0298389130473,0,0,0
+3,Ridge with richer price and volume features,21,14,0.666666666667,0.0400063950967,2,2,6

@@ -1,0 +1,22 @@
+.venv/
+.mlflow/
+/mlruns/
+__pycache__/
+.pytest_cache/
+.DS_Store
+/artifacts
+/artifacts_pls
+
+# Exact market snapshots stay in the evaluator bundle.
+data/raw/prices.csv
+data/raw/corporate_actions.csv
+
+# Large per-forecast research intermediates can be regenerated locally.
+/research/resource_variations/forecasts.csv
+/research/resource_variations/matched_picks.csv
+/research/resource_variations/filter_predictions.csv
+/research/**/predictions.csv
+/research/**/*_predictions.csv
+/research/**/*_scheduled_picks.csv
+/research/**/daily_scored.csv
+/research/**/scheduled_later.csv

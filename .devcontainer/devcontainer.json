@@ -1,0 +1,11 @@
+{
+  "name": "CSE bank ranking",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {"ghcr.io/devcontainers-extra/features/uv:1": {}},
+  "postCreateCommand": "uv sync --frozen",
+  "forwardPorts": [8768, 5056],
+  "portsAttributes": {
+    "8768": {"label": "CSE ranking"},
+    "5056": {"label": "MLflow"}
+  }
+}

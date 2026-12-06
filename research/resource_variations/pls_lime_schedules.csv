@@ -1,0 +1,109 @@
+phase,model,dates,wins,gained,lost
+1,60-session laggard,20,11,2,4
+1,Core ridge · penalty 10,20,14,1,0
+1,PLS · 8 components,20,14,1,0
+1,PLS · LIME and SHAP consensus · 12 inputs,20,14,1,0
+1,PLS · LIME and SHAP consensus · 16 inputs,20,14,1,0
+1,PLS · LIME and SHAP consensus · 20 inputs,20,14,1,0
+1,PLS · LIME and SHAP consensus · 8 inputs,20,14,1,0
+1,PLS · LIME continuous · 12 inputs,20,14,1,0
+1,PLS · LIME continuous · 12 inputs · 10 components,20,14,1,0
+1,PLS · LIME continuous · 12 inputs · 3-year fit,20,13,2,2
+1,PLS · LIME continuous · 12 inputs · 6 components,20,13,0,0
+1,PLS · LIME continuous · 12 inputs · 8-year fit,20,14,2,1
+1,PLS · LIME continuous · 12 inputs · clipped target,20,13,0,0
+1,PLS · LIME continuous · 16 inputs,20,14,1,0
+1,PLS · LIME continuous · 20 inputs,20,14,1,0
+1,PLS · LIME continuous · 8 inputs,20,14,1,0
+1,PLS · LIME mixed ranks · 12 inputs,20,14,1,0
+1,PLS · LIME mixed ranks · 16 inputs,20,14,1,0
+1,PLS · LIME mixed ranks · 20 inputs,20,14,1,0
+1,PLS · LIME mixed ranks · 8 inputs,20,15,2,0
+1,PLS · LIME observed · 12 inputs,20,14,1,0
+1,PLS · LIME observed · 16 inputs,20,14,1,0
+1,PLS · LIME observed · 20 inputs,20,14,1,0
+1,PLS · LIME observed · 8 inputs,20,14,1,0
+1,PLS · LIME quartile · 12 inputs,20,14,1,0
+1,PLS · LIME quartile · 16 inputs,20,14,1,0
+1,PLS · LIME quartile · 20 inputs,20,14,1,0
+1,PLS · LIME quartile · 8 inputs,20,15,2,0
+1,PLS · LIME stable continuous · 12 inputs,20,14,1,0
+1,PLS · SHAP top 12 numeric inputs,20,14,1,0
+1,PLS · SHAP · 12 inputs · 10 components,20,14,1,0
+1,PLS · SHAP · 12 inputs · 3-year fit,20,13,2,2
+1,PLS · SHAP · 12 inputs · 6 components,20,13,0,0
+1,PLS · SHAP · 12 inputs · 8-year fit,20,13,1,1
+1,PLS · SHAP · 12 inputs · clipped target,20,13,0,0
+1,Ridge with richer price and volume features,20,13,0,0
+2,60-session laggard,22,8,3,8
+2,Core ridge · penalty 10,22,13,0,0
+2,PLS · 8 components,22,14,1,0
+2,PLS · LIME and SHAP consensus · 12 inputs,22,14,1,0
+2,PLS · LIME and SHAP consensus · 16 inputs,22,13,1,1
+2,PLS · LIME and SHAP consensus · 20 inputs,22,13,1,1
+2,PLS · LIME and SHAP consensus · 8 inputs,22,13,1,1
+2,PLS · LIME continuous · 12 inputs,22,14,1,0
+2,PLS · LIME continuous · 12 inputs · 10 components,22,14,1,0
+2,PLS · LIME continuous · 12 inputs · 3-year fit,22,12,2,3
+2,PLS · LIME continuous · 12 inputs · 6 components,22,14,1,0
+2,PLS · LIME continuous · 12 inputs · 8-year fit,22,10,1,4
+2,PLS · LIME continuous · 12 inputs · clipped target,22,14,1,0
+2,PLS · LIME continuous · 16 inputs,22,13,1,1
+2,PLS · LIME continuous · 20 inputs,22,13,1,1
+2,PLS · LIME continuous · 8 inputs,22,13,1,1
+2,PLS · LIME mixed ranks · 12 inputs,22,14,1,0
+2,PLS · LIME mixed ranks · 16 inputs,22,13,1,1
+2,PLS · LIME mixed ranks · 20 inputs,22,14,1,0
+2,PLS · LIME mixed ranks · 8 inputs,22,13,1,1
+2,PLS · LIME observed · 12 inputs,22,14,1,0
+2,PLS · LIME observed · 16 inputs,22,13,1,1
+2,PLS · LIME observed · 20 inputs,22,14,1,0
+2,PLS · LIME observed · 8 inputs,22,13,1,1
+2,PLS · LIME quartile · 12 inputs,22,14,1,0
+2,PLS · LIME quartile · 16 inputs,22,13,1,1
+2,PLS · LIME quartile · 20 inputs,22,14,1,0
+2,PLS · LIME quartile · 8 inputs,22,13,1,1
+2,PLS · LIME stable continuous · 12 inputs,22,14,1,0
+2,PLS · SHAP top 12 numeric inputs,22,14,1,0
+2,PLS · SHAP · 12 inputs · 10 components,22,14,1,0
+2,PLS · SHAP · 12 inputs · 3-year fit,22,12,2,3
+2,PLS · SHAP · 12 inputs · 6 components,22,14,1,0
+2,PLS · SHAP · 12 inputs · 8-year fit,22,10,1,4
+2,PLS · SHAP · 12 inputs · clipped target,22,14,1,0
+2,Ridge with richer price and volume features,22,13,0,0
+3,60-session laggard,21,13,1,2
+3,Core ridge · penalty 10,21,16,2,0
+3,PLS · 8 components,21,15,1,0
+3,PLS · LIME and SHAP consensus · 12 inputs,21,16,2,0
+3,PLS · LIME and SHAP consensus · 16 inputs,21,14,0,0
+3,PLS · LIME and SHAP consensus · 20 inputs,21,14,0,0
+3,PLS · LIME and SHAP consensus · 8 inputs,21,13,1,2
+3,PLS · LIME continuous · 12 inputs,21,15,1,0
+3,PLS · LIME continuous · 12 inputs · 10 components,21,14,0,0
+3,PLS · LIME continuous · 12 inputs · 3-year fit,21,15,2,1
+3,PLS · LIME continuous · 12 inputs · 6 components,21,16,2,0
+3,PLS · LIME continuous · 12 inputs · 8-year fit,21,16,3,1
+3,PLS · LIME continuous · 12 inputs · clipped target,21,14,0,0
+3,PLS · LIME continuous · 16 inputs,21,14,0,0
+3,PLS · LIME continuous · 20 inputs,21,14,0,0
+3,PLS · LIME continuous · 8 inputs,21,13,1,2
+3,PLS · LIME mixed ranks · 12 inputs,21,15,1,0
+3,PLS · LIME mixed ranks · 16 inputs,21,14,0,0
+3,PLS · LIME mixed ranks · 20 inputs,21,14,0,0
+3,PLS · LIME mixed ranks · 8 inputs,21,15,2,1
+3,PLS · LIME observed · 12 inputs,21,15,1,0
+3,PLS · LIME observed · 16 inputs,21,14,0,0
+3,PLS · LIME observed · 20 inputs,21,14,0,0
+3,PLS · LIME observed · 8 inputs,21,13,1,2
+3,PLS · LIME quartile · 12 inputs,21,14,1,1
+3,PLS · LIME quartile · 16 inputs,21,14,0,0
+3,PLS · LIME quartile · 20 inputs,21,14,0,0
+3,PLS · LIME quartile · 8 inputs,21,14,1,1
+3,PLS · LIME stable continuous · 12 inputs,21,15,1,0
+3,PLS · SHAP top 12 numeric inputs,21,16,2,0
+3,PLS · SHAP · 12 inputs · 10 components,21,15,1,0
+3,PLS · SHAP · 12 inputs · 3-year fit,21,15,2,1
+3,PLS · SHAP · 12 inputs · 6 components,21,16,2,0
+3,PLS · SHAP · 12 inputs · 8-year fit,21,16,3,1
+3,PLS · SHAP · 12 inputs · clipped target,21,14,0,0
+3,Ridge with richer price and volume features,21,14,0,0

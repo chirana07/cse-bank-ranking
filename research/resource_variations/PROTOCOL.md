@@ -1,0 +1,21 @@
+# Quantitative finance variations for the three-month CSE project
+
+Treat the screenshots as references and ideas. Use the same five stocks and saved daily CSE price/volume panel, three-month peer-outperformance target and 2,383 matched scoreable dates as the richer ridge. Keep the same historical period boundaries and preset quarterly schedules. Compute all new features using information through the origin close and fit models only on targets whose full calendar window matured before the forecast month's first day. Generate all picks before matching to realized outcomes. Data paths containing the existing excluded events remain excluded from target construction.
+
+## Forecast candidates
+
+Test fixed log-price ratios and OLS residual spreads across all ten bank pairs with 60-, 120-, and 240-observed-session estimation windows. Fit spread statistics using the prior observations and score today's close separately. Aggregate by bank and test both a simple reversal rule and added ridge features. Require 80% joint observations and a clear event window for each spread. Missing spread scores fall back to the 60-session laggard for the standalone rules. For the models, retain missingness for training-only imputation.
+
+Use compact additional families inspired by the training notebooks. Test a first-component PCA residual based on trailing complete cross-bank returns, a causal local-level Kalman filter on peer-relative log prices, an AR(1) forecast on the trailing fixed relative spread, and time-varying volatility features using EWMA and a GARCH-like recursion with fixed coefficients and a trailing variance anchor. Try each family separately, combine them, remove bank identity, shorten and extend the training window, increase and decrease ridge regularization, and compare an elastic net and a small shallow tree. Compare a volatility-adjusted ranking as an application of the covariance and risk idea. All point forecasts keep the same target and rules. No short selling, position sizing, execution or allocation outcomes enter the prediction scores.
+
+## Selection and forecast coverage
+
+Use equal-year hit rates, paired win differences and the original non-overlapping quarterly schedules. Select the new forecasting challenger by its 2012–2018 hit rate, then report the same candidate in 2020–2022 and 2023–2026. For a daily variant to displace the richer ridge, require it to beat the incumbent in all three blocks and in at least two later schedules. Also report the best observed later result separately. The reused data provide historical comparisons.
+
+Compare the confidence-gap thresholds at prior percentiles 25, 50, and 75, with one-, two-, and four-calendar-year lookbacks. Apply the same policy grid to the richer ridge, the fixed 120-session hedge-ridge variation and the development-selected candidate. Cutoffs use only earlier forecast gaps, with at least 60 origins before setting a threshold. Score the laggard on the exact retained dates. Compare the current two-year median policy, the earlier-data choice among policies retaining at least 30% of earlier scoreable dates, and a learned filter that uses matured historical forecasts to estimate win probabilities. Report skipped and retained counts and fixed non-overlapping comparisons. Separate a high hit rate on fewer dates from a strategy that makes a pick every date.
+
+The derivatives and order-book examples are conceptual references. A daily close/volume panel cannot provide options quotes, bid/ask depth and order arrivals. A peer win has no specified payoff odds, so Kelly position sizing does not measure this forecast's accuracy.
+
+After the main ranking comparison identified the joint ridge with penalty 25, isolate the penalty effect. Try the original richer features and the joint features with penalties 10, 25, 50, 100 and 400. At penalty 25 remove each new feature family in turn, test without bank identity, and replace the OLS spread with its log-price ratio counterpart. Treat this second pass as diagnostic. Its later scores do not enter the original selection rule.
+
+Apply the same nine score-gap thresholds to the simpler ridge candidates at penalties 10 and 25 and the joint candidates without OLS or without Kalman. This follow-up tests coverage on the same archive, using the same matched scoring and earlier-block threshold rule.

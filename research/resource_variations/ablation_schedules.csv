@@ -1,0 +1,61 @@
+phase,model,dates,wins,gained,lost
+1,5-session laggard,20,6,1,8
+1,60-session laggard,20,11,2,4
+1,Core ridge · penalty 10,20,14,1,0
+1,Core ridge · penalty 100,20,13,0,0
+1,Core ridge · penalty 25,20,14,1,0
+1,Core ridge · penalty 400,20,14,1,0
+1,Core ridge · penalty 50,20,13,0,0
+1,Joint penalty 25 with log-price ratios instead of OLS,20,13,2,2
+1,Joint penalty 25 without AR,20,13,2,2
+1,Joint penalty 25 without Kalman,20,14,3,2
+1,Joint penalty 25 without OLS spreads,20,13,2,2
+1,Joint penalty 25 without PCA,20,13,2,2
+1,Joint penalty 25 without Volatility,20,14,2,1
+1,Joint penalty 25 without bank identity,20,13,3,3
+1,Joint ridge · penalty 10,20,13,2,2
+1,Joint ridge · penalty 100,20,13,2,2
+1,Joint ridge · penalty 25,20,13,2,2
+1,Joint ridge · penalty 400,20,12,1,2
+1,Joint ridge · penalty 50,20,13,2,2
+1,Ridge with richer price and volume features,20,13,0,0
+2,5-session laggard,22,10,2,5
+2,60-session laggard,22,8,3,8
+2,Core ridge · penalty 10,22,13,0,0
+2,Core ridge · penalty 100,22,13,0,0
+2,Core ridge · penalty 25,22,13,0,0
+2,Core ridge · penalty 400,22,14,1,0
+2,Core ridge · penalty 50,22,13,0,0
+2,Joint penalty 25 with log-price ratios instead of OLS,22,11,1,3
+2,Joint penalty 25 without AR,22,13,1,1
+2,Joint penalty 25 without Kalman,22,12,1,2
+2,Joint penalty 25 without OLS spreads,22,12,1,2
+2,Joint penalty 25 without PCA,22,12,1,2
+2,Joint penalty 25 without Volatility,22,12,1,2
+2,Joint penalty 25 without bank identity,22,13,4,4
+2,Joint ridge · penalty 10,22,12,1,2
+2,Joint ridge · penalty 100,22,12,1,2
+2,Joint ridge · penalty 25,22,12,1,2
+2,Joint ridge · penalty 400,22,12,1,2
+2,Joint ridge · penalty 50,22,12,1,2
+2,Ridge with richer price and volume features,22,13,0,0
+3,5-session laggard,21,12,1,3
+3,60-session laggard,21,13,1,2
+3,Core ridge · penalty 10,21,16,2,0
+3,Core ridge · penalty 100,21,14,0,0
+3,Core ridge · penalty 25,21,16,2,0
+3,Core ridge · penalty 400,21,11,0,3
+3,Core ridge · penalty 50,21,15,1,0
+3,Joint penalty 25 with log-price ratios instead of OLS,21,15,1,0
+3,Joint penalty 25 without AR,21,14,1,1
+3,Joint penalty 25 without Kalman,21,16,3,1
+3,Joint penalty 25 without OLS spreads,21,15,1,0
+3,Joint penalty 25 without PCA,21,15,2,1
+3,Joint penalty 25 without Volatility,21,16,2,0
+3,Joint penalty 25 without bank identity,21,15,3,2
+3,Joint ridge · penalty 10,21,14,1,1
+3,Joint ridge · penalty 100,21,14,1,1
+3,Joint ridge · penalty 25,21,14,1,1
+3,Joint ridge · penalty 400,21,14,1,1
+3,Joint ridge · penalty 50,21,14,1,1
+3,Ridge with richer price and volume features,21,14,0,0

@@ -1,0 +1,19 @@
+phase,model,dates,wins,gained,lost
+1,60-session laggard,20,11,2,4
+1,PLS · 8 components,20,14,1,0
+1,PLS · SHAP top 12 numeric inputs,20,14,1,0
+1,PLS · SHAP top 16 numeric inputs,20,14,1,0
+1,PLS · SHAP top 20 numeric inputs,20,14,1,0
+1,Ridge with richer price and volume features,20,13,0,0
+2,60-session laggard,22,8,3,8
+2,PLS · 8 components,22,14,1,0
+2,PLS · SHAP top 12 numeric inputs,22,14,1,0
+2,PLS · SHAP top 16 numeric inputs,22,13,1,1
+2,PLS · SHAP top 20 numeric inputs,22,13,1,1
+2,Ridge with richer price and volume features,22,13,0,0
+3,60-session laggard,21,13,1,2
+3,PLS · 8 components,21,15,1,0
+3,PLS · SHAP top 12 numeric inputs,21,16,2,0
+3,PLS · SHAP top 16 numeric inputs,21,14,0,0
+3,PLS · SHAP top 20 numeric inputs,21,14,0,0
+3,Ridge with richer price and volume features,21,14,0,0

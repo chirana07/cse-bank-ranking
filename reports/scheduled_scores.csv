@@ -1,0 +1,253 @@
+phase,model,scheduled,scored,wins,rule_wins,lift,horizon,benchmark
+1,Ridge · recent history,188,185,105,98,0.0378378378378,5 sessions,5-session laggard
+1,Ridge · full history,188,185,102,98,0.0216216216216,5 sessions,5-session laggard
+1,Ridge · weighted recent data,188,185,102,98,0.0216216216216,5 sessions,5-session laggard
+1,Ridge · SHAP-selected inputs,188,185,110,98,0.0648648648649,5 sessions,5-session laggard
+1,Ridge · bank one-hot,188,185,100,98,0.0108108108108,5 sessions,5-session laggard
+1,Logistic regression,188,185,109,98,0.0594594594595,5 sessions,5-session laggard
+1,Shallow tree,188,185,98,98,0,5 sessions,5-session laggard
+2,Ridge · recent history,187,184,95,99,-0.0217391304348,5 sessions,5-session laggard
+2,Ridge · full history,187,184,96,99,-0.0163043478261,5 sessions,5-session laggard
+2,Ridge · weighted recent data,187,184,99,99,0,5 sessions,5-session laggard
+2,Ridge · SHAP-selected inputs,187,184,99,99,0,5 sessions,5-session laggard
+2,Ridge · bank one-hot,187,184,97,99,-0.0108695652174,5 sessions,5-session laggard
+2,Logistic regression,187,184,89,99,-0.054347826087,5 sessions,5-session laggard
+2,Shallow tree,187,184,98,99,-0.0054347826087,5 sessions,5-session laggard
+3,Ridge · recent history,187,184,111,100,0.0597826086957,5 sessions,5-session laggard
+3,Ridge · full history,187,184,106,100,0.0326086956522,5 sessions,5-session laggard
+3,Ridge · weighted recent data,187,184,113,100,0.070652173913,5 sessions,5-session laggard
+3,Ridge · SHAP-selected inputs,187,184,113,100,0.070652173913,5 sessions,5-session laggard
+3,Ridge · bank one-hot,187,184,106,100,0.0326086956522,5 sessions,5-session laggard
+3,Logistic regression,187,184,111,100,0.0597826086957,5 sessions,5-session laggard
+3,Shallow tree,187,184,107,100,0.0380434782609,5 sessions,5-session laggard
+1,Ridge · recent history,94,93,54,48,0.0645161290323,10 sessions,60-session laggard
+1,Ridge · full history,94,93,53,48,0.0537634408602,10 sessions,60-session laggard
+1,Ridge · weighted recent data,94,93,56,48,0.0860215053763,10 sessions,60-session laggard
+1,Ridge · SHAP-selected inputs,94,93,56,48,0.0860215053763,10 sessions,60-session laggard
+1,Ridge · bank one-hot,94,93,46,48,-0.0215053763441,10 sessions,60-session laggard
+1,Logistic regression,94,93,53,48,0.0537634408602,10 sessions,60-session laggard
+1,Shallow tree,94,93,49,48,0.010752688172,10 sessions,60-session laggard
+2,Ridge · recent history,94,93,57,56,0.010752688172,10 sessions,60-session laggard
+2,Ridge · full history,94,93,57,56,0.010752688172,10 sessions,60-session laggard
+2,Ridge · weighted recent data,94,93,59,56,0.0322580645161,10 sessions,60-session laggard
+2,Ridge · SHAP-selected inputs,94,93,54,56,-0.0215053763441,10 sessions,60-session laggard
+2,Ridge · bank one-hot,94,93,54,56,-0.0215053763441,10 sessions,60-session laggard
+2,Logistic regression,94,93,56,56,0,10 sessions,60-session laggard
+2,Shallow tree,94,93,54,56,-0.0215053763441,10 sessions,60-session laggard
+3,Ridge · recent history,93,92,45,47,-0.0217391304348,10 sessions,60-session laggard
+3,Ridge · full history,93,92,45,47,-0.0217391304348,10 sessions,60-session laggard
+3,Ridge · weighted recent data,93,92,46,47,-0.0108695652174,10 sessions,60-session laggard
+3,Ridge · SHAP-selected inputs,93,92,44,47,-0.0326086956522,10 sessions,60-session laggard
+3,Ridge · bank one-hot,93,92,51,47,0.0434782608696,10 sessions,60-session laggard
+3,Logistic regression,93,92,44,47,-0.0326086956522,10 sessions,60-session laggard
+3,Shallow tree,93,92,48,47,0.0108695652174,10 sessions,60-session laggard
+1,Ridge · recent history,63,62,42,36,0.0967741935484,15 sessions,60-session laggard
+1,Ridge · full history,63,62,30,36,-0.0967741935484,15 sessions,60-session laggard
+1,Ridge · weighted recent data,63,62,43,36,0.112903225806,15 sessions,60-session laggard
+1,Ridge · SHAP-selected inputs,63,62,40,36,0.0645161290323,15 sessions,60-session laggard
+1,Ridge · bank one-hot,63,62,34,36,-0.0322580645161,15 sessions,60-session laggard
+1,Logistic regression,63,62,41,36,0.0806451612903,15 sessions,60-session laggard
+1,Shallow tree,63,62,36,36,0,15 sessions,60-session laggard
+2,Ridge · recent history,63,62,37,37,0,15 sessions,60-session laggard
+2,Ridge · full history,63,62,35,37,-0.0322580645161,15 sessions,60-session laggard
+2,Ridge · weighted recent data,63,62,38,37,0.0161290322581,15 sessions,60-session laggard
+2,Ridge · SHAP-selected inputs,63,62,38,37,0.0161290322581,15 sessions,60-session laggard
+2,Ridge · bank one-hot,63,62,37,37,0,15 sessions,60-session laggard
+2,Logistic regression,63,62,36,37,-0.0161290322581,15 sessions,60-session laggard
+2,Shallow tree,63,62,34,37,-0.0483870967742,15 sessions,60-session laggard
+3,Ridge · recent history,62,61,30,38,-0.131147540984,15 sessions,60-session laggard
+3,Ridge · full history,62,61,30,38,-0.131147540984,15 sessions,60-session laggard
+3,Ridge · weighted recent data,62,61,36,38,-0.0327868852459,15 sessions,60-session laggard
+3,Ridge · SHAP-selected inputs,62,61,32,38,-0.0983606557377,15 sessions,60-session laggard
+3,Ridge · bank one-hot,62,61,35,38,-0.0491803278689,15 sessions,60-session laggard
+3,Logistic regression,62,61,34,38,-0.0655737704918,15 sessions,60-session laggard
+3,Shallow tree,62,61,34,38,-0.0655737704918,15 sessions,60-session laggard
+1,Ridge · recent history,47,46,24,29,-0.108695652174,20 sessions,60-session laggard
+1,Ridge · full history,47,46,27,29,-0.0434782608696,20 sessions,60-session laggard
+1,Ridge · weighted recent data,47,46,28,29,-0.0217391304348,20 sessions,60-session laggard
+1,Ridge · SHAP-selected inputs,47,46,26,29,-0.0652173913043,20 sessions,60-session laggard
+1,Ridge · bank one-hot,47,46,25,29,-0.0869565217391,20 sessions,60-session laggard
+1,Logistic regression,47,46,27,29,-0.0434782608696,20 sessions,60-session laggard
+1,Shallow tree,47,46,29,29,0,20 sessions,60-session laggard
+2,Ridge · recent history,47,46,20,25,-0.108695652174,20 sessions,60-session laggard
+2,Ridge · full history,47,46,21,25,-0.0869565217391,20 sessions,60-session laggard
+2,Ridge · weighted recent data,47,46,23,25,-0.0434782608696,20 sessions,60-session laggard
+2,Ridge · SHAP-selected inputs,47,46,23,25,-0.0434782608696,20 sessions,60-session laggard
+2,Ridge · bank one-hot,47,46,23,25,-0.0434782608696,20 sessions,60-session laggard
+2,Logistic regression,47,46,20,25,-0.108695652174,20 sessions,60-session laggard
+2,Shallow tree,47,46,25,25,0,20 sessions,60-session laggard
+3,Ridge · recent history,47,46,28,26,0.0434782608696,20 sessions,60-session laggard
+3,Ridge · full history,47,46,28,26,0.0434782608696,20 sessions,60-session laggard
+3,Ridge · weighted recent data,47,46,27,26,0.0217391304348,20 sessions,60-session laggard
+3,Ridge · SHAP-selected inputs,47,46,29,26,0.0652173913043,20 sessions,60-session laggard
+3,Ridge · bank one-hot,47,46,32,26,0.130434782609,20 sessions,60-session laggard
+3,Logistic regression,47,46,26,26,0,20 sessions,60-session laggard
+3,Shallow tree,47,46,27,26,0.0217391304348,20 sessions,60-session laggard
+1,Ridge · recent history,32,31,18,19,-0.0322580645161,30 sessions,60-session laggard
+1,Ridge · full history,32,31,13,19,-0.193548387097,30 sessions,60-session laggard
+1,Ridge · weighted recent data,32,31,15,19,-0.129032258065,30 sessions,60-session laggard
+1,Ridge · SHAP-selected inputs,32,31,16,19,-0.0967741935484,30 sessions,60-session laggard
+1,Ridge · bank one-hot,32,31,17,19,-0.0645161290323,30 sessions,60-session laggard
+1,Logistic regression,32,31,14,19,-0.161290322581,30 sessions,60-session laggard
+1,Shallow tree,32,31,16,19,-0.0967741935484,30 sessions,60-session laggard
+2,Ridge · recent history,31,30,19,20,-0.0333333333333,30 sessions,60-session laggard
+2,Ridge · full history,31,30,21,20,0.0333333333333,30 sessions,60-session laggard
+2,Ridge · weighted recent data,31,30,20,20,0,30 sessions,60-session laggard
+2,Ridge · SHAP-selected inputs,31,30,20,20,0,30 sessions,60-session laggard
+2,Ridge · bank one-hot,31,30,17,20,-0.1,30 sessions,60-session laggard
+2,Logistic regression,31,30,20,20,0,30 sessions,60-session laggard
+2,Shallow tree,31,30,21,20,0.0333333333333,30 sessions,60-session laggard
+3,Ridge · recent history,31,30,19,18,0.0333333333333,30 sessions,60-session laggard
+3,Ridge · full history,31,30,20,18,0.0666666666667,30 sessions,60-session laggard
+3,Ridge · weighted recent data,31,30,19,18,0.0333333333333,30 sessions,60-session laggard
+3,Ridge · SHAP-selected inputs,31,30,19,18,0.0333333333333,30 sessions,60-session laggard
+3,Ridge · bank one-hot,31,30,17,18,-0.0333333333333,30 sessions,60-session laggard
+3,Logistic regression,31,30,20,18,0.0666666666667,30 sessions,60-session laggard
+3,Shallow tree,31,30,16,18,-0.0666666666667,30 sessions,60-session laggard
+1,Ridge · recent history,16,15,11,9,0.133333333333,3 months,60-session laggard
+1,Ridge · full history,16,15,9,9,0,3 months,60-session laggard
+1,Ridge · weighted recent data,16,15,12,9,0.2,3 months,60-session laggard
+1,Ridge · SHAP-selected inputs,16,15,11,9,0.133333333333,3 months,60-session laggard
+1,Ridge · bank one-hot,16,15,12,9,0.2,3 months,60-session laggard
+1,Logistic regression,16,15,10,9,0.0666666666667,3 months,60-session laggard
+1,Shallow tree,16,15,10,9,0.0666666666667,3 months,60-session laggard
+2,Ridge · recent history,16,15,11,8,0.2,3 months,60-session laggard
+2,Ridge · full history,16,15,11,8,0.2,3 months,60-session laggard
+2,Ridge · weighted recent data,16,15,9,8,0.0666666666667,3 months,60-session laggard
+2,Ridge · SHAP-selected inputs,16,15,10,8,0.133333333333,3 months,60-session laggard
+2,Ridge · bank one-hot,16,15,10,8,0.133333333333,3 months,60-session laggard
+2,Logistic regression,16,15,9,8,0.0666666666667,3 months,60-session laggard
+2,Shallow tree,16,15,6,8,-0.133333333333,3 months,60-session laggard
+3,Ridge · recent history,15,14,9,10,-0.0714285714286,3 months,60-session laggard
+3,Ridge · full history,15,14,7,10,-0.214285714286,3 months,60-session laggard
+3,Ridge · weighted recent data,15,14,9,10,-0.0714285714286,3 months,60-session laggard
+3,Ridge · SHAP-selected inputs,15,14,8,10,-0.142857142857,3 months,60-session laggard
+3,Ridge · bank one-hot,15,14,12,10,0.142857142857,3 months,60-session laggard
+3,Logistic regression,15,14,7,10,-0.214285714286,3 months,60-session laggard
+3,Shallow tree,15,14,9,10,-0.0714285714286,3 months,60-session laggard
+1,Ridge · recent history,8,7,4,5,-0.142857142857,6 months,5-session laggard
+1,Ridge · full history,8,7,4,5,-0.142857142857,6 months,5-session laggard
+1,Ridge · weighted recent data,8,7,4,5,-0.142857142857,6 months,5-session laggard
+1,Ridge · SHAP-selected inputs,8,7,4,5,-0.142857142857,6 months,5-session laggard
+1,Ridge · bank one-hot,8,7,5,5,0,6 months,5-session laggard
+1,Logistic regression,8,7,3,5,-0.285714285714,6 months,5-session laggard
+1,Shallow tree,8,7,1,5,-0.571428571429,6 months,5-session laggard
+2,Ridge · recent history,8,7,4,6,-0.285714285714,6 months,5-session laggard
+2,Ridge · full history,8,7,5,6,-0.142857142857,6 months,5-session laggard
+2,Ridge · weighted recent data,8,7,4,6,-0.285714285714,6 months,5-session laggard
+2,Ridge · SHAP-selected inputs,8,7,3,6,-0.428571428571,6 months,5-session laggard
+2,Ridge · bank one-hot,8,7,5,6,-0.142857142857,6 months,5-session laggard
+2,Logistic regression,8,7,5,6,-0.142857142857,6 months,5-session laggard
+2,Shallow tree,8,7,2,6,-0.571428571429,6 months,5-session laggard
+3,Ridge · recent history,8,7,3,4,-0.142857142857,6 months,5-session laggard
+3,Ridge · full history,8,7,3,4,-0.142857142857,6 months,5-session laggard
+3,Ridge · weighted recent data,8,7,4,4,0,6 months,5-session laggard
+3,Ridge · SHAP-selected inputs,8,7,3,4,-0.142857142857,6 months,5-session laggard
+3,Ridge · bank one-hot,8,7,7,4,0.428571428571,6 months,5-session laggard
+3,Logistic regression,8,7,2,4,-0.285714285714,6 months,5-session laggard
+3,Shallow tree,8,7,3,4,-0.142857142857,6 months,5-session laggard
+4,Ridge · recent history,8,7,5,3,0.285714285714,6 months,5-session laggard
+4,Ridge · full history,8,7,2,3,-0.142857142857,6 months,5-session laggard
+4,Ridge · weighted recent data,8,7,5,3,0.285714285714,6 months,5-session laggard
+4,Ridge · SHAP-selected inputs,8,7,5,3,0.285714285714,6 months,5-session laggard
+4,Ridge · bank one-hot,8,7,6,3,0.428571428571,6 months,5-session laggard
+4,Logistic regression,8,7,4,3,0.142857142857,6 months,5-session laggard
+4,Shallow tree,8,7,2,3,-0.142857142857,6 months,5-session laggard
+5,Ridge · recent history,8,7,5,3,0.285714285714,6 months,5-session laggard
+5,Ridge · full history,8,7,3,3,0,6 months,5-session laggard
+5,Ridge · weighted recent data,8,7,5,3,0.285714285714,6 months,5-session laggard
+5,Ridge · SHAP-selected inputs,8,7,6,3,0.428571428571,6 months,5-session laggard
+5,Ridge · bank one-hot,8,7,6,3,0.428571428571,6 months,5-session laggard
+5,Logistic regression,8,7,4,3,0.142857142857,6 months,5-session laggard
+5,Shallow tree,8,7,5,3,0.285714285714,6 months,5-session laggard
+6,Ridge · recent history,7,6,2,4,-0.333333333333,6 months,5-session laggard
+6,Ridge · full history,7,6,3,4,-0.166666666667,6 months,5-session laggard
+6,Ridge · weighted recent data,7,6,2,4,-0.333333333333,6 months,5-session laggard
+6,Ridge · SHAP-selected inputs,7,6,2,4,-0.333333333333,6 months,5-session laggard
+6,Ridge · bank one-hot,7,6,5,4,0.166666666667,6 months,5-session laggard
+6,Logistic regression,7,6,3,4,-0.166666666667,6 months,5-session laggard
+6,Shallow tree,7,6,4,4,0,6 months,5-session laggard
+1,Ridge · recent history,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+1,Ridge · full history,4,3,2,2,0,12 months,Historical relative-strength rule
+1,Ridge · weighted recent data,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+1,Ridge · SHAP-selected inputs,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+1,Ridge · bank one-hot,4,3,2,2,0,12 months,Historical relative-strength rule
+1,Logistic regression,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+1,Shallow tree,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+2,Ridge · recent history,4,3,2,1,0.333333333333,12 months,Historical relative-strength rule
+2,Ridge · full history,4,3,2,1,0.333333333333,12 months,Historical relative-strength rule
+2,Ridge · weighted recent data,4,3,2,1,0.333333333333,12 months,Historical relative-strength rule
+2,Ridge · SHAP-selected inputs,4,3,2,1,0.333333333333,12 months,Historical relative-strength rule
+2,Ridge · bank one-hot,4,3,3,1,0.666666666667,12 months,Historical relative-strength rule
+2,Logistic regression,4,3,2,1,0.333333333333,12 months,Historical relative-strength rule
+2,Shallow tree,4,3,1,1,0,12 months,Historical relative-strength rule
+3,Ridge · recent history,4,3,2,2,0,12 months,Historical relative-strength rule
+3,Ridge · full history,4,3,2,2,0,12 months,Historical relative-strength rule
+3,Ridge · weighted recent data,4,3,2,2,0,12 months,Historical relative-strength rule
+3,Ridge · SHAP-selected inputs,4,3,2,2,0,12 months,Historical relative-strength rule
+3,Ridge · bank one-hot,4,3,2,2,0,12 months,Historical relative-strength rule
+3,Logistic regression,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+3,Shallow tree,4,3,3,2,0.333333333333,12 months,Historical relative-strength rule
+4,Ridge · recent history,4,3,0,2,-0.666666666667,12 months,Historical relative-strength rule
+4,Ridge · full history,4,3,0,2,-0.666666666667,12 months,Historical relative-strength rule
+4,Ridge · weighted recent data,4,3,0,2,-0.666666666667,12 months,Historical relative-strength rule
+4,Ridge · SHAP-selected inputs,4,3,0,2,-0.666666666667,12 months,Historical relative-strength rule
+4,Ridge · bank one-hot,4,3,2,2,0,12 months,Historical relative-strength rule
+4,Logistic regression,4,3,0,2,-0.666666666667,12 months,Historical relative-strength rule
+4,Shallow tree,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+5,Ridge · recent history,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+5,Ridge · full history,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+5,Ridge · weighted recent data,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+5,Ridge · SHAP-selected inputs,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+5,Ridge · bank one-hot,4,3,3,1,0.666666666667,12 months,Historical relative-strength rule
+5,Logistic regression,4,3,1,1,0,12 months,Historical relative-strength rule
+5,Shallow tree,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+6,Ridge · recent history,4,3,1,1,0,12 months,Historical relative-strength rule
+6,Ridge · full history,4,3,1,1,0,12 months,Historical relative-strength rule
+6,Ridge · weighted recent data,4,3,1,1,0,12 months,Historical relative-strength rule
+6,Ridge · SHAP-selected inputs,4,3,1,1,0,12 months,Historical relative-strength rule
+6,Ridge · bank one-hot,4,3,3,1,0.666666666667,12 months,Historical relative-strength rule
+6,Logistic regression,4,3,1,1,0,12 months,Historical relative-strength rule
+6,Shallow tree,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+7,Ridge · recent history,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+7,Ridge · full history,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+7,Ridge · weighted recent data,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+7,Ridge · SHAP-selected inputs,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+7,Ridge · bank one-hot,4,3,3,1,0.666666666667,12 months,Historical relative-strength rule
+7,Logistic regression,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+7,Shallow tree,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+8,Ridge · recent history,4,3,2,2,0,12 months,Historical relative-strength rule
+8,Ridge · full history,4,3,2,2,0,12 months,Historical relative-strength rule
+8,Ridge · weighted recent data,4,3,2,2,0,12 months,Historical relative-strength rule
+8,Ridge · SHAP-selected inputs,4,3,2,2,0,12 months,Historical relative-strength rule
+8,Ridge · bank one-hot,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+8,Logistic regression,4,3,2,2,0,12 months,Historical relative-strength rule
+8,Shallow tree,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+9,Ridge · recent history,4,3,3,2,0.333333333333,12 months,Historical relative-strength rule
+9,Ridge · full history,4,3,1,2,-0.333333333333,12 months,Historical relative-strength rule
+9,Ridge · weighted recent data,4,3,3,2,0.333333333333,12 months,Historical relative-strength rule
+9,Ridge · SHAP-selected inputs,4,3,3,2,0.333333333333,12 months,Historical relative-strength rule
+9,Ridge · bank one-hot,4,3,3,2,0.333333333333,12 months,Historical relative-strength rule
+9,Logistic regression,4,3,3,2,0.333333333333,12 months,Historical relative-strength rule
+9,Shallow tree,4,3,2,2,0,12 months,Historical relative-strength rule
+10,Ridge · recent history,4,3,3,1,0.666666666667,12 months,Historical relative-strength rule
+10,Ridge · full history,4,3,1,1,0,12 months,Historical relative-strength rule
+10,Ridge · weighted recent data,4,3,3,1,0.666666666667,12 months,Historical relative-strength rule
+10,Ridge · SHAP-selected inputs,4,3,3,1,0.666666666667,12 months,Historical relative-strength rule
+10,Ridge · bank one-hot,4,3,1,1,0,12 months,Historical relative-strength rule
+10,Logistic regression,4,3,2,1,0.333333333333,12 months,Historical relative-strength rule
+10,Shallow tree,4,3,0,1,-0.333333333333,12 months,Historical relative-strength rule
+11,Ridge · recent history,4,3,2,3,-0.333333333333,12 months,Historical relative-strength rule
+11,Ridge · full history,4,3,3,3,0,12 months,Historical relative-strength rule
+11,Ridge · weighted recent data,4,3,3,3,0,12 months,Historical relative-strength rule
+11,Ridge · SHAP-selected inputs,4,3,2,3,-0.333333333333,12 months,Historical relative-strength rule
+11,Ridge · bank one-hot,4,3,2,3,-0.333333333333,12 months,Historical relative-strength rule
+11,Logistic regression,4,3,3,3,0,12 months,Historical relative-strength rule
+11,Shallow tree,4,3,2,3,-0.333333333333,12 months,Historical relative-strength rule
+12,Ridge · recent history,3,2,1,0,0.5,12 months,Historical relative-strength rule
+12,Ridge · full history,3,2,0,0,0,12 months,Historical relative-strength rule
+12,Ridge · weighted recent data,3,2,1,0,0.5,12 months,Historical relative-strength rule
+12,Ridge · SHAP-selected inputs,3,2,1,0,0.5,12 months,Historical relative-strength rule
+12,Ridge · bank one-hot,3,2,2,0,1,12 months,Historical relative-strength rule
+12,Logistic regression,3,2,0,0,0,12 months,Historical relative-strength rule
+12,Shallow tree,3,2,0,0,0,12 months,Historical relative-strength rule

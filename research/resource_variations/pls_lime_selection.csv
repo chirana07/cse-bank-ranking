@@ -1,0 +1,32 @@
+model,improved_blocks,worst_block_difference,recent_difference,net_quarterly_wins,improved_schedules,matched_or_improved_schedules,worst_schedule_difference,promote
+PLS · LIME and SHAP consensus · 12 inputs,1,-0.00529100529101,0,0,0,3,0,False
+PLS · SHAP · 12 inputs · 6 components,2,-0.00417542016807,-0.00417542016807,-1,0,2,-1,False
+PLS · LIME observed · 12 inputs,1,-0.0042735042735,-0.00210084033613,-1,0,2,-1,False
+PLS · LIME continuous · 12 inputs · 6 components,1,-0.00450858209479,-0.00418417366947,-1,0,2,-1,False
+PLS · SHAP · 12 inputs · 10 components,2,-0.00522584033613,-0.00522584033613,-1,0,2,-1,False
+PLS · LIME continuous · 12 inputs,2,-0.0167852581646,0.00102415966387,-1,0,2,-1,False
+PLS · LIME stable continuous · 12 inputs,2,-0.0167852581646,0.00102415966387,-1,0,2,-1,False
+PLS · LIME mixed ranks · 12 inputs,1,-0.0199395113188,-0.00730042016807,-1,0,2,-1,False
+PLS · LIME mixed ranks · 8 inputs,1,-0.0358756824274,-0.0308289105116,-1,1,1,-1,False
+PLS · LIME quartile · 20 inputs,1,-0.00956450956451,-5.25210084034e-05,-2,0,2,-2,False
+PLS · LIME observed · 20 inputs,1,-0.011767925561,-0.00169725785051,-2,0,2,-2,False
+PLS · LIME continuous · 12 inputs · 10 components,1,-0.0125117538911,-0.00524334733894,-2,0,2,-2,False
+PLS · LIME mixed ranks · 20 inputs,2,-0.0139046776978,0.000989145658263,-2,0,2,-2,False
+PLS · LIME quartile · 12 inputs,1,-0.0309250136836,-0.00835084033613,-2,0,2,-2,False
+PLS · LIME quartile · 8 inputs,1,-0.05503277055,-0.0408419946926,-2,1,1,-2,False
+PLS · LIME continuous · 20 inputs,1,-0.00749442128752,-0.00273892451718,-3,0,1,-2,False
+PLS · LIME and SHAP consensus · 20 inputs,1,-0.00963117342428,-0.00378059118384,-3,0,1,-2,False
+PLS · LIME and SHAP consensus · 16 inputs,1,-0.011767925561,-0.00584641751437,-3,0,1,-2,False
+PLS · LIME observed · 16 inputs,1,-0.011767925561,-0.0110722578505,-3,0,1,-2,False
+PLS · LIME continuous · 16 inputs,1,-0.0139046776978,-0.00584641751437,-3,0,1,-2,False
+PLS · LIME mixed ranks · 16 inputs,1,-0.0139046776978,-0.0100218376824,-3,0,1,-2,False
+PLS · LIME quartile · 16 inputs,1,-0.0177360953223,-0.0104604341737,-3,0,1,-2,False
+PLS · SHAP · 12 inputs · clipped target,0,-0.0178133753501,-0.0178133753501,-3,0,1,-2,False
+PLS · LIME continuous · 12 inputs · clipped target,0,-0.0249568439224,-0.0167717086835,-3,0,1,-2,False
+PLS · LIME continuous · 8 inputs,1,-0.0466261069709,-0.0338069438302,-4,0,1,-3,False
+PLS · LIME and SHAP consensus · 8 inputs,1,-0.04781202195,-0.0359077841663,-4,0,1,-3,False
+PLS · LIME observed · 8 inputs,0,-0.0557485298865,-0.0140065236621,-4,0,1,-3,False
+PLS · SHAP · 12 inputs · 3-year fit,0,-0.167670133187,-0.0483008993071,-4,0,0,-2,False
+PLS · LIME continuous · 12 inputs · 8-year fit,0,-0.178381962865,-0.062824800973,-4,0,2,-4,False
+PLS · LIME continuous · 12 inputs · 3-year fit,0,-0.18354314906,-0.0547241264927,-4,0,0,-2,False
+PLS · SHAP · 12 inputs · 8-year fit,0,-0.167564874461,-0.0601383974642,-5,0,1,-4,False

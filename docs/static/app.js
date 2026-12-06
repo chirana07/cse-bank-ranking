@@ -1,0 +1,201 @@
+"use strict";
+
+const data = JSON.parse(document.getElementById("study-data").textContent);
+const { forecast, selected } = data;
+const element = (id) => document.getElementById(id);
+const percent = (value, digits = 1) => value === null || !Number.isFinite(value) ? "—" : (100 * value).toFixed(digits) + "%";
+const signed = (value, digits = 2) => (value > 0 ? "+" : "") + percent(value, digits);
+const day = (value) => new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+}).format(new Date(value));
+const tone = (value) => value < 0 ? "loss" : "gain";
+
+function node(tag, text, css) {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (css) item.className = css;
+  return item;
+}
+
+const selectors = [...document.querySelectorAll("nav [data-section]")];
+const sections = [...document.querySelectorAll("main .page")];
+
+function showSection() {
+  const wanted = window.location.hash.slice(1);
+  const key = sections.some((section) => section.id === wanted) ? wanted : "forecast";
+  for (const section of sections) section.hidden = section.id !== key;
+  for (const link of selectors) {
+    if (link.dataset.section === key) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+window.addEventListener("hashchange", showSection);
+showSection();
+element("snapshot-end").textContent = day(forecast.snapshot_end);
+element("origin").textContent = day(forecast.origin);
+element("top-score").textContent = signed(forecast.banks[0].score);
+
+const selectedBank = element("bank-select");
+const explainMethod = element("explain-method");
+const bankButtons = new Map();
+for (const bank of forecast.banks) {
+  const option = node("option", bank.symbol + " · " + bank.name);
+  option.value = bank.symbol;
+  selectedBank.append(option);
+  const row = node("tr");
+  const button = node("button");
+  button.type = "button";
+  button.append(node("strong", bank.symbol), node("span", bank.name, "bank-name"));
+  button.addEventListener("click", () => {
+    selectedBank.value = bank.symbol;
+    showExplanation();
+  });
+  bankButtons.set(bank.symbol, button);
+  const identity = node("td");
+  identity.append(button);
+  row.append(identity);
+  if (Number.isFinite(bank.close)) row.append(node("td", bank.close.toFixed(2), "value"));
+  row.append(node("td", signed(bank.return_60, 1), "value " + tone(bank.return_60)),
+    node("td", signed(bank.score), "value " + tone(bank.score)));
+  element("ranking-table").append(row);
+}
+
+function shapValue(value, reference = false) {
+  const sign = value > 0 && !reference ? "+" : "";
+  return sign + (100 * value).toFixed(2) + (reference ? "%" : " pp");
+}
+
+function showExplanation() {
+  const bank = forecast.banks.find((entry) => entry.symbol === selectedBank.value);
+  const destination = element("explanation");
+  destination.replaceChildren();
+  for (const [symbol, button] of bankButtons) button.setAttribute("aria-pressed", String(symbol === bank.symbol));
+  const isLime = explainMethod.value === "lime";
+  const parts = isLime ? bank.lime.weights : bank.contributions;
+  const equation = node("div", undefined, "shap-equation");
+  if (isLime) {
+    equation.append(node("strong", "LIME estimate " + signed(bank.lime.score)),
+      node("span", "PLS score " + signed(bank.score) + " · Local fit R² " + bank.lime.r2.toFixed(3)));
+  } else {
+    equation.append(node("strong", "Reference model output " + shapValue(bank.shap_reference, true)),
+      node("span", "Add the SHAP contributions to this reference to get the bank’s score."));
+  }
+  destination.append(equation);
+  const scale = Math.max(...parts.map((part) => Math.abs(part.value)), .0001);
+
+  function factor(part) {
+    const line = node("div", undefined, "factor");
+    const center = node("div", undefined, "factor-axis");
+    center.setAttribute("aria-hidden", "true");
+    const fill = node("span", undefined, "factor-fill " + tone(part.value));
+    fill.style.width = (50 * Math.abs(part.value) / scale).toFixed(2) + "%";
+    center.append(fill);
+    line.append(node("span", part.label), center,
+      node("span", shapValue(part.value), "factor-value " + tone(part.value)));
+    return line;
+  }
+
+  for (const part of parts.slice(0, 6)) destination.append(factor(part));
+  if (parts.length > 6) {
+    const details = node("details");
+    details.append(node("summary", "Show all inputs"));
+    for (const part of parts.slice(6)) details.append(factor(part));
+    destination.append(details);
+  }
+  const note = isLime
+    ? "Each LIME weight estimates the score change for a one-standard-deviation increase near this bank’s record. Bank identity is held fixed."
+    : "pp means percentage points. The contributions describe how the model calculated this score.";
+  destination.append(node("p", note, "small-note"));
+}
+
+selectedBank.addEventListener("change", showExplanation);
+explainMethod.addEventListener("change", showExplanation);
+showExplanation();
+
+function metric(label, value, note) {
+  const card = node("div", undefined, "metric-card");
+  card.append(node("p", label, "meta"), node("p", value, "overview-value"), node("p", note, "subtext"));
+  return card;
+}
+
+element("model-metrics").append(
+  metric("Recent model hit rate", percent(selected.recent_equal_year_hit_rate),
+    selected.recent_hits + " of " + selected.recent_dates + " dates · Rate weights years equally"),
+  metric("Recent benchmark hit rate", percent(selected.recent_benchmark_equal_year_hit_rate),
+    selected.recent_benchmark_hits + " of " + selected.recent_dates + " dates · 60-session laggard"),
+  metric("Quarterly schedules won", selected.quarterly_wins + " of " + selected.quarterly_schedules,
+    "Compared with the 60-session laggard"),
+);
+
+const recent = data.periods.filter((row) => row.period === "2023–2026");
+function hitCount(rows, name) {
+  const score = rows.find((row) => row.model === name);
+  return score ? score.hits + "/" + score.dates : "—";
+}
+
+function resultsRow(table, label, rows, models) {
+  const item = node("tr");
+  const heading = node("th", label);
+  heading.scope = "row";
+  item.append(heading);
+  for (const model of models) item.append(node("td", hitCount(rows, model), model === selected.model ? "value" : ""));
+  element(table).append(item);
+}
+
+for (const period of new Set(data.periods.map((row) => row.period))) {
+  resultsRow("period-table", period, data.periods.filter((row) => row.period === period),
+    [selected.model, data.models.full_pls, data.models.ridge, selected.benchmark]);
+}
+
+for (const phase of new Set(data.quarterly.map((row) => row.phase))) {
+  resultsRow("quarterly-table", "Schedule " + phase, data.quarterly.filter((row) => row.phase === phase),
+    [selected.model, data.models.full_pls, selected.benchmark]);
+}
+
+const xai = element("xai-test");
+xai.append(node("p",
+  "SHAP ranked features using only training data. The reduced PLS kept 12 of 23 numeric inputs plus bank identity.",
+  "panel-note"));
+const comparison = node("table");
+for (const [label, name] of [["All 23 numeric inputs", data.models.full_pls], ["12 SHAP-selected numeric inputs", selected.model]]) {
+  const line = node("tr");
+  const heading = node("th", label);
+  heading.scope = "row";
+  line.append(heading, node("td", hitCount(recent, name), "value"));
+  comparison.append(line);
+}
+xai.append(comparison, node("p", "Matched 2023–2026 forecasts. LIME provides another local explanation.", "small-note"));
+
+element("evaluation-detail").append(
+  node("p", "Exact winner " + percent(selected.recent_exact_winner_rate) + " · Winner in top two " + percent(selected.recent_top_two_winner_rate), "panel-note"),
+  node("p", "Return MAE " + selected.recent_mae_pp.toFixed(2) + " pp · RMSE " + selected.recent_rmse_pp.toFixed(2) + " pp", "panel-note"),
+  node("p", "These 2023–2026 results come from the historical snapshot used in development.", "small-note"),
+);
+
+const replaySelect = element("replay-date");
+for (const example of data.replay) {
+  const option = node("option", day(example.date));
+  option.value = example.date;
+  replaySelect.append(option);
+}
+
+function showReplay() {
+  const example = data.replay.find((item) => item.date === replaySelect.value);
+  if (!example) return;
+  element("replay-origin").textContent = day(example.date);
+  element("replay-end").textContent = day(example.end);
+  const container = element("replay-results");
+  container.replaceChildren();
+  for (const [label, pick] of [["Model choice", example.model], ["Benchmark choice", example.baseline]]) {
+    const card = node("div", undefined, "replay-card");
+    card.append(node("p", label, "meta"), node("p", pick.symbol, "overview-value"),
+      node("p", "Share price return " + signed(pick.return), "subtext"),
+      node("p", "Compared with peers " + signed(pick.excess), "subtext " + tone(pick.excess)),
+      node("strong", pick.win ? "Beat peers" : "Did not beat peers", "value " + tone(pick.win ? 1 : -1)));
+    container.append(card);
+  }
+}
+
+replaySelect.addEventListener("change", showReplay);
+showReplay();

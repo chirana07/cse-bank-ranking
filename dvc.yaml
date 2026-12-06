@@ -1,0 +1,84 @@
+stages:
+  prepare:
+    cmd: uv run --frozen python -m src.data
+    deps:
+      - src/data.py
+      - data/raw/prices.csv
+      - data/raw/corporate_actions.csv
+      - uv.lock
+      - data/raw/price_sources.csv
+      - data/raw/action_sources.csv
+    outs:
+      - data/processed
+  backtest:
+    cmd: uv run --frozen python -m src.backtest
+    deps:
+      - src/data.py
+      - src/backtest.py
+      - src/models.py
+      - data/processed
+    outs:
+      - data/backtest
+  evaluate:
+    cmd: uv run --frozen python -m src.report
+    deps:
+      - src/report.py
+      - src/models.py
+      - src/backtest.py
+      - src/data.py
+      - data/backtest
+      - data/processed/calendar.csv
+    outs:
+      - reports/all_models.csv:
+          cache: false
+      - reports/scheduled_scores.csv:
+          cache: false
+      - reports/horizon_comparison.csv:
+          cache: false
+    metrics:
+      - reports/selection.json:
+          cache: false
+  package:
+    cmd: uv run --frozen python -m src.artifact
+    deps:
+      - src/artifact.py
+      - src/models.py
+      - src/backtest.py
+      - src/data.py
+      - data/processed
+      - data/backtest
+      - reports/selection.json
+      - data/raw/prices.csv
+    outs:
+      - artifacts
+  pls_backtest:
+    cmd: uv run --frozen python -m src.pls_backtest
+    deps:
+      - data/processed
+      - src/data.py
+      - src/models.py
+      - src/backtest.py
+      - src/report.py
+      - src/pls.py
+      - src/pls_backtest.py
+      - src/ranking_metrics.py
+      - uv.lock
+    outs:
+      - reports/pls
+  pls_package:
+    cmd: uv run --frozen python -m src.pls_artifact
+    deps:
+      - data/processed
+      - data/raw/prices.csv
+      - reports/pls
+      - src/data.py
+      - src/backtest.py
+      - src/models.py
+      - src/artifact.py
+      - src/pls.py
+      - src/lime_explanation.py
+      - src/pls_artifact.py
+      - src/pls_backtest.py
+      - uv.lock
+    outs:
+      - artifacts_pls

@@ -1,0 +1,133 @@
+phase,model,dates,wins,rate,avg_excess_return,gained,lost,changed_picks
+1,5-session laggard,9,6,0.666666666667,-0.0266843408867,0,1,3
+1,60-session laggard,9,7,0.777777777778,0.030808125678,0,0,0
+1,Always pick NTB (hindsight diagnostic),9,6,0.666666666667,0.0730820332636,1,2,8
+1,Calendar-balanced ridge,9,6,0.666666666667,0.0384723826301,1,2,7
+1,Calendar-balanced ridge with bank identity,9,5,0.555555555556,-0.00770039949118,1,3,7
+1,Historical mean return by bank,9,5,0.555555555556,-0.00770039949118,1,3,7
+1,Historical relative-strength rule,9,6,0.666666666667,0.0183445892867,1,2,7
+1,Logistic regression on same-day feature ranks,9,5,0.555555555556,0.0145691300353,0,2,6
+1,"Original ridge with bank identity, 2017 onward",3,3,1,0.156753690374,0,0,2
+1,"Ridge with bank identity, expanding",9,5,0.555555555556,-0.00770039949118,1,3,7
+1,Ridge · full history,9,6,0.666666666667,0.01903732257,1,2,6
+2,5-session laggard,9,4,0.444444444444,-0.0225619647518,0,2,6
+2,60-session laggard,9,6,0.666666666667,-0.00223369055633,0,0,0
+2,Always pick NTB (hindsight diagnostic),9,6,0.666666666667,0.0854908282803,1,1,8
+2,Calendar-balanced ridge,9,3,0.333333333333,-0.0570528312588,1,4,8
+2,Calendar-balanced ridge with bank identity,9,4,0.444444444444,-0.0547155719175,2,4,9
+2,Historical mean return by bank,9,4,0.444444444444,-0.0547155719175,2,4,9
+2,Historical relative-strength rule,9,6,0.666666666667,0.0806492140753,3,3,9
+2,Logistic regression on same-day feature ranks,9,5,0.555555555556,-0.0111247088361,1,2,7
+2,"Original ridge with bank identity, 2017 onward",3,3,1,0.200051821683,1,0,3
+2,"Ridge with bank identity, expanding",9,4,0.444444444444,-0.0547155719175,2,4,9
+2,Ridge · full history,9,4,0.444444444444,0.0144749654549,2,4,8
+3,5-session laggard,9,7,0.777777777778,0.0877239695612,2,2,7
+3,60-session laggard,9,7,0.777777777778,0.0503952518727,0,0,0
+3,Always pick NTB (hindsight diagnostic),9,5,0.555555555556,0.0629435216753,1,3,8
+3,Calendar-balanced ridge,9,6,0.666666666667,0.0473274430505,2,3,8
+3,Calendar-balanced ridge with bank identity,9,4,0.444444444444,-0.0203952719093,1,4,8
+3,Historical mean return by bank,9,4,0.444444444444,-0.0203952719093,1,4,8
+3,Historical relative-strength rule,9,3,0.333333333333,-0.0427999782144,0,4,8
+3,Logistic regression on same-day feature ranks,9,5,0.555555555556,0.00781975197203,0,2,7
+3,"Original ridge with bank identity, 2017 onward",3,2,0.666666666667,0.138947529095,0,0,3
+3,"Ridge with bank identity, expanding",9,4,0.444444444444,-0.0203952719093,1,4,8
+3,Ridge · full history,9,7,0.777777777778,0.0625762969827,2,2,6
+4,5-session laggard,6,2,0.333333333333,-0.010475893493,1,2,4
+4,60-session laggard,6,3,0.5,0.038469355109,0,0,0
+4,Always pick NTB (hindsight diagnostic),6,4,0.666666666667,0.0906709813686,2,1,6
+4,Calendar-balanced ridge,6,3,0.5,-0.0376034884791,2,2,6
+4,Calendar-balanced ridge with bank identity,6,2,0.333333333333,-0.00183167264682,1,2,5
+4,Historical mean return by bank,6,2,0.333333333333,-0.00183167264682,1,2,5
+4,Historical relative-strength rule,6,3,0.5,0.0182492567824,1,1,5
+4,Logistic regression on same-day feature ranks,6,1,0.166666666667,-0.0848972310745,1,3,6
+4,"Original ridge with bank identity, 2017 onward",3,2,0.666666666667,0.0933302032444,1,0,3
+4,"Ridge with bank identity, expanding",6,2,0.333333333333,-0.00183167264682,1,2,5
+4,Ridge · full history,6,3,0.5,-0.0376034884791,2,2,6
+5,5-session laggard,8,2,0.25,-0.0650699789669,0,2,5
+5,60-session laggard,8,4,0.5,0.0358927624291,0,0,0
+5,Always pick NTB (hindsight diagnostic),8,6,0.75,0.0999086808548,2,0,6
+5,Calendar-balanced ridge,8,4,0.5,-0.0232962974831,2,2,7
+5,Calendar-balanced ridge with bank identity,8,3,0.375,-0.0521729662469,2,3,7
+5,Historical mean return by bank,8,3,0.375,-0.0521729662469,2,3,7
+5,Historical relative-strength rule,8,4,0.5,-0.0224937521719,2,2,7
+5,Logistic regression on same-day feature ranks,8,3,0.375,-0.0472382447089,2,3,5
+5,"Original ridge with bank identity, 2017 onward",3,2,0.666666666667,0.105367110476,1,1,2
+5,"Ridge with bank identity, expanding",8,3,0.375,-0.0521729662469,2,3,7
+5,Ridge · full history,8,4,0.5,-0.0250267465236,2,2,7
+6,5-session laggard,8,3,0.375,0.0427585380261,1,0,6
+6,60-session laggard,8,2,0.25,-0.0322238428701,0,0,0
+6,Always pick NTB (hindsight diagnostic),8,6,0.75,0.102367843952,4,0,8
+6,Calendar-balanced ridge,8,3,0.375,-0.00923819693543,2,1,6
+6,Calendar-balanced ridge with bank identity,8,3,0.375,-0.0399107952642,2,1,4
+6,Historical mean return by bank,8,3,0.375,-0.0399107952642,2,1,4
+6,Historical relative-strength rule,8,2,0.25,-0.0396153608457,2,2,5
+6,Logistic regression on same-day feature ranks,8,2,0.25,-0.0390274701091,2,2,6
+6,"Original ridge with bank identity, 2017 onward",3,2,0.666666666667,0.0903300680292,2,1,3
+6,"Ridge with bank identity, expanding",8,3,0.375,-0.0399107952642,2,1,4
+6,Ridge · full history,8,1,0.125,-0.0604515087406,1,2,5
+7,5-session laggard,7,4,0.571428571429,0.00874611870927,3,1,6
+7,60-session laggard,7,2,0.285714285714,0.0144902836565,0,0,0
+7,Always pick NTB (hindsight diagnostic),7,7,1,0.129857481686,5,0,6
+7,Calendar-balanced ridge,7,1,0.142857142857,-0.0727584970439,0,1,3
+7,Calendar-balanced ridge with bank identity,7,1,0.142857142857,-0.0528473294402,0,1,3
+7,Historical mean return by bank,7,1,0.142857142857,-0.0528473294402,0,1,3
+7,Historical relative-strength rule,7,2,0.285714285714,0.00369724795348,2,2,7
+7,Logistic regression on same-day feature ranks,7,2,0.285714285714,-0.0033233329821,1,1,4
+7,"Original ridge with bank identity, 2017 onward",3,3,1,0.207539732017,3,0,3
+7,"Ridge with bank identity, expanding",7,1,0.142857142857,-0.0528473294402,0,1,3
+7,Ridge · full history,7,3,0.428571428571,-0.0164478375577,2,1,4
+8,5-session laggard,9,2,0.222222222222,-0.0937033677938,1,3,6
+8,60-session laggard,9,4,0.444444444444,-0.024210518132,0,0,0
+8,Always pick NTB (hindsight diagnostic),9,6,0.666666666667,0.02904918337,3,1,8
+8,Calendar-balanced ridge,9,5,0.555555555556,0.0382244500805,2,1,6
+8,Calendar-balanced ridge with bank identity,9,4,0.444444444444,-0.0167907951099,2,2,8
+8,Historical mean return by bank,9,4,0.444444444444,-0.0167907951099,2,2,8
+8,Historical relative-strength rule,9,5,0.555555555556,-0.00120334431155,5,4,9
+8,Logistic regression on same-day feature ranks,9,2,0.222222222222,-0.0817777114589,0,2,6
+8,"Original ridge with bank identity, 2017 onward",3,3,1,0.123615064361,1,0,2
+8,"Ridge with bank identity, expanding",9,4,0.444444444444,-0.0167907951099,2,2,8
+8,Ridge · full history,9,5,0.555555555556,0.0252132596802,2,1,5
+9,5-session laggard,9,4,0.444444444444,0.0212125646435,1,2,5
+9,60-session laggard,9,5,0.555555555556,0.00732120974375,0,0,0
+9,Always pick NTB (hindsight diagnostic),9,6,0.666666666667,0.0232410646101,3,2,7
+9,Calendar-balanced ridge,9,6,0.666666666667,0.0287723470192,3,2,8
+9,Calendar-balanced ridge with bank identity,9,4,0.444444444444,-0.0187377120928,1,2,9
+9,Historical mean return by bank,9,4,0.444444444444,-0.0187377120928,1,2,9
+9,Historical relative-strength rule,9,5,0.555555555556,0.0062109306143,2,2,6
+9,Logistic regression on same-day feature ranks,9,4,0.444444444444,0.0174857264546,2,3,5
+9,"Original ridge with bank identity, 2017 onward",3,3,1,0.112481796198,2,0,2
+9,"Ridge with bank identity, expanding",9,4,0.444444444444,-0.0187377120928,1,2,9
+9,Ridge · full history,9,8,0.888888888889,0.0441393369468,4,1,7
+10,5-session laggard,9,7,0.777777777778,0.090470841143,4,0,6
+10,60-session laggard,9,3,0.333333333333,-0.0475695408468,0,0,0
+10,Always pick NTB (hindsight diagnostic),9,6,0.666666666667,0.0773976036565,3,0,9
+10,Calendar-balanced ridge,9,6,0.666666666667,0.0572697618655,4,1,8
+10,Calendar-balanced ridge with bank identity,9,4,0.444444444444,-0.0021434122513,3,2,7
+10,Historical mean return by bank,9,4,0.444444444444,-0.0021434122513,3,2,7
+10,Historical relative-strength rule,9,5,0.555555555556,-0.00423982723482,2,0,6
+10,Logistic regression on same-day feature ranks,9,2,0.222222222222,-0.0606702080318,0,1,6
+10,"Original ridge with bank identity, 2017 onward",3,3,1,0.196580491461,1,0,3
+10,"Ridge with bank identity, expanding",9,4,0.444444444444,-0.0021434122513,3,2,7
+10,Ridge · full history,9,5,0.555555555556,0.0350880704401,3,1,7
+11,5-session laggard,9,4,0.444444444444,0.0147425877922,1,0,2
+11,60-session laggard,9,3,0.333333333333,-0.0231385715009,0,0,0
+11,Always pick NTB (hindsight diagnostic),9,6,0.666666666667,0.0482278753751,4,1,6
+11,Calendar-balanced ridge,9,4,0.444444444444,-0.0443997595142,3,2,9
+11,Calendar-balanced ridge with bank identity,9,5,0.555555555556,-0.0132381850087,3,1,6
+11,Historical mean return by bank,9,5,0.555555555556,-0.0132381850087,3,1,6
+11,Historical relative-strength rule,9,3,0.333333333333,-0.0565519965931,2,2,8
+11,Logistic regression on same-day feature ranks,9,6,0.666666666667,0.01514036377,3,0,6
+11,"Original ridge with bank identity, 2017 onward",3,3,1,0.137924556854,1,0,2
+11,"Ridge with bank identity, expanding",9,5,0.555555555556,-0.0132381850087,3,1,6
+11,Ridge · full history,9,4,0.444444444444,-0.033755226885,3,2,9
+12,5-session laggard,8,4,0.5,0.00445273059819,0,0,4
+12,60-session laggard,8,4,0.5,0.0296951195852,0,0,0
+12,Always pick NTB (hindsight diagnostic),8,5,0.625,0.0704108353057,3,2,5
+12,Calendar-balanced ridge,8,5,0.625,-0.0165547550525,3,2,6
+12,Calendar-balanced ridge with bank identity,8,5,0.625,-0.0164354786603,3,2,6
+12,Historical mean return by bank,8,5,0.625,-0.0164354786603,3,2,6
+12,Historical relative-strength rule,8,3,0.375,-0.0220586485153,2,3,7
+12,Logistic regression on same-day feature ranks,8,5,0.625,0.0138704500135,2,1,4
+12,"Original ridge with bank identity, 2017 onward",3,2,0.666666666667,0.0806560650998,1,0,2
+12,"Ridge with bank identity, expanding",8,5,0.625,-0.0164354786603,3,2,6
+12,Ridge · full history,8,4,0.5,-0.0346818217229,3,3,6
