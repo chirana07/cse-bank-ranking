@@ -113,6 +113,63 @@ async function calculate() {
   }
 }
 
+async function setupReplay() {
+  const panel = document.querySelector("#historical-replay");
+  const controls = panel.querySelector("form");
+  const dateField = controls.elements.date;
+  const status = panel.querySelector(".replay-status");
+  const result = panel.querySelector(".replay-result");
+  const dateFormat = new Intl.DateTimeFormat("en-GB", {dateStyle: "medium", timeZone: "UTC"});
+  try {
+    const response = await fetch(panel.dataset.source);
+    if (!response.ok) throw new Error("Replay data unavailable");
+    const rows = await response.json();
+    const byDate = new Map(rows.map((row) => [row.date, row]));
+    dateField.min = rows[0].date;
+    dateField.max = rows.at(-1).date;
+    const hit = rows.findLast((row) => row.model.hit);
+    const miss = rows.findLast((row) => !row.model.hit);
+
+    function show(day) {
+      dateField.value = day;
+      const row = byDate.get(day);
+      result.hidden = !row;
+      if (!row) {
+        status.textContent = "No scored forecast on this date. Try another date or one of the examples.";
+        return;
+      }
+      status.textContent = dateFormat.format(new Date(day)) + " forecast · Outcome measured " +
+        dateFormat.format(new Date(row.end));
+      for (const method of ["model", "rule"]) {
+        const card = result.querySelector('[data-method="' + method + '"]');
+        const pick = row[method];
+        card.querySelector(".pick-name").textContent = model.banks[pick.bank] + " (" + pick.bank + ")";
+        card.querySelector(".replay-outcome").textContent = (pick.hit ? "Hit · Beat peers" : "Miss · Did not beat peers") +
+          " · Actual gap ≈ " + formatScore(pick.gap);
+      }
+      result.querySelector('[data-method="model"] .replay-score').textContent =
+        "Predicted gap " + formatScore(row.model.score);
+    }
+
+    controls.addEventListener("submit", (event) => {
+      event.preventDefault();
+      show(dateField.value);
+    });
+    for (const [name, sample] of [["hit", hit], ["miss", miss]]) {
+      const button = controls.querySelector('[data-example="' + name + '"]');
+      if (sample) {
+        button.addEventListener("click", () => show(sample.date));
+        button.disabled = false;
+      }
+    }
+    dateField.disabled = false;
+    controls.querySelector('[type="submit"]').disabled = false;
+    show((hit ?? rows.at(-1)).date);
+  } catch {
+    status.textContent = "Historical forecasts are temporarily unavailable. Reload the page to try again.";
+  }
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   await calculate();
@@ -120,3 +177,4 @@ form.addEventListener("submit", async (event) => {
 });
 bank.addEventListener("change", calculate);
 calculate();
+setupReplay();

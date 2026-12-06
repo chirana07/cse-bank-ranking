@@ -82,3 +82,41 @@ test("hit rates lead with the percentage and show the actual count beside it", (
   assert.match(html, /<strong>70\.0%<\/strong> <small class="hit-count">14\/20<\/small>/);
   assert.match(html, /class="score-unit">of starting value<\/span>/);
 });
+
+test("historical replay matches published outcomes and daily comparison totals", () => {
+  const asset = read("docs/static/ensemble_replay.json");
+  const replay = JSON.parse(asset);
+  const version = createHash("sha256").update(asset).digest("hex").slice(0, 10);
+  assert.ok(html.includes("./static/ensemble_replay.json?v=" + version));
+
+  const [header, ...training] = read("data/published/bank_outperformance.csv").trim().split(/\r?\n/);
+  const columns = header.split(",");
+  const byBankAndDate = new Map();
+  for (const line of training) {
+    const values = line.split(",");
+    const row = Object.fromEntries(columns.map((column, index) => [column, values[index]]));
+    byBankAndDate.set(row.date + ":" + row.symbol, row);
+  }
+  assert.equal(new Set(replay.map((row) => row.date)).size, replay.length);
+  for (const row of replay) {
+    assert.ok(row.date < row.end);
+    for (const method of ["model", "rule"]) {
+      const pick = row[method];
+      const actual = byBankAndDate.get(row.date + ":" + pick.bank);
+      assert.equal(row.end, actual.target_end);
+      assert.equal(pick.hit, actual.beat_peers === "1");
+      assert.equal(pick.gap, Number((Number(actual.excess_band) * 0.025).toFixed(3)));
+      if (method === "rule") assert.equal(actual.trailing_rank_60, "1");
+    }
+    assert.ok(Number.isFinite(row.model.score));
+  }
+  for (const line of read("reports/ensemble/periods.csv").trim().split(/\r?\n/).slice(1)) {
+    const [name, period, dates, hits] = line.split(",");
+    const method = name === "CatBoost–PLS ensemble" ? "model" :
+      name === "60-session laggard" ? "rule" : null;
+    if (method === null) continue;
+    const rows = replay.filter((row) => row.period === period);
+    assert.equal(rows.length, Number(dates));
+    assert.equal(rows.filter((row) => row[method].hit).length, Number(hits));
+  }
+});

@@ -15,8 +15,8 @@
   gap: 18px;
   align-items: start;
 }
-.predict-form, .result-card, .picks-panel, .evidence-panel { padding: clamp(19px, 3vw, 30px); }
-.predict-form h2, .result-card h2, .picks-panel h2, .evidence-panel h2 { font-size: 1.2rem; }
+.predict-form, .result-card, .picks-panel, .replay-panel, .evidence-panel { padding: clamp(19px, 3vw, 30px); }
+.predict-form h2, .result-card h2, .picks-panel h2, .replay-panel h2, .evidence-panel h2 { font-size: 1.2rem; }
 .bank-choice {
   margin-block: 17px;
   display: grid;
@@ -24,7 +24,7 @@
   gap: 5px;
 }
 .bank-choice label { font-weight: 650; font-size: .86rem; }
-#scenario select {
+#scenario select, #replay-date {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -94,12 +94,20 @@
 .result-card .attributions li { border-color: #54756a; }
 .attributions li:last-child { border-bottom: 0; }
 .attributions strong { flex: none; font-family: var(--numeric); }
-.picks-panel, .evidence-panel { margin-top: 22px; scroll-margin-top: 16px; }
+.picks-panel, .replay-panel, .evidence-panel { margin-top: 22px; scroll-margin-top: 16px; }
 .picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pick { padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .pick h3 { margin: 0 0 3px; color: var(--muted); font-size: .8rem; font-weight: 660; }
 .pick-name { margin: 0; font-size: 1.13rem; font-weight: 720; }
 .pick .small-note { margin-top: 4px; }
+.replay-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; margin: 14px 0; }
+.replay-controls .bank-choice, .replay-controls .form-actions { margin: 0; }
+.replay-controls .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.replay-controls .replay-example { background: var(--surface); color: var(--green); }
+.replay-controls .replay-example:hover { background: var(--navy); color: var(--paper); }
+.replay-score, .replay-outcome { margin: 6px 0 0; font-size: .85rem; }
+.replay-outcome { font-weight: 660; }
+.replay-result > .small-note { margin: 10px 0 0; }
 .hit-summary { max-width: 66ch; margin: 14px 0; }
 .evidence-details { margin-top: 10px; border-top: 1px solid var(--line); }
 .evidence-details .table-scroll { margin-block: 8px; }

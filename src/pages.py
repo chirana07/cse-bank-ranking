@@ -9,7 +9,7 @@ from shutil import copyfile
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from src.data import ROOT
-from src.dataset_release import BANKS, COLUMNS, RANK
+from src.dataset_release import BAND_SIZE, BANKS, COLUMNS, RANK, TRAINING_CSV
 from src.ensemble import ARTIFACTS, CATBOOST, HYBRID, LAGGARD, PERIODS, PLS, REPORTS
 
 LABELS = {RANK: "60-session return rank", **{field: details[2] for field, details in COLUMNS.items()}}
@@ -36,6 +36,30 @@ def model_bundle():
     return {**summary, "banks": BANKS, "labels": LABELS, "scale": scale, "bias": bias, "trees": trees}
 
 
+def replay_rows():
+    with TRAINING_CSV.open(newline="") as stream:
+        outcome_dates = {(row["date"], row["symbol"]): row["target_end"]
+                         for row in csv.DictReader(stream)}
+    picks = csv_rows("picks")
+    ensemble = {row["date"]: row for row in picks if row["model"] == HYBRID}
+    rules = {row["date"]: row for row in picks if row["model"] == LAGGARD}
+    assert ensemble and ensemble.keys() == rules.keys()
+    rows = []
+    for day, pick in sorted(ensemble.items()):
+        rule = rules[day]
+        end = outcome_dates[day, pick["symbol"]]
+        assert end == outcome_dates[day, rule["symbol"]]
+        rows.append({
+            "date": day, "end": end, "period": pick["period"],
+            "model": {"bank": pick["symbol"], "score": float(pick["score"]),
+                      "gap": round(int(pick["excess_band"]) * BAND_SIZE, 3),
+                      "hit": pick["beat_peers"] == "1"},
+            "rule": {"bank": rule["symbol"], "gap": round(int(rule["excess_band"]) * BAND_SIZE, 3),
+                     "hit": rule["beat_peers"] == "1"},
+        })
+    return rows
+
+
 def export_site():
     if not (ARTIFACTS / "summary.json").is_file():
         raise SystemExit("Run make repro before exporting the site.")
@@ -59,6 +83,10 @@ def export_site():
         source = ROOT / "static" / name
         copyfile(source, assets / name)
         asset_versions[name] = sha256(source.read_bytes()).hexdigest()[:10]
+    replay = assets / "ensemble_replay.json"
+    entries = (json.dumps(row, separators=(",", ":")) for row in replay_rows())
+    replay.write_text("[\n" + ",\n".join(entries) + "\n]\n", encoding="utf-8")
+    asset_versions[replay.name] = sha256(replay.read_bytes()).hexdigest()[:10]
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(),
         trim_blocks=True, lstrip_blocks=True,

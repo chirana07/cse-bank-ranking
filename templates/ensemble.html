@@ -17,7 +17,7 @@
   <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>CSE Bank Ranking</a>
 </div></header>
 <div class="nav-shell"><nav class="nav" aria-label="Dashboard">
-  <a href="#predict" aria-current="page">Predict</a><a href="#evidence">Evaluation</a>
+  <a href="#predict" aria-current="page">Predict</a><a href="#historical-replay">Historical replay</a><a href="#evidence">Evaluation</a>
 </nav></div>
 <main id="predict">
   <header class="predict-intro">
@@ -91,6 +91,41 @@
         {% endfor %}
       </ol>
     </details>
+  </section>
+  <section class="panel replay-panel" id="historical-replay" aria-labelledby="replay-title"
+           data-source="./static/ensemble_replay.json?v={{ asset_versions["ensemble_replay.json"] }}">
+    <h2 id="replay-title">Historical replay</h2>
+    <p class="panel-note">Compare the ensemble’s backtested pick with the 60-session laggard on the same date.</p>
+    <form class="replay-controls">
+      <div class="bank-choice">
+        <label for="replay-date">Forecast date</label>
+        <input id="replay-date" name="date" type="date" required disabled>
+      </div>
+      <div class="form-actions">
+        <button type="submit" disabled>Replay date</button>
+        <button type="button" class="replay-example" data-example="hit" disabled>Show a hit</button>
+        <button type="button" class="replay-example" data-example="miss" disabled>Show a miss</button>
+      </div>
+    </form>
+    <p class="replay-status small-note" role="status">Loading historical forecasts…</p>
+    <noscript><p class="small-note">Enable JavaScript to explore the saved backtest.</p></noscript>
+    <div class="replay-result" hidden>
+      <div class="picks-grid">
+        <div class="pick" data-method="model">
+          <h3>CatBoost–PLS pick</h3>
+          <p class="pick-name"></p>
+          <p class="replay-score"></p>
+          <p class="replay-outcome"></p>
+        </div>
+        <div class="pick" data-method="rule">
+          <h3>Weakest recent performer</h3>
+          <p class="pick-name"></p>
+          <p class="replay-score">Rule based on the previous 60 sessions</p>
+          <p class="replay-outcome"></p>
+        </div>
+      </div>
+      <p class="small-note">Actual return gaps are shown in the published bands. Hit or miss uses the original return direction.</p>
+    </div>
   </section>
   <section class="panel evidence-panel" id="evidence" aria-labelledby="evidence-title">
     <h2 id="evidence-title">How often did each pick beat its peers?</h2>
