@@ -4,7 +4,7 @@ A three-calendar-month forecasting study and interactive app for five voting sha
 
 - [Public prediction app on Vercel](https://cse-bank-ranking.vercel.app/) · [Predict API example](https://cse-bank-ranking.vercel.app/api/predict?bank=COMB) · [GitHub Pages copy](https://chirana07.github.io/cse-bank-ranking/)
 - [Published dataset and data card on Hugging Face](https://huggingface.co/datasets/Chirana/cse-bank-outperformance) · [Identical training CSV and companion files on GitHub](https://github.com/chirana07/cse-bank-ranking/tree/main/data/published) · [Original data sources](data/raw/README.md)
-- [Evaluation and methodology](RESULTS.md) · [Build walkthrough notebook](CSE%20Model%20Walkthrough.ipynb)
+- [Evaluation and methodology](RESULTS.md) · [End-to-end model walkthrough notebook](CSE%20Model%20Walkthrough.ipynb)
 
 ## Run the app
 
