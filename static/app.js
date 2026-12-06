@@ -125,10 +125,12 @@ function metric(label, value, note) {
 }
 
 element("model-metrics").append(
-  metric("Recent model hit rate", percent(selected.recent_equal_year_hit_rate),
-    selected.recent_hits + " of " + selected.recent_dates + " dates · Rate weights years equally"),
-  metric("Recent benchmark hit rate", percent(selected.recent_benchmark_equal_year_hit_rate),
-    selected.recent_benchmark_hits + " of " + selected.recent_dates + " dates · 60-session laggard"),
+  metric("Recent model hits", selected.recent_hits + "/" + selected.recent_dates,
+    percent(selected.recent_hits / selected.recent_dates) + " of dates · " +
+    percent(selected.recent_equal_year_hit_rate) + " with equal year weight"),
+  metric("Recent benchmark hits", selected.recent_benchmark_hits + "/" + selected.recent_dates,
+    percent(selected.recent_benchmark_hits / selected.recent_dates) + " of dates · " +
+    percent(selected.recent_benchmark_equal_year_hit_rate) + " with equal year weight"),
   metric("Quarterly schedules won", selected.quarterly_wins + " of " + selected.quarterly_schedules,
     "Compared with the 60-session laggard"),
 );

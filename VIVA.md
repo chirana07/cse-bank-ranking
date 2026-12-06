@@ -22,9 +22,9 @@ The worked timeline for the 20 February 2025 forecast shows the last training ou
 
 PLS builds weighted combinations of the standardized inputs. A component can combine information such as how far the bank has fallen from a recent high, how it performed against its peers and whether its volatility changed. The fitting method uses mature training outcomes to find combinations related to the target. The eight components are then used to estimate peer excess for new rows.
 
-The regression lecture covers ridge's least-squares objective with a squared-coefficient penalty. I found no PLS coverage in the available slides and labs. The final estimator is a classical supervised regression model. Bank ticker is a category encoded as indicator columns, and the numerical features come from daily CSE prices and volumes.
+The supplied regression slides cover ridge's least-squares objective with a squared-coefficient penalty. The available lecture slides and labs do not cover PLS. The final estimator is a classical supervised regression model. Bank ticker is a category encoded as indicator columns, and the numerical features come from daily CSE prices and volumes.
 
-The scores are intended to rank stocks. A zero peer-excess forecast was more accurate on numerical errors in this archive. The tuned model's recent exact-winner rate was 38.4%, and its recent top-two rate was 55.3%. The historical archive has already been used to choose variants. A new period is needed to confirm the ranking gain.
+The scores are intended to rank stocks. A zero peer-excess forecast was more accurate on numerical errors in this archive. The selected PLS model's recent exact-winner rate was 38.4%, and its recent top-two rate was 55.3%. The historical archive has already been used to choose variants. A new period is needed to confirm the ranking gain.
 
 ## MLOps demo
 

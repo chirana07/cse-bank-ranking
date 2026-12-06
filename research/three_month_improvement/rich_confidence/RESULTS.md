@@ -38,4 +38,4 @@ Run from the CSE Bank Ranking project root.
 
     OPENBLAS_NUM_THREADS=1 uv run --frozen python -m research.three_month_improvement.rich_confidence
 
-The script reconstructs the original richer ridge's score and top pick for each of the 2,383 scoreable dates, checks the monthly training cutoff, and applies the confidence calculation before joining outcomes. [Scored decisions](daily_scored.csv) · [All fixed scheduled origins](scheduled_origins.csv)
+The script reconstructs the original richer ridge's score and top pick for each of the 2,383 scoreable dates, checks the monthly training cutoff, and applies the confidence calculation before joining outcomes. [All fixed scheduled origins](scheduled_origins.csv)

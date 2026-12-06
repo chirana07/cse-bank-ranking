@@ -1,8 +1,8 @@
 # Three-month CSE bank ranking experiments
 
-## Assignment candidate after checking the lectures
+## Model selection
 
-The regression lecture teaches ridge's squared-error objective with a squared-coefficient penalty on page 85. Ridge therefore serves as a benchmark for the assignment's requirement to learn a model outside the lectures. Partial Least Squares (PLS) regression was absent from the available lecture and lab materials I checked. The search covers the materials available here and cannot confirm coverage in an unrecorded class.
+The regression lecture teaches ridge's squared-error objective with a squared-coefficient penalty on page 85. Ridge therefore serves as a benchmark for the assignment's requirement to learn a model outside the lectures. The available lecture slides and labs do not cover Partial Least Squares (PLS) regression.
 
 On the same three-month CSE target and forecast dates, the replacement study compared 13 PLS, spline-additive and Gaussian-process variants. PLS with eight supervised components was the strongest practical replacement. It forms weighted combinations of input features using historical peer returns during training. That lets it rank the five banks using the same price-and-volume panel. [How PLS fits its components](https://scikit-learn.org/1.4/modules/cross_decomposition.html)
 
@@ -15,7 +15,7 @@ On the same three-month CSE target and forecast dates, the replacement study com
 
 For the SHAP experiment, each monthly training fold computed mean absolute SHAP contributions of the original 23 numeric features and refit PLS with the top 12, 16 or 20, keeping bank identity in all three versions. The attribution reference and feature rankings use only matured training data. The 12-input variant got 626 of 870 recent picks right. The full PLS got 624, the tuned ridge got 620 and the laggard got 556. Compared with full PLS, SHAP pruning added four hits in 2020–2022, added two hits in 2023–2026 and lost four in 2012–2018. In the recent block, MAE increased from 6.77 to 6.84 percentage points and RMSE increased from 9.01 to 9.11. This is a modest gain on the project's primary ranking metric and removes 11 numeric inputs. The exact-winner gap and error metrics show why the claim is limited to that metric. The laggard still got 131 of 152 picks right in 2026 alone versus 129 for both PLS versions.
 
-The number of components and feature budget were selected using results from this archive. Treat both as historical candidates pending a new market period. The study lives in the research directory. The app and DVC submission pipeline still use the existing project model.
+The number of components and feature budget were selected using results from this archive. Treat both as historical candidates pending a new market period. The final DVC pipeline serves the eight-component PLS with the 12 numeric inputs selected by SHAP at each monthly fit.
 
 Run `uv run --frozen python -m research.resource_variations.replacements` and `uv run --frozen python -m research.resource_variations.pls_shap` from the project root. The scripts check that each fit ends before the forecast cutoff and that the same 2,383 dates are scored. The SHAP script reproduces the full PLS results before comparing the reduced variants and verifies that contributions reconstruct the scores.
 
@@ -42,13 +42,13 @@ The replacement criterion required a gain in at least two historical blocks, at 
 
 Continuous and observed-neighbor LIME had mean local fit R² near 1.00. Quartile LIME averaged 0.35 after simplifying inputs into bins. A continuous LIME explanation is available for the chosen SHAP-trained PLS on the 19 August 2026 forecast, including each bank's local fit and contribution weights. Here it is a second explanation of an individual ranking, while SHAP remains the feature-selection method.
 
-Reproduce the study with `uv run --frozen --with lime==0.2.0.1 python -m research.resource_variations.pls_lime` from the project root. The LIME dependency is added to the research run only.
+Reproduce the study with `uv run --frozen python -m research.resource_variations.pls_lime` from the project root. The environment lock includes the LIME dependency used by the dashboard and experiments.
 
 [Historical blocks](pls_lime_blocks.csv) · [Quarterly schedules](pls_lime_schedules.csv) · [Ranking and regression metrics](pls_lime_metrics.csv) · [Selection checks](pls_lime_selection.csv) · [Inputs and local fidelity](pls_lime_inputs.csv) · [Example local explanations](pls_lime_example.csv)
 
 ## Earlier ridge study
 
-**Best practical candidate from this archive** is the original richer price-and-volume ridge with its penalty reduced from 100 to 10. It improved the equal-year hit rate in all three historical blocks and won more often on two of the three quarterly schedules, tying the third. Penalty 25 produced the same quarterly results. The extra quant features helped in some periods. Their best variants had weaker quarterly consistency or required skipping many dates. This is a research result. The current app and earlier assignment files were left in place.
+**Best practical candidate from this archive** is the original richer price-and-volume ridge with its penalty reduced from 100 to 10. It improved the equal-year hit rate in all three historical blocks and won more often on two of the three quarterly schedules, tying the third. Penalty 25 produced the same quarterly results. The extra quant features helped in some periods. Their best variants had weaker quarterly consistency or required skipping many dates. This tuned ridge configuration serves as a benchmark for the final PLS.
 
 A forecast starts with the latest closes of the five banks. The model estimates each bank's return over the next three calendar months minus the mean return of the other four. It ranks those five estimates and picks the highest. A **hit** means the chosen bank beat the other four's average price return. A hit can occur when the chosen bank's own price falls. The 60-session laggard simply picks whichever bank had the lowest trailing 60-session price return.
 
