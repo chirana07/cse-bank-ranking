@@ -95,20 +95,17 @@
   <section class="panel replay-panel" id="historical-replay" aria-labelledby="replay-title"
            data-source="./static/ensemble_replay.json?v={{ asset_versions["ensemble_replay.json"] }}">
     <h2 id="replay-title">Historical replay</h2>
-    <p class="panel-note">See which bank the model picked in a past backtest and what happened three months later.</p>
+    <p class="panel-note">Choose a past forecast to see what happened. These dates are at least three months apart, so the outcomes cover separate periods.</p>
     <div class="replay-controls">
       <fieldset class="form-actions replay-examples">
         <legend>Model examples</legend>
         <button type="button" data-example="hit" aria-pressed="false" disabled>Show a hit</button>
         <button type="button" data-example="miss" aria-pressed="false" disabled>Show a miss</button>
       </fieldset>
-      <form class="form-actions replay-form">
-        <div class="bank-choice">
-          <label for="replay-date">Forecast date</label>
-          <input id="replay-date" name="date" type="date" required disabled>
-        </div>
-        <button type="submit" disabled>View date</button>
-      </form>
+      <div class="bank-choice replay-date-control">
+        <label for="replay-date">Choose a forecast date</label>
+        <select id="replay-date" disabled><option>Loading forecast dates…</option></select>
+      </div>
     </div>
     <p class="replay-status small-note" id="replay-status" role="status">Loading historical forecasts…</p>
     <noscript><p class="small-note">Enable JavaScript to explore the saved backtest.</p></noscript>

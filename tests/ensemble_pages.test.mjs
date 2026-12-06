@@ -83,11 +83,12 @@ test("hit rates lead with the percentage and show the actual count beside it", (
   assert.match(html, /class="score-unit">of starting value<\/span>/);
 });
 
-test("historical replay matches published outcomes and daily comparison totals", () => {
+test("history lists non-overlapping checkpoints from the first quarterly schedule", () => {
   const asset = read("docs/static/ensemble_replay.json");
   const replay = JSON.parse(asset);
   const version = createHash("sha256").update(asset).digest("hex").slice(0, 10);
   assert.ok(html.includes("./static/ensemble_replay.json?v=" + version));
+  assert.match(html, /<select id="replay-date"/);
 
   const [header, ...training] = read("data/published/bank_outperformance.csv").trim().split(/\r?\n/);
   const columns = header.split(",");
@@ -98,7 +99,10 @@ test("historical replay matches published outcomes and daily comparison totals",
     byBankAndDate.set(row.date + ":" + row.symbol, row);
   }
   assert.equal(new Set(replay.map((row) => row.date)).size, replay.length);
+  let previousMaturity = "";
   for (const row of replay) {
+    assert.ok(previousMaturity <= row.date);
+    assert.ok(["01", "04", "07", "10"].includes(row.date.slice(5, 7)));
     assert.ok(row.date < row.end);
     for (const method of ["model", "rule"]) {
       const pick = row[method];
@@ -107,16 +111,16 @@ test("historical replay matches published outcomes and daily comparison totals",
       assert.equal(pick.hit, actual.beat_peers === "1");
       assert.equal(pick.gap, Number((Number(actual.excess_band) * 0.025).toFixed(3)));
       if (method === "rule") assert.equal(actual.trailing_rank_60, "1");
+      else previousMaturity = actual.matures;
     }
     assert.ok(Number.isFinite(row.model.score));
   }
-  for (const line of read("reports/ensemble/periods.csv").trim().split(/\r?\n/).slice(1)) {
-    const [name, period, dates, hits] = line.split(",");
+  for (const line of read("reports/ensemble/quarterly.csv").trim().split(/\r?\n/).slice(1)) {
+    const [name, phase, dates, hits] = line.split(",");
     const method = name === "CatBoost–PLS ensemble" ? "model" :
       name === "60-session laggard" ? "rule" : null;
-    if (method === null) continue;
-    const rows = replay.filter((row) => row.period === period);
-    assert.equal(rows.length, Number(dates));
-    assert.equal(rows.filter((row) => row[method].hit).length, Number(hits));
+    if (method === null || phase !== "1") continue;
+    assert.equal(replay.length, Number(dates));
+    assert.equal(replay.filter((row) => row[method].hit).length, Number(hits));
   }
 });

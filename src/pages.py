@@ -6,11 +6,14 @@ from datetime import date
 from hashlib import sha256
 from shutil import copyfile
 
+import pandas as pd
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from src.data import ROOT
-from src.dataset_release import BAND_SIZE, BANKS, COLUMNS, RANK, TRAINING_CSV
-from src.ensemble import ARTIFACTS, CATBOOST, HYBRID, LAGGARD, PERIODS, PLS, REPORTS
+from src.data import HORIZONS, ROOT
+from src.dataset_release import BAND_SIZE, BANKS, CALENDAR_CSV, COLUMNS, RANK, TRAINING_CSV
+from src.ensemble import ARTIFACTS, CATBOOST, FIRST, HYBRID, LAGGARD, MIDDLE, PERIODS, PLS, REPORTS
+from src.report import decision_schedules
+
 
 LABELS = {RANK: "60-session return rank", **{field: details[2] for field, details in COLUMNS.items()}}
 
@@ -44,13 +47,20 @@ def replay_rows():
     ensemble = {row["date"]: row for row in picks if row["model"] == HYBRID}
     rules = {row["date"]: row for row in picks if row["model"] == LAGGARD}
     assert ensemble and ensemble.keys() == rules.keys()
+    calendar = pd.DatetimeIndex(pd.read_csv(CALENDAR_CSV, parse_dates=["date"]).date)
+    schedules = decision_schedules(calendar[calendar >= FIRST], HORIZONS["3 months"], calendar)
+    # Use Schedule 1 from the quarterly comparison, choosing dates before checking outcomes.
+    checkpoint_dates = schedules.loc[schedules.phase.eq(1) & schedules.date.ge(MIDDLE), "date"]
     rows = []
-    for day, pick in sorted(ensemble.items()):
+    for day in checkpoint_dates.dt.strftime("%Y-%m-%d"):
+        if day not in ensemble:
+            continue
+        pick = ensemble[day]
         rule = rules[day]
         end = outcome_dates[day, pick["symbol"]]
         assert end == outcome_dates[day, rule["symbol"]]
         rows.append({
-            "date": day, "end": end, "period": pick["period"],
+            "date": day, "end": end,
             "model": {"bank": pick["symbol"], "score": float(pick["score"]),
                       "gap": round(int(pick["excess_band"]) * BAND_SIZE, 3),
                       "hit": pick["beat_peers"] == "1"},

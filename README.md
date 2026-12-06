@@ -10,7 +10,7 @@ A three-calendar-month forecasting study and interactive app for five voting sha
 
 In the web app, choose a bank and select **Predict**. The app uses the selected bank’s market data from 19 November 2026. Open **How the model got this score** to see how SHAP explains the prediction. **Two ways to pick a bank** compares the model and the simple rule on the same market snapshot. [Feature band definitions](data/published/#feature-bands)
 
-Open **Historical replay** to compare the ensemble and the 60-session laggard on a scored historical date. The replay shows saved walk-forward predictions and observed outcomes from the published dataset.
+Open **Historical replay** to compare the ensemble and the 60-session laggard at scored checkpoints from quarterly Schedule 1. The forecast dates are at least three calendar months apart.
 
 To run the same app locally, use Python 3 and run:
 

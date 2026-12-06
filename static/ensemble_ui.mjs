@@ -115,8 +115,7 @@ async function calculate() {
 
 async function setupReplay() {
   const panel = document.querySelector("#historical-replay");
-  const controls = panel.querySelector("form");
-  const dateField = controls.elements.date;
+  const dateField = panel.querySelector("#replay-date");
   const status = panel.querySelector(".replay-status");
   const result = panel.querySelector(".replay-result");
   const dateFormat = new Intl.DateTimeFormat("en-GB", {dateStyle: "medium", timeZone: "UTC"});
@@ -130,29 +129,24 @@ async function setupReplay() {
     const response = await fetch(panel.dataset.source);
     if (!response.ok) throw new Error("Replay data unavailable");
     const rows = await response.json();
+    if (!rows.length) {
+      dateField.options[0].textContent = "No forecast dates";
+      status.textContent = "No outcomes are available to replay for this schedule yet.";
+      return;
+    }
     const byDate = new Map(rows.map((row) => [row.date, row]));
-    dateField.min = rows[0].date;
-    dateField.max = rows.at(-1).date;
+    dateField.replaceChildren(...[...rows].reverse().map(({date}) => new Option(
+      dateFormat.format(new Date(date)), date,
+    )));
     const hit = rows.findLast((row) => row.model.hit);
     const miss = rows.findLast((row) => !row.model.hit);
     const examples = [...panel.querySelectorAll("[data-example]")];
 
-    function show(day) {
-      dateField.value = day;
-      const row = byDate.get(day);
+    function show(row) {
+      dateField.value = row.date;
       for (const button of examples) {
-        button.setAttribute("aria-pressed", String(button.value === day));
+        button.setAttribute("aria-pressed", String(button.value === row.date));
       }
-      result.hidden = !row;
-      status.classList.toggle("is-summary", Boolean(row));
-      if (!row) {
-        dateField.setAttribute("aria-invalid", "true");
-        dateField.setAttribute("aria-describedby", status.id);
-        status.textContent = "No scored forecast on this date. Try another date or one of the examples.";
-        return;
-      }
-      dateField.removeAttribute("aria-invalid");
-      dateField.removeAttribute("aria-describedby");
       for (const [selector, date] of [[".replay-origin", row.date], [".replay-end", row.end]]) {
         const time = result.querySelector(selector);
         time.dateTime = date;
@@ -168,26 +162,25 @@ async function setupReplay() {
         card.querySelector(".replay-actual").textContent = describeGap(pick.gap, true);
       }
       result.querySelector(".replay-score").textContent = describeGap(row.model.score);
-      status.textContent = dateFormat.format(new Date(day)) + ". The model picked " +
+      result.hidden = false;
+      status.classList.add("is-summary");
+      status.textContent = dateFormat.format(new Date(row.date)) + ". The model picked " +
         model.banks[row.model.bank] + (row.model.hit ? ", which beat its peers." : ", which did not beat its peers.");
     }
 
-    controls.addEventListener("submit", (event) => {
-      event.preventDefault();
-      show(dateField.value);
-    });
+    dateField.addEventListener("change", () => show(byDate.get(dateField.value)));
     for (const button of examples) {
       const sample = button.dataset.example === "hit" ? hit : miss;
       if (sample) {
         button.value = sample.date;
-        button.addEventListener("click", () => show(sample.date));
+        button.addEventListener("click", () => show(sample));
         button.disabled = false;
       }
     }
     dateField.disabled = false;
-    controls.querySelector('[type="submit"]').disabled = false;
-    show((hit ?? rows.at(-1)).date);
+    show(rows.at(-1));
   } catch {
+    dateField.options[0].textContent = "Forecast dates unavailable";
     status.textContent = "Historical forecasts are temporarily unavailable. Reload the page to try again.";
   }
 }

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSE Bank Ranking | Three-month forecast</title>
 <link rel="stylesheet" href="./static/app.css?v=d88377a83a">
-<link rel="stylesheet" href="./static/ensemble.css?v=3a17e65a6c">
-<script type="module" src="./static/ensemble_ui.mjs?v=54302819bd"></script>
+<link rel="stylesheet" href="./static/ensemble.css?v=cd7d519cdf">
+<script type="module" src="./static/ensemble_ui.mjs?v=bdade7aa80"></script>
 </head>
 <body class="ensemble-page">
 <a class="skip-link" href="#predict">Skip to prediction</a>
@@ -89,22 +89,19 @@
     </details>
   </section>
   <section class="panel replay-panel" id="historical-replay" aria-labelledby="replay-title"
-           data-source="./static/ensemble_replay.json?v=779be9a1ad">
+           data-source="./static/ensemble_replay.json?v=7d7b1ec127">
     <h2 id="replay-title">Historical replay</h2>
-    <p class="panel-note">See which bank the model picked in a past backtest and what happened three months later.</p>
+    <p class="panel-note">Choose a past forecast to see what happened. These dates are at least three months apart, so the outcomes cover separate periods.</p>
     <div class="replay-controls">
       <fieldset class="form-actions replay-examples">
         <legend>Model examples</legend>
         <button type="button" data-example="hit" aria-pressed="false" disabled>Show a hit</button>
         <button type="button" data-example="miss" aria-pressed="false" disabled>Show a miss</button>
       </fieldset>
-      <form class="form-actions replay-form">
-        <div class="bank-choice">
-          <label for="replay-date">Forecast date</label>
-          <input id="replay-date" name="date" type="date" required disabled>
-        </div>
-        <button type="submit" disabled>View date</button>
-      </form>
+      <div class="bank-choice replay-date-control">
+        <label for="replay-date">Choose a forecast date</label>
+        <select id="replay-date" disabled><option>Loading forecast dates…</option></select>
+      </div>
     </div>
     <p class="replay-status small-note" id="replay-status" role="status">Loading historical forecasts…</p>
     <noscript><p class="small-note">Enable JavaScript to explore the saved backtest.</p></noscript>

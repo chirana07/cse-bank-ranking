@@ -122,8 +122,8 @@
 .replay-examples button[aria-pressed="true"] { border-color: var(--green); background: var(--mint); color: var(--green); }
 .replay-examples button:hover { background: var(--mint); color: var(--green); }
 .replay-controls button:disabled { cursor: default; opacity: .55; }
-#replay-date { font: inherit; background-color: var(--paper); }
-#replay-date[aria-invalid="true"] { border-color: var(--red); }
+.replay-date-control { flex: 0 1 218px; max-width: 100%; }
+#replay-date { font: inherit; padding-inline-end: 24px; background-color: var(--paper); }
 .replay-status.is-summary {
   position: absolute;
   width: 1px;
