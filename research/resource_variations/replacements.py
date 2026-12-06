@@ -1,4 +1,4 @@
-"""Test distinct alternatives to lecture-covered ridge on matched CSE forecasts."""
+"""Test distinct alternatives to the ridge benchmark on matched CSE forecasts."""
 
 import numpy as np
 import pandas as pd

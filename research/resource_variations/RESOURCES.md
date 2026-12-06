@@ -1,4 +1,4 @@
-# What the resources contribute to the CSE assignment
+# References for the CSE ranking experiments
 
 | Resource or idea | Use in this project |
 | --- | --- |
@@ -12,7 +12,7 @@
 
 ## Source material
 
-The published pairs-trading paper studies historically matched normalized-price paths. Our rolling regressions and forecasts are an adaptation for a different question involving five CSE stocks. The screenshot's historical returns cannot establish a gain for this dataset. [Gatev, Goetzmann and Rouwenhorst](https://academic.oup.com/rfs/article-abstract/19/3/797/1646694)
+The published pairs-trading paper studies historically matched normalized-price paths. Our rolling regressions and forecasts are an adaptation for a different question involving five CSE stocks. [Gatev, Goetzmann and Rouwenhorst](https://academic.oup.com/rfs/article-abstract/19/3/797/1646694)
 
 The regression, PCA, Kalman, time-series and GARCH notebooks informed the feature ideas. The implementations here are original and fitted to the CSE snapshot. [Python Charmers notebooks at the reviewed revision](https://github.com/CharmersTraining/QuantFinance/tree/be90c3de548b84ae1e0a0cd7574e1ae76a08aec8/notebooks) · [Econometrics topics in Quant Developers Resources](https://github.com/cybergeekgyan/Quant-Developers-Resources/tree/main/Econometrics)
 

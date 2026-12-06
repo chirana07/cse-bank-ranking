@@ -4,7 +4,7 @@ A three-calendar-month forecasting study and interactive app for five voting sha
 
 - [Public prediction app](https://chirana07.github.io/cse-bank-ranking/)
 - [Published training dataset and data card](https://github.com/chirana07/cse-bank-ranking/tree/main/data/published)
-- [Evaluation and methodology](RESULTS.md) · [Build walkthrough notebook](CSE%20Model%20Walkthrough.ipynb) · [Viva guide](VIVA.md)
+- [Evaluation and methodology](RESULTS.md) · [Build walkthrough notebook](CSE%20Model%20Walkthrough.ipynb)
 
 ## Run the app
 

@@ -16,7 +16,7 @@ A win means the chosen bank's return to the calendar endpoint beats the average 
 
 The earliest block is sensitive to how dates are weighted. Giving each year equal weight favors the ridge in that block, and counting each date equally favors the rule by seven wins. The ridge led in **7 of the 13 scored years**, including 2023 and 2025. It lost in 2024 and narrowly lost in 2026, **128/152 vs 131/152**. The named challenger came from a follow-up based on the early comparison, after the first seven variants had failed the consistency check. Its performance is additional historical evidence using the same archive.
 
-For the later assessment blocks, the quarterly origin schedules choose the first qualifying date in the relevant calendar month with the previous planned target already reached. The dates were decided before outcomes could be checked, and unscorable windows were left out of the win denominator. Each schedule has non-overlapping return windows, while the schedules overlap with one another.
+For the later comparison blocks, the quarterly origin schedules choose the first qualifying date in the relevant calendar month with the previous planned target already reached. The dates were decided before outcomes could be checked, and unscorable windows were left out of the win denominator. Each schedule has non-overlapping return windows, while the schedules overlap with one another.
 
 | Quarterly start months | Five-year ridge | 60-session laggard |
 | --- | ---: | ---: |

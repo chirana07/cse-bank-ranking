@@ -7,7 +7,7 @@ __pycache__/
 /artifacts
 /artifacts_pls
 
-# Exact market snapshots stay in the evaluator bundle.
+# Raw market snapshots are workspace-local.
 data/raw/prices.csv
 data/raw/corporate_actions.csv
 
