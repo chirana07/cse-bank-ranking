@@ -22,10 +22,16 @@ export default {
         banks: Object.keys(model.banks),
       }, { status: 400 });
     }
+    const prediction = predict(model, bank, sample.inputs);
+    console.info(JSON.stringify({
+      event: "prediction_served",
+      bank,
+      snapshot: model.snapshot,
+    }));
     return Response.json({
       bank,
       snapshot: model.snapshot,
-      ...predict(model, bank, sample.inputs),
+      ...prediction,
     });
   },
 };
